@@ -8,26 +8,30 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Dagens Ord">
-  <meta name="theme-color" content="#EDE8DF">
+  <meta name="theme-color" content="#FDF0D5">
 
   <!-- Inline SVG ikon som apple-touch-icon -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23EDE8DF'/%3E%3Ctext x='90' y='125' font-family='Georgia,serif' font-size='100' font-weight='700' fill='%232D2520' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FDF0D5'/%3E%3Ctext x='90' y='125' font-family='Georgia,serif' font-size='100' font-style='italic' fill='%23780000' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
 
   <title>Dagens Ord</title>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
 
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     :root {
-      --bg: #EDE8DF;
-      --card: #FAF7F2;
-      --ink: #2D2520;
-      --muted: #C0A890;
-      --border: rgba(180,160,130,0.2);
-      --dashed: #D5C8B8;
-      --def: #6A5A4A;
+      --bg: #FDF0D5;
+      --card: #FFF8EA;
+      --ink: #003049;
+      --muted: #4D6F86;
+      --border: rgba(0,48,73,0.12);
+      --dashed: rgba(102,155,188,0.45);
+      --def: #1F4258;
+      --red: #780000;
+      --crimson: #C1121F;
+      --navy: #003049;
+      --blue: #669BBC;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -59,12 +63,12 @@
     }
 
     .header-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Instrument Serif', serif;
       font-size: 20px;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #9A7A5A;
+      color: #780000;
     }
 
     .header-count {
@@ -89,9 +93,9 @@
       justify-content: center;
       gap: 6px;
       padding: 10px 16px;
-      border: 1px solid rgba(45,37,32,0.16);
+      border: 1px solid rgba(0,48,73,0.16);
       border-radius: 999px;
-      background: rgba(45,37,32,0.06);
+      background: rgba(0,48,73,0.06);
       color: var(--ink);
       font-family: 'EB Garamond', serif;
       font-size: 13px;
@@ -101,8 +105,8 @@
     }
 
     .sort-btn:hover {
-      background: rgba(45,37,32,0.12);
-      border-color: rgba(45,37,32,0.28);
+      background: rgba(0,48,73,0.12);
+      border-color: rgba(0,48,73,0.28);
       transform: translateY(-1px);
     }
 
@@ -121,7 +125,7 @@
     .header-search input {
       width: 100%;
       appearance: none;
-      border: 1px solid rgba(45,37,32,0.15);
+      border: 1px solid rgba(0,48,73,0.15);
       border-radius: 14px;
       padding: 12px 16px;
       font-family: 'EB Garamond', serif;
@@ -137,8 +141,8 @@
     }
 
     .card.swipe-delete {
-      background: #FDECEC;
-      border-color: rgba(225, 90, 80, 0.25);
+      background: #F8D9D4;
+      border-color: rgba(193,18,31, 0.25);
     }
 
     .card.swipe-restore {
@@ -174,7 +178,7 @@
     .card:active { opacity: 0.85; }
 
     .card-word {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Instrument Serif', serif;
       font-size: 28px;
       font-weight: 700;
       color: var(--ink);
@@ -197,8 +201,8 @@
     }
 
     .card-fav-btn:active { transform: scale(0.82); }
-    .card-fav-btn.active svg { fill: #E05A50; stroke: #E05A50; }
-    .card-fav-btn.active { color: #E05A50; }
+    .card-fav-btn.active svg { fill: #C1121F; stroke: #C1121F; }
+    .card-fav-btn.active { color: #C1121F; }
 
     .fav-filter-btn {
       display: inline-flex;
@@ -206,17 +210,17 @@
       justify-content: center;
       width: 40px;
       height: 40px;
-      border: 1px solid rgba(45,37,32,0.16);
+      border: 1px solid rgba(0,48,73,0.16);
       border-radius: 50%;
-      background: rgba(45,37,32,0.06);
+      background: rgba(0,48,73,0.06);
       color: var(--muted);
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
       flex-shrink: 0;
     }
 
-    .fav-filter-btn:hover { background: rgba(45,37,32,0.12); }
-    .fav-filter-btn.active { color: #E05A50; border-color: rgba(224,90,80,0.35); background: rgba(224,90,80,0.08); }
+    .fav-filter-btn:hover { background: rgba(0,48,73,0.12); }
+    .fav-filter-btn.active { color: #C1121F; border-color: rgba(193,18,31,0.35); background: rgba(193,18,31,0.08); }
 
     .card-meta {
       font-family: 'EB Garamond', serif;
@@ -248,7 +252,7 @@
 
     .card-def em {
       font-style: italic;
-      color: #9A7A5A;
+      color: #780000;
     }
 
     .card-quote {
@@ -257,7 +261,7 @@
       font-size: 16px;
       font-style: italic;
       line-height: 1.65;
-      color: #A8896A;
+      color: #780000;
     }
 
     .card-comment {
@@ -265,7 +269,7 @@
       font-family: 'EB Garamond', serif;
       font-size: 16px;
       line-height: 1.7;
-      color: #B0A090;
+      color: #4F7FA0;
     }
 
     .card-edit-btn {
@@ -295,7 +299,7 @@
     }
 
     .empty-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Instrument Serif', serif;
       font-size: 22px;
       font-weight: 700;
       color: var(--ink);
@@ -340,24 +344,24 @@
       justify-content: center;
       width: 40px;
       height: 40px;
-      border: 1px solid rgba(45,37,32,0.16);
+      border: 1px solid rgba(0,48,73,0.16);
       border-radius: 50%;
-      background: rgba(45,37,32,0.06);
+      background: rgba(0,48,73,0.06);
       color: var(--ink);
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s;
       flex-shrink: 0;
     }
 
-    .trash-btn:hover { background: rgba(45,37,32,0.12); border-color: rgba(45,37,32,0.28); }
-    .trash-btn.active { background: rgba(45,37,32,0.18); border-color: rgba(45,37,32,0.4); }
+    .trash-btn:hover { background: rgba(0,48,73,0.12); border-color: rgba(0,48,73,0.28); }
+    .trash-btn.active { background: rgba(0,48,73,0.18); border-color: rgba(0,48,73,0.4); }
 
     .deleted-badge {
       position: absolute;
       top: -5px;
       right: -5px;
-      background: #E05A50;
-      color: #FAF7F2;
+      background: #C1121F;
+      color: #FFF8EA;
       font-size: 10px;
       font-family: 'EB Garamond', serif;
       line-height: 1;
@@ -397,17 +401,17 @@
       margin-top: 14px;
       margin-left: 8px;
       background: none;
-      border: 1px solid rgba(224,90,80,0.3);
+      border: 1px solid rgba(193,18,31,0.3);
       border-radius: 8px;
       padding: 5px 11px;
       font-family: 'EB Garamond', serif;
       font-size: 14px;
-      color: #C05050;
+      color: #C1121F;
       cursor: pointer;
       transition: border-color 0.15s, color 0.15s;
     }
 
-    .btn-perm-delete:hover { border-color: #C05050; }
+    .btn-perm-delete:hover { border-color: #C1121F; }
     .btn-perm-delete:active { opacity: 0.7; }
 
     .restore-all-btn {
@@ -432,24 +436,24 @@
       align-items: center;
       gap: 6px;
       padding: 10px 16px;
-      border: 1px solid rgba(224,90,80,0.3);
+      border: 1px solid rgba(193,18,31,0.3);
       border-radius: 999px;
-      background: rgba(224,90,80,0.07);
-      color: #C05050;
+      background: rgba(193,18,31,0.07);
+      color: #C1121F;
       font-family: 'EB Garamond', serif;
       font-size: 13px;
       cursor: pointer;
       transition: background 0.2s;
     }
 
-    .empty-trash-btn:hover { background: rgba(224,90,80,0.14); }
+    .empty-trash-btn:hover { background: rgba(193,18,31,0.14); }
 
     /* ── Modal ── */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(45,37,32,0.45);
+      background: rgba(0,48,73,0.45);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       align-items: flex-end;
@@ -492,7 +496,7 @@
     }
 
     .modal-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Instrument Serif', serif;
       font-size: 22px;
       font-weight: 700;
       color: var(--ink);
@@ -516,7 +520,7 @@
     }
 
     .modal input::placeholder, .modal textarea::placeholder {
-      color: #C0A890;
+      color: #669BBC;
       font-style: italic;
     }
 
@@ -533,7 +537,7 @@
       border: none;
       border-radius: 14px;
       padding: 16px;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Instrument Serif', serif;
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
@@ -566,14 +570,14 @@
       transition: background 0.15s, color 0.15s;
     }
 
-    .btn-lookup:hover:not(:disabled) { background: rgba(45,37,32,0.05); color: var(--ink); }
+    .btn-lookup:hover:not(:disabled) { background: rgba(0,48,73,0.05); color: var(--ink); }
     .btn-lookup:disabled { opacity: 0.55; cursor: default; }
 
     /* ── Section tabs ── */
     .section-tabs {
       display: flex;
       margin-top: 10px;
-      background: rgba(45,37,32,0.06);
+      background: rgba(0,48,73,0.06);
       border-radius: 999px;
       padding: 3px;
       width: fit-content;
@@ -614,7 +618,7 @@
 
     .flash-modes {
       display: flex;
-      background: rgba(45,37,32,0.06);
+      background: rgba(0,48,73,0.06);
       border-radius: 999px;
       padding: 3px;
     }
@@ -669,17 +673,17 @@
     .flash-back { transform: rotateY(180deg); }
 
     .flash-label {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Instrument Serif', serif;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #9A7A5A;
+      color: #780000;
       margin-bottom: 20px;
     }
 
     .flash-word {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Instrument Serif', serif;
       font-size: 36px;
       font-weight: 700;
       color: var(--ink);
@@ -699,7 +703,7 @@
       font-family: 'EB Garamond', serif;
       font-size: 17px;
       font-style: italic;
-      color: #B0A090;
+      color: #4F7FA0;
     }
 
     .flash-hint {
@@ -720,7 +724,7 @@
       border: none;
       border-radius: 16px;
       padding: 17px;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Instrument Serif', serif;
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
@@ -735,12 +739,172 @@
       .flash-face { padding: 24px 22px 52px; }
       .flash-label { margin-bottom: 14px; }
     }
+  
+    /* ════════════ REBRAND 2026 ════════════
+       Farver: Gochujang Red #780000 · Crimson Blaze #C1121F · Varden #FDF0D5 · Cosmos blue #003049 · Blue Marble #669BBC
+       Blue Marble bruges kun til linjer/flader (for lav kontrast til tekst på creme).
+       Type: Instrument Serif (ord) · Barlow Condensed (UI) · EB Garamond (brødtekst) */
+
+    :root { --ink-soft: rgba(0,48,73,0.72); --tap: 44px; }
+
+    .header-title, .card-meta, .sort-btn, .section-tab, .flash-label, .btn-add, .btn-cancel, .btn-lookup,
+    .flash-next, .restore-all-btn, .empty-trash-btn, .card-edit-btn, .btn-restore, .btn-perm-delete {
+      font-family: 'Barlow Condensed', sans-serif !important;
+      font-style: normal !important;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    /* Arkiv-header */
+    .header { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+    .header-top { display: flex; align-items: center; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 4px; min-height: var(--tap); margin-left: -10px; padding: 0 10px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 17px; color: var(--crimson);
+      background: none; border: none; cursor: pointer; border-radius: 10px;
+    }
+    .header-title {
+      font-family: 'Instrument Serif', serif !important; font-weight: 400; font-size: 40px; line-height: 1;
+      letter-spacing: -0.01em; color: var(--red); margin-top: 4px;
+    }
+    .header-count { color: var(--ink-soft); font-size: 16px; }
+    .header-search input { font-size: 16px; min-height: var(--tap); }
+    .sort-btn, .fav-filter-btn, .trash-btn { min-height: var(--tap); }
+    .fav-filter-btn, .trash-btn { min-width: var(--tap); }
+    .sort-btn { font-weight: 600; font-size: 15px; }
+    .section-tab { font-weight: 600; font-size: 15px; min-height: 36px; }
+    .section-tab.active { background: var(--navy) !important; color: var(--bg) !important; }
+
+    /* Kort */
+    .card { background: var(--card); border: 1px solid var(--border); box-shadow: none; }
+    .card-word { font-weight: 400; font-size: 36px; color: var(--red); letter-spacing: -0.005em; }
+    .card-meta { font-size: 15px; font-weight: 500; color: var(--ink-soft); font-style: normal; }
+    .card-def { color: var(--def); }
+    .card-comment { color: var(--ink-soft); }
+    .card-quote { color: var(--red); border-left: 2px solid var(--crimson); padding-left: 12px; }
+    .card-edit-btn { min-height: 36px; font-size: 15px; }
+
+    /* Knapper & modal */
+    .add-btn { background: var(--crimson); color: var(--bg); box-shadow: 0 6px 20px rgba(120,0,0,0.25); }
+    .btn-add { background: var(--crimson) !important; color: var(--bg) !important; font-weight: 700; font-size: 17px; min-height: 48px; }
+    .btn-cancel { font-weight: 600; font-size: 17px; min-height: 48px; }
+    .btn-lookup { font-size: 15px; min-height: var(--tap); }
+    .modal { background: var(--bg); }
+    .modal-title { font-weight: 400; font-size: 34px; color: var(--red); }
+    .modal input, .modal textarea { background: var(--card); border-color: var(--border); color: var(--ink); font-size: 17px; }
+
+    .flash-word { font-weight: 400 !important; color: var(--red); }
+    .flash-label { color: var(--crimson); font-weight: 600; font-size: 15px; }
+    .flash-next { background: var(--navy); color: var(--bg); font-weight: 700; font-size: 17px; min-height: 52px; }
+    .empty-title { font-weight: 400; color: var(--red); font-size: 30px; }
+
+    /* ── Forside ── */
+    .home {
+      display: none; width: 100%; max-width: 480px;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 24px calc(110px + var(--safe-bottom));
+    }
+    .home.open { display: block; }
+    .home-top { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); }
+    .brand { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; color: var(--red); }
+    .home-top .section-tabs { margin: 0; }
+
+    .hero { margin-top: 40px; }
+    .hero-date {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 17px; color: var(--navy);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-date::before { content: ''; width: 28px; height: 3px; background: var(--crimson); border-radius: 2px; }
+    .hero-word {
+      font-family: 'Instrument Serif', serif; font-weight: 400;
+      font-size: clamp(54px, 18vw, 92px); line-height: 0.92; letter-spacing: -0.025em;
+      color: var(--red); margin: 18px 0 0; overflow-wrap: anywhere; hyphens: manual;
+    }
+    .hero-def { font-family: 'EB Garamond', serif; font-size: 21px; line-height: 1.45; color: var(--navy); margin-top: 24px; max-width: 34ch; }
+    .hero-comment { font-family: 'EB Garamond', serif; font-style: italic; font-size: 18px; line-height: 1.5; color: var(--ink-soft); margin-top: 14px; max-width: 36ch; }
+    .hero-quote {
+      font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; line-height: 1.3;
+      color: var(--red); margin-top: 22px; padding: 2px 0 2px 16px; border-left: 3px solid var(--blue);
+    }
+    .hero-actions { display: flex; gap: 8px; margin-top: 24px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 18px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px;
+      border-radius: 999px; cursor: pointer; border: 1.5px solid rgba(0,48,73,0.22); background: transparent; color: var(--navy);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .pill:active { background: rgba(0,48,73,0.06); }
+    .pill.fav.active { color: var(--crimson); border-color: var(--crimson); background: rgba(193,18,31,0.06); }
+    .pill.fav.active svg { fill: var(--crimson); }
+
+    .recent { margin-top: 52px; }
+    .recent-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; color: var(--navy);
+      padding-bottom: 8px; border-bottom: 2px solid var(--blue);
+    }
+    .recent-list { list-style: none; }
+    .recent-item { border-bottom: 1px solid rgba(102,155,188,0.4); }
+    .recent-btn {
+      width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      min-height: 60px; padding: 14px 0; background: none; border: none; cursor: pointer; text-align: left;
+    }
+    .recent-word { font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.05; color: var(--navy); transition: color 0.15s; }
+    .recent-date { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 16px; color: var(--ink-soft); white-space: nowrap; }
+    .recent-def { display: none; font-family: 'EB Garamond', serif; font-size: 18px; line-height: 1.5; color: var(--def); padding: 0 0 16px; }
+    .recent-item.open .recent-def { display: block; }
+    .recent-item.open .recent-word { color: var(--red); }
+
+    /* Bundbar i tommelfingerzonen */
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: none;
+      padding: 12px 16px calc(12px + var(--safe-bottom));
+      background: linear-gradient(to top, var(--bg) 70%, rgba(253,240,213,0));
+    }
+    .tabbar.open { display: block; }
+    .tabbar-inner { max-width: 448px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 56px; gap: 10px; }
+    .tabbar button {
+      min-height: 56px; border-radius: 18px; cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .tab-primary { background: var(--navy); color: var(--bg); border: none; }
+    .tab-primary .count { font-weight: 500; opacity: 0.7; }
+    .tab-secondary { background: var(--card); color: var(--navy); border: 1.5px solid var(--navy); }
+    .tab-add { background: var(--crimson); color: var(--bg); border: none; }
+    .home-empty { margin-top: 64px; }
+    .home-empty h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; color: var(--red); }
+    .home-empty p { font-family: 'EB Garamond', serif; font-size: 19px; color: var(--ink-soft); margin-top: 8px; }
+
+    /* Tilgængelighed */
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <div class="header-title" id="headerTitle">Dagens Ord</div>
+  <main class="home" id="homeView">
+    <div class="home-top">
+      <div class="brand">Dagens Ord</div>
+      <div class="section-tabs">
+        <button class="section-tab active" data-section="da" onclick="switchSection('da')">Dansk</button>
+        <button class="section-tab" data-section="en" onclick="switchSection('en')">Engelsk</button>
+      </div>
+    </div>
+    <div id="homeBody"></div>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Navigation">
+    <div class="tabbar-inner">
+      <button class="tab-primary" onclick="openArchive()">Alle ord <span class="count" id="tabCount"></span></button>
+      <button class="tab-secondary" onclick="toggleFlash()">Flashcards</button>
+      <button class="tab-add" onclick="openModal()" aria-label="Tilføj nyt ord"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+    </div>
+  </nav>
+
+  <div class="header" id="mainHeader">
+    <div class="header-top"><button class="back-btn" id="backBtn" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Forside</button></div>
+    <div class="header-title" id="headerTitle">Alle ord</div>
     <div class="section-tabs" id="sectionTabs">
       <button class="section-tab active" data-section="da" onclick="switchSection('da')">Dansk</button>
       <button class="section-tab" data-section="en" onclick="switchSection('en')">Engelsk</button>
@@ -812,7 +976,8 @@
   let editingId = null;
   let sortMode = 'alpha';
   let searchTerm = '';
-  let viewMode = 'main';
+  let viewMode = 'home';
+  let flashReturn = 'home';
   let showFavoritesOnly = false;
   let flashMode = 'word';
   let flashQueue = [];
@@ -847,22 +1012,28 @@
   }
 
   function applyViewChrome() {
+    const inHome    = viewMode === 'home';
     const inDeleted = viewMode === 'deleted';
     const inFlash   = viewMode === 'flash';
+    document.getElementById('homeView').classList.toggle('open', inHome);
+    document.getElementById('tabbar').classList.toggle('open', inHome);
+    document.getElementById('mainHeader').style.display = inHome ? 'none' : '';
     document.getElementById('trashBtn').classList.toggle('active', inDeleted);
     document.getElementById('flashBtn').classList.toggle('active', inFlash);
     document.getElementById('sortBtn').style.display        = inDeleted || inFlash ? 'none' : '';
     document.getElementById('headerSearch').style.display   = inDeleted || inFlash ? 'none' : '';
     document.getElementById('favFilterBtn').style.display   = inFlash ? 'none' : '';
     document.getElementById('trashBtn').style.display       = inFlash ? 'none' : '';
-    document.getElementById('addBtn').style.display         = inDeleted || inFlash ? 'none' : '';
+    document.getElementById('flashBtn').style.display       = inFlash ? 'none' : '';
+    document.getElementById('addBtn').style.display         = inHome || inDeleted || inFlash ? 'none' : '';
     document.getElementById('restoreAllBtn').style.display  = inDeleted ? 'inline-flex' : 'none';
     document.getElementById('emptyTrashBtn').style.display  = inDeleted ? 'inline-flex' : 'none';
-    document.getElementById('cardList').style.display       = inFlash ? 'none' : '';
+    document.getElementById('cardList').style.display       = inFlash || inHome ? 'none' : '';
     document.getElementById('flashWrap').classList.toggle('open', inFlash);
     document.body.classList.toggle('flash-locked', inFlash);
     if (!inFlash) window.scrollTo(0, 0);
-    document.getElementById('headerTitle').textContent = inDeleted ? 'Papirkurv' : inFlash ? 'Flashcards' : 'Dagens Ord';
+    document.getElementById('headerTitle').textContent = inDeleted ? 'Papirkurv' : inFlash ? 'Flashcards' : 'Alle ord';
+    document.getElementById('backBtn').lastChild.textContent = inDeleted ? 'Alle ord' : 'Forside';
   }
 
   function getVisibleWords() {
@@ -960,7 +1131,8 @@
   }
 
   function toggleFlash() {
-    viewMode = viewMode === 'flash' ? 'main' : 'flash';
+    if (viewMode === 'flash') { viewMode = flashReturn; }
+    else { flashReturn = viewMode === 'deleted' ? 'main' : viewMode; viewMode = 'flash'; }
     applyViewChrome();
     if (viewMode === 'flash') {
       flashQueue = [];
@@ -1132,7 +1304,101 @@
   function restoreWordBtn(id, e) { e.stopPropagation(); restoreWord(id); }
   function permDeleteBtn(id, e)  { e.stopPropagation(); permanentlyDeleteWord(id); }
 
+  function goBack() {
+    if (viewMode === 'deleted') viewMode = 'main';
+    else if (viewMode === 'flash') { toggleFlash(); return; }
+    else viewMode = 'home';
+    applyViewChrome();
+    renderAll();
+  }
+
+  function openArchive() {
+    viewMode = 'main';
+    applyViewChrome();
+    renderAll();
+  }
+
+  function entryDate(entry) {
+    if (entry.id > 1e12) return new Date(entry.id);
+    const d = parseSeedDate(section, entry.date || '');
+    return isNaN(d) ? new Date(0) : d;
+  }
+
+  function wordsByDate() {
+    const endOfToday = new Date(); endOfToday.setHours(23, 59, 59, 999);
+    return loadWords()
+      .map(w => ({ w, d: entryDate(w) }))
+      .filter(x => x.d <= endOfToday)
+      .sort((a, b) => (b.d - a.d) || (b.w.id - a.w.id));
+  }
+
+  function formatDay(d) {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const day = new Date(d); day.setHours(0, 0, 0, 0);
+    const diff = Math.round((today - day) / 86400000);
+    if (section === 'en') {
+      if (diff === 0) return 'Today';
+      if (diff === 1) return 'Yesterday';
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    }
+    if (diff === 0) return 'I dag';
+    if (diff === 1) return 'I går';
+    const sameYear = d.getFullYear() === today.getFullYear();
+    return d.toLocaleDateString('da-DK', sameYear ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function heroDateText(d) {
+    const s = d.toLocaleDateString(section === 'en' ? 'en-GB' : 'da-DK', { weekday: 'long', day: 'numeric', month: 'long' });
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  function renderHome() {
+    const body = document.getElementById('homeBody');
+    const all = loadWords();
+    document.getElementById('tabCount').textContent = all.length;
+    const sorted = wordsByDate();
+    if (sorted.length === 0) {
+      body.innerHTML = `<div class="home-empty"><h2>Intet ord endnu</h2><p>Tryk på + for at tilføje dit første ord.</p></div>`;
+      return;
+    }
+    const { w: hero, d: heroDate } = sorted[0];
+    const heart = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+    const recent = sorted.slice(1, 7);
+    body.innerHTML = `
+      <section class="hero" aria-label="Dagens ord">
+        <div class="hero-date">${heroDateText(heroDate)}</div>
+        <h1 class="hero-word">${hero.word}</h1>
+        ${hero.def ? `<p class="hero-def">${hero.def}</p>` : ''}
+        ${hero.comment ? `<p class="hero-comment">${hero.comment}</p>` : ''}
+        ${hero.quote ? `<blockquote class="hero-quote">${hero.quote}</blockquote>` : ''}
+        <div class="hero-actions">
+          <button class="pill fav ${hero.favorite ? 'active' : ''}" onclick="toggleFavorite(${hero.id}, event)" aria-pressed="${!!hero.favorite}">${heart}${hero.favorite ? 'Favorit' : 'Gem som favorit'}</button>
+          <button class="pill" onclick="openEditModal(${hero.id}, event)">Rediger</button>
+        </div>
+      </section>
+      ${recent.length ? `<section class="recent">
+        <h2 class="recent-title">${section === 'en' ? 'Recent days' : 'De seneste dage'}</h2>
+        <ul class="recent-list">
+          ${recent.map(({ w, d }) => `
+            <li class="recent-item">
+              <button class="recent-btn" aria-expanded="false" onclick="toggleRecent(this)">
+                <span class="recent-word">${w.word}</span>
+                <span class="recent-date">${formatDay(d)}</span>
+              </button>
+              ${w.def ? `<div class="recent-def">${w.def}</div>` : ''}
+            </li>`).join('')}
+        </ul>
+      </section>` : ''}`;
+  }
+
+  function toggleRecent(btn) {
+    const item = btn.closest('.recent-item');
+    const open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+
   function renderAll() {
+    if (viewMode === 'home') { renderHome(); updateTrashBadge(); return; }
     if (viewMode === 'deleted') renderDeleted();
     else renderMain();
     updateTrashBadge();
@@ -1427,7 +1693,9 @@
     const quote   = cap(document.getElementById('inputQuote').value.trim());
     if (!word) return;
 
-    const today = new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'long' });
+    const today = section === 'en'
+      ? new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+      : new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
     const entry = { id: Date.now(), word, def, comment, quote, date: today };
 
     const words = loadWords();
@@ -1648,6 +1916,7 @@
   initializeSection('da', SEED_DA, RECOVERY_DA);
   initializeSection('en', SEED_EN, RECOVERY_EN);
 
+  applyViewChrome();
   renderAll();
 </script>
 </body>
