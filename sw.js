@@ -23,7 +23,7 @@ self.addEventListener('fetch', e => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
       })
-      .catch(() => caches.match(req).then(r => r || caches.match('/')))
+      .catch(() => caches.match(req).then(r => r || caches.match('./')))
   );
 });
 
@@ -35,13 +35,13 @@ self.addEventListener('push', e => {
     icon: 'icons/icon-192.png',
     badge: 'icons/icon-192.png',
     tag: 'dagens-ord',
-    data: { url: data.url || '/' },
+    data: { url: data.url || self.registration.scope },
   }));
 });
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = (e.notification.data && e.notification.data.url) || '/';
+  const url = (e.notification.data && e.notification.data.url) || self.registration.scope;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     for (const c of list) { if ('focus' in c) { c.navigate(url); return c.focus(); } }
     return self.clients.openWindow(url);
