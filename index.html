@@ -632,8 +632,15 @@
     .practice .arrow { animation: nudge 3.2s ease-in-out 1.2s infinite; }
     @keyframes nudge { 0%, 88%, 100% { transform: none; } 92% { transform: translateX(4px); } 96% { transform: translateX(-1px); } }
     .p-type svg { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
-    .p-type.wiggle svg { animation: wiggle .7s cubic-bezier(.3,1.4,.5,1); }
-    @keyframes wiggle { 0% { transform: none; } 25% { transform: rotate(-18deg) scale(1.12); } 55% { transform: rotate(10deg) scale(1.05); } 80% { transform: rotate(-4deg); } 100% { transform: none; } }
+    .p-type.wiggle svg { animation: wiggle .9s cubic-bezier(.4,0,.2,1); }
+    @keyframes wiggle { 0% { transform: none; } 35% { transform: rotate(-6deg) scale(1.04); } 70% { transform: rotate(2deg); } 100% { transform: none; } }
+    /* Valgte knapper i Øv dig med samme kornede farveflade som dagens ord */
+    .p-type.on, .seg button.on, .p-setup .p-btn { position: relative; isolation: isolate; overflow: hidden; }
+    .p-type.on { background: radial-gradient(70% 60% at 95% 0%, rgba(226,128,80,.7) 0%, transparent 65%), radial-gradient(80% 70% at 0% 100%, #3E0509 0%, transparent 70%), linear-gradient(160deg, #8E1410 0%, #780000 45%, #5A0309 100%); border-color: transparent; }
+    .seg button.on { background: radial-gradient(70% 90% at 95% 0%, rgba(102,155,188,.75) 0%, transparent 65%), radial-gradient(80% 90% at 0% 100%, #001522 0%, transparent 70%), linear-gradient(160deg, #0C4466 0%, #003049 50%, #00253A 100%); }
+    .p-setup .p-btn { background: radial-gradient(70% 90% at 95% 0%, rgba(102,155,188,.75) 0%, transparent 65%), radial-gradient(80% 90% at 0% 100%, #001522 0%, transparent 70%), linear-gradient(160deg, #0C4466 0%, #003049 50%, #00253A 100%); }
+    .p-type.on::before, .seg button.on::before, .p-setup .p-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain); background-size: 200px; mix-blend-mode: overlay; opacity: .55; border-radius: inherit; }
+    .p-type { transition: background .45s ease, color .45s ease, border-color .45s ease; }
     .fx-fresh .p-card { animation: card-in .45s cubic-bezier(.2,.7,.2,1); }
     .fx-fresh .p-options .radio { animation: rise .4s cubic-bezier(.2,.7,.2,1) both; }
     .fx-fresh .p-options .radio:nth-child(2) { animation-delay: .05s; }
