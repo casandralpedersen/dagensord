@@ -43,6 +43,15 @@ Ingen andre filer. Alt er inline.
 
 ---
 
+## Casandras ord og følgere
+
+- Casandras liste ligger online i Netlify Blobs (store `dagensord`, nøgler `casandra-da` og `casandra-en`) og hentes via `netlify/functions/words.mjs`.
+- Alle kan læse listen. Kun Casandra kan rette den: hun logger ind under profil-knappen med adgangskoden fra miljøvariablen `DAGENSORD_ADMIN_PASSWORD` på Netlify.
+- Første gang hun logger ind, og der ikke ligger en liste online, bliver listen fra den enhed, hun logger ind på, flyttet op.
+- Besøgende kan slå "Vis Casandras ord" til og fra. Deres egne ord gemmes kun i deres egen browser (`dagensord-v1` / `dagensord-en-v1`).
+- Favoritter på Casandras ord gemmes lokalt pr. enhed (`dagensord-casandra-favs-*`).
+- Hvis serveren ikke kan nås, og der ikke er en gemt kopi, vises de indbyggede ord (`SEED_DA` / `SEED_EN`).
+
 ## Data-model
 
 Hvert ord gemmes som et objekt i `localStorage` under nøglen `dagensord-v1`:

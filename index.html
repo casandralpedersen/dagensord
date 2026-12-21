@@ -377,6 +377,34 @@
     .btn-add { flex: 1; background: var(--navy); color: var(--bg); border: none; }
     .btn-cancel { padding: 0 24px; background: transparent; color: var(--navy); border: 1.5px solid var(--line); }
 
+    /* ── Profil ── */
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .profile-btn { width: 36px; height: 36px; }
+    .profile-text { font-size: 18px; line-height: 1.5; color: var(--def); margin-bottom: 16px; }
+    .profile-status { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; color: var(--muted); min-height: 20px; margin-bottom: 12px; }
+    .profile-error { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; color: var(--red); min-height: 20px; margin: -4px 0 8px 6px; }
+    .switch-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 0 18px;
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; color: var(--navy); text-align: left;
+    }
+    .switch { width: 50px; height: 30px; border-radius: 999px; background: rgba(0,48,73,.18); position: relative; flex-shrink: 0; transition: background .2s; }
+    .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
+    .switch.on { background: var(--navy); }
+    .switch.on::after { transform: translateX(20px); }
+    .owner-login { margin-top: 18px; }
+    .owner-login summary { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; color: var(--muted); cursor: pointer; padding: 10px 6px; list-style: none; }
+    .owner-login summary::-webkit-details-marker { display: none; }
+    .owner-login form { margin-top: 8px; }
+    .owner-login .btn-add { width: 100%; }
+    .by { color: var(--red); font-weight: 600; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(100px + var(--safe-bottom)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 30;
+      background: var(--navy); color: var(--bg); border-radius: 999px; padding: 12px 20px; max-width: calc(100% - 32px);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; transition: opacity .2s, transform .2s; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -388,7 +416,7 @@
   <main class="home" id="homeView">
     <div class="home-top">
       <div class="brand">Dagens Ord</div>
-      <button class="lang-btn" onclick="toggleLang()" aria-label="Skift sprog"><span data-lang="da" class="on">DA</span><span data-lang="en">EN</span></button>
+      <div class="top-right"><button class="lang-btn" onclick="toggleLang()" aria-label="Skift sprog"><span data-lang="da" class="on">DA</span><span data-lang="en">EN</span></button><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
     </div>
     <div id="homeBody"></div>
   </main>
@@ -416,7 +444,7 @@
   <div class="header" id="mainHeader">
     <div class="header-top">
       <button class="icon-btn back-btn" id="backBtn" onclick="goBack()" aria-label="Tilbage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <button class="lang-btn" onclick="toggleLang()" aria-label="Skift sprog"><span data-lang="da" class="on">DA</span><span data-lang="en">EN</span></button>
+      <div class="top-right"><button class="lang-btn" onclick="toggleLang()" aria-label="Skift sprog"><span data-lang="da" class="on">DA</span><span data-lang="en">EN</span></button><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
     </div>
     <div class="header-title" id="headerTitle">Alle ord</div>
     <div class="header-meta"><div class="header-count" id="wordCount"></div></div>
@@ -483,6 +511,12 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="profileOverlay" onclick="if (event.target === this) closeProfile()">
+    <div class="modal" id="profileBody"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
   const KEYS = {
     da: { words: 'dagensord-v1',    deleted: 'dagensord-deleted-v1'    },
@@ -503,8 +537,208 @@
 
   function readStorage(key)  { try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; } }
   function writeStorage(key, words) { localStorage.setItem(key, JSON.stringify(words)); }
-  function loadWords()        { try { return JSON.parse(localStorage.getItem(KEYS[section].words))   || []; } catch { return []; } }
-  function saveWords(words)   { localStorage.setItem(KEYS[section].words,   JSON.stringify(words)); }
+  function readOrNull(key)    { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
+  function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  /* ── Casandras offentlige liste ──
+     Casandras ord hentes fra Netlify og gemmes som kopi på enheden (virker også offline).
+     Besøgende kan slå hendes ord til og fra; deres egne ord ligger kun i deres egen browser.
+     Kun Casandra (logget ind med adgangskode) kan rette i hendes liste. */
+  const API = '/.netlify/functions/words';
+  const OWNER_KEY  = 'dagensord-owner-pw';
+  const FOLLOW_KEY = 'dagensord-follow-casandra';
+  const CAS = {
+    da: { cache: 'dagensord-casandra-da', favs: 'dagensord-casandra-favs-da', dirty: 'dagensord-casandra-dirty-da' },
+    en: { cache: 'dagensord-casandra-en', favs: 'dagensord-casandra-favs-en', dirty: 'dagensord-casandra-dirty-en' },
+  };
+  let ownerPw   = localStorage.getItem(OWNER_KEY) || '';
+  let following = localStorage.getItem(FOLLOW_KEY) !== '0';
+  let syncState = 'idle'; // idle | saving | saved | error
+  const isOwner = () => !!ownerPw;
+
+  function seedList(s) {
+    const seed = s === 'en' ? SEED_EN : SEED_DA;
+    return [...seed].reverse().map(w => ({ ...w, pos: w.pos || SEED_POS[s][w.id] || '' }));
+  }
+  function casandraWords(s) {
+    const cached = readOrNull(CAS[s].cache);
+    return Array.isArray(cached) ? cached : seedList(s);
+  }
+  function casandraFavs(s) { return new Set(readStorage(CAS[s].favs)); }
+
+  function loadWords() {
+    const favs = casandraFavs(section);
+    const cas = casandraWords(section).map(w => ({ ...w, favorite: favs.has(w.id), ro: !isOwner(), src: 'casandra' }));
+    if (isOwner()) return cas;
+    const own = readStorage(KEYS[section].words);
+    if (!following) return own;
+    const casIds = new Set(cas.map(w => w.id));
+    return [...own.filter(w => !casIds.has(w.id)), ...cas];
+  }
+
+  function stripMeta({ ro, src, favorite, ...w }) { return w; }
+
+  function saveWords(words) {
+    const favs = casandraFavs(section);
+    (isOwner() ? words : words.filter(w => w.src === 'casandra'))
+      .forEach(w => w.favorite ? favs.add(w.id) : favs.delete(w.id));
+    writeStorage(CAS[section].favs, [...favs]);
+
+    if (isOwner()) {
+      writeStorage(CAS[section].cache, words.map(stripMeta));
+      localStorage.setItem(CAS[section].dirty, '1');
+      pushCasandra(section);
+      return;
+    }
+
+    const visibleIds = new Set(words.map(w => w.id));
+    const casIds = new Set(following ? casandraWords(section).map(w => w.id) : []);
+    // Egne ord, der er skjult fordi Casandra har samme ord, bevares uændret
+    const hidden = readStorage(KEYS[section].words).filter(w => casIds.has(w.id) && !visibleIds.has(w.id));
+    const own = words.filter(w => w.src !== 'casandra').map(({ ro, src, ...w }) => w);
+    writeStorage(KEYS[section].words, [...own, ...hidden]);
+  }
+
+  let pushTimers = {};
+  function pushCasandra(s) {
+    clearTimeout(pushTimers[s]);
+    pushTimers[s] = setTimeout(async () => {
+      if (!isOwner()) return;
+      setSync('saving');
+      try {
+        const res = await fetch(API, {
+          method: 'PUT',
+          headers: { 'content-type': 'application/json', 'x-admin-password': ownerPw },
+          body: JSON.stringify({ lang: s, words: casandraWords(s) }),
+        });
+        if (res.status === 401) { setSync('error'); toast('Du er logget ud. Log ind igen for at gemme.'); return; }
+        if (!res.ok) throw new Error();
+        localStorage.removeItem(CAS[s].dirty);
+        setSync('saved');
+      } catch {
+        setSync('error');
+        toast('Kunne ikke gemme online. Prøver igen, når du er på nettet.');
+      }
+    }, 600);
+  }
+
+  async function pullCasandra(s) {
+    try {
+      const res = await fetch(`${API}?lang=${s}`, { cache: 'no-store' });
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (Array.isArray(data.words)) writeStorage(CAS[s].cache, data.words);
+      return Array.isArray(data.words);
+    } catch { return false; }
+  }
+
+  async function syncAll() {
+    for (const s of ['da', 'en']) {
+      if (isOwner() && localStorage.getItem(CAS[s].dirty)) pushCasandra(s);
+      else await pullCasandra(s);
+    }
+    renderAll();
+  }
+
+  function setSync(state) {
+    syncState = state;
+    const el = document.getElementById('syncStatus');
+    if (el) el.textContent = { idle: '', saving: 'Gemmer…', saved: 'Alt er gemt online', error: 'Ikke gemt online endnu' }[state];
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  /* ── Profil-ark ── */
+  function openProfile() {
+    renderProfile();
+    document.getElementById('profileOverlay').classList.add('open');
+  }
+  function closeProfile() { document.getElementById('profileOverlay').classList.remove('open'); }
+
+  function renderProfile() {
+    const box = document.getElementById('profileBody');
+    if (isOwner()) {
+      box.innerHTML = `
+        <div class="modal-title">Hej Casandra</div>
+        <p class="profile-text">Du er logget ind. Når du tilføjer, retter eller sletter et ord, ser alle, der følger dig, ændringen.</p>
+        <p class="profile-status" id="syncStatus"></p>
+        <div class="modal-actions"><button class="btn-cancel" onclick="logout()">Log ud</button><button class="btn-add" onclick="closeProfile()">Færdig</button></div>`;
+      setSync(syncState);
+      return;
+    }
+    box.innerHTML = `
+      <div class="modal-title">Casandras ord</div>
+      <p class="profile-text">Dagens Ord er Casandras ordsamling. Slå hendes ord til for at se dem sammen med dine egne. Dine egne ord gemmes kun på denne enhed.</p>
+      <button class="switch-row" role="switch" aria-checked="${following}" onclick="toggleFollow()">
+        <span>Vis Casandras ord</span><span class="switch ${following ? 'on' : ''}"></span>
+      </button>
+      <details class="owner-login">
+        <summary>Er du Casandra? Log ind</summary>
+        <form onsubmit="login(event)">
+          <label class="field-label" for="ownerPw">Adgangskode</label>
+          <input type="password" id="ownerPw" autocomplete="current-password">
+          <p class="profile-error" id="loginError"></p>
+          <button class="btn-add" type="submit" id="loginBtn">Log ind</button>
+        </form>
+      </details>`;
+  }
+
+  function toggleFollow() {
+    following = !following;
+    localStorage.setItem(FOLLOW_KEY, following ? '1' : '0');
+    heroPick = null;
+    renderProfile();
+    renderAll();
+  }
+
+  async function login(e) {
+    e.preventDefault();
+    const pw = document.getElementById('ownerPw').value;
+    const err = document.getElementById('loginError');
+    const btn = document.getElementById('loginBtn');
+    if (!pw) return;
+    btn.disabled = true; btn.textContent = 'Logger ind…'; err.textContent = '';
+    try {
+      const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-password': pw }, body: JSON.stringify({ action: 'login' }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Kunne ikke logge ind');
+      ownerPw = pw;
+      localStorage.setItem(OWNER_KEY, pw);
+      // Første gang: hvis der ikke ligger en liste online endnu, flyttes listen fra denne enhed op.
+      for (const s of ['da', 'en']) {
+        const exists = await pullCasandra(s);
+        if (!exists) {
+          const local = readStorage(KEYS[s].words).map(({ favorite, ...w }) => w);
+          writeStorage(CAS[s].cache, local.length ? local : seedList(s));
+          localStorage.setItem(CAS[s].dirty, '1');
+          pushCasandra(s);
+        }
+      }
+      heroPick = null;
+      renderProfile();
+      renderAll();
+      toast('Logget ind som Casandra');
+    } catch (ex) {
+      err.textContent = ex.message === 'Failed to fetch' ? 'Ingen forbindelse' : ex.message;
+      btn.disabled = false; btn.textContent = 'Log ind';
+    }
+  }
+
+  function logout() {
+    ownerPw = '';
+    localStorage.removeItem(OWNER_KEY);
+    heroPick = null;
+    renderProfile();
+    renderAll();
+    toast('Logget ud');
+  }
   function loadDeleted()      { try { return JSON.parse(localStorage.getItem(KEYS[section].deleted)) || []; } catch { return []; } }
   function saveDeleted(words) { localStorage.setItem(KEYS[section].deleted, JSON.stringify(words)); }
 
@@ -568,7 +802,7 @@
       const locale = section === 'en' ? 'en' : 'da';
       return words.slice().sort((a, b) => a.word.localeCompare(b.word, locale, { sensitivity: 'base' }));
     }
-    return words;
+    return words.slice().sort((a, b) => (entryDate(b) - entryDate(a)) || (b.id - a.id));
   }
 
   function toggleFavorite(id, e) {
@@ -601,10 +835,11 @@
   function deleteWord(id) {
     const words = loadWords();
     const entry = words.find(w => w.id === id);
+    if (entry && entry.ro) return;
     if (entry) {
       const deleted = loadDeleted();
       const today = new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'long' });
-      deleted.unshift({ ...entry, deletedAt: today });
+      deleted.unshift({ ...stripMeta(entry), favorite: entry.favorite, deletedAt: today });
       saveDeleted(deleted);
     }
     saveWords(words.filter(w => w.id !== id));
@@ -800,9 +1035,9 @@
 
   function cardBody(entry) {
     return `
-      ${entry.def ? `<div class="card-def">${entry.def}</div>` : ''}
-      ${entry.comment ? `<div class="card-comment">${entry.comment}</div>` : ''}
-      ${entry.quote ? `<div class="card-quote">“${entry.quote}”</div>` : ''}`;
+      ${entry.def ? `<div class="card-def">${esc(entry.def)}</div>` : ''}
+      ${entry.comment ? `<div class="card-comment">${esc(entry.comment)}</div>` : ''}
+      ${entry.quote ? `<div class="card-quote">“${esc(entry.quote)}”</div>` : ''}`;
   }
 
   function createCard(entry) {
@@ -813,20 +1048,20 @@
       <div class="card-head">
         ${tileFor(entry)}
         <div class="card-title">
-          <div class="card-word">${entry.word}</div>
-          <div class="card-meta">${entry.pos ? posLabel(entry.pos) + ' · ' : ''}${entry.date}</div>
+          <div class="card-word">${esc(entry.word)}</div>
+          <div class="card-meta">${entry.ro ? '<span class="by">Casandra</span> · ' : ''}${entry.pos ? posLabel(entry.pos) + ' · ' : ''}${esc(entry.date)}</div>
         </div>
         <button class="icon-btn fav card-fav-btn ${entry.favorite ? 'active' : ''}" onclick="toggleFavorite(${entry.id}, event)" aria-pressed="${!!entry.favorite}" aria-label="Favorit">${HEART}</button>
       </div>
       <div class="card-expand"><div>
         <div class="card-body">
           ${cardBody(entry)}
-          <div class="card-actions">
+          ${entry.ro ? '' : `<div class="card-actions">
             <button class="chip solid" onclick="openEditModal(${entry.id}, event)">${PEN} Rediger</button>
-          </div>
+          </div>`}
         </div>
       </div></div>`;
-    makeSwipeCard(card, entry, deleteWord, null);
+    makeSwipeCard(card, entry, entry.ro ? null : deleteWord, null);
     return card;
   }
 
@@ -838,8 +1073,8 @@
       <div class="card-head">
         ${tileFor(entry)}
         <div class="card-title">
-          <div class="card-word">${entry.word}</div>
-          <div class="card-meta">${entry.date} · Slettet ${entry.deletedAt}</div>
+          <div class="card-word">${esc(entry.word)}</div>
+          <div class="card-meta">${esc(entry.date)} · Slettet ${esc(entry.deletedAt)}</div>
         </div>
       </div>
       <div class="card-expand"><div>
@@ -920,7 +1155,7 @@
     const en = section === 'en';
     const sorted = wordsByDate();
     if (sorted.length === 0) {
-      body.innerHTML = `<div class="home-empty"><h2>Intet ord endnu</h2><p>Tryk på + nederst for at tilføje dit første ord.</p></div>`;
+      body.innerHTML = `<div class="home-empty"><h2>Intet ord endnu</h2><p>Tryk på + nederst for at tilføje dit første ord${following || isOwner() ? '' : ', eller slå Casandras ord til'}.</p>${following || isOwner() ? '' : '<button class="chip solid" style="margin-top:16px" onclick="toggleFollow()">Vis Casandras ord</button>'}</div>`;
       return;
     }
     const picked = sorted.find(x => x.w.id === heroPick);
@@ -935,14 +1170,14 @@
           <span class="hero-label">${isToday ? (en ? 'Word of the day' : 'Dagens ord') : (en ? 'From the archive' : 'Fra arkivet')}</span>
           <span class="hero-date">${heroDateText(heroDate)}</span>
         </div>
-        <h1 class="hero-word">${hero.word}</h1>
-        ${hero.pos ? `<div class="hero-pos">${posLabel(hero.pos).toLowerCase()}</div>` : ''}
-        ${hero.def ? `<p class="hero-def">${hero.def}</p>` : ''}
-        ${hero.comment ? `<p class="hero-comment">${hero.comment}</p>` : ''}
-        ${hero.quote ? `<blockquote class="hero-quote">“${hero.quote}”</blockquote>` : ''}
+        <h1 class="hero-word">${esc(hero.word)}</h1>
+        ${hero.pos || hero.ro ? `<div class="hero-pos">${[hero.pos ? posLabel(hero.pos).toLowerCase() : '', hero.ro ? (en ? 'from Casandra' : 'fra Casandra') : ''].filter(Boolean).join(' · ')}</div>` : ''}
+        ${hero.def ? `<p class="hero-def">${esc(hero.def)}</p>` : ''}
+        ${hero.comment ? `<p class="hero-comment">${esc(hero.comment)}</p>` : ''}
+        ${hero.quote ? `<blockquote class="hero-quote">“${esc(hero.quote)}”</blockquote>` : ''}
         <div class="hero-actions">
           <button class="icon-btn fav ${hero.favorite ? 'active' : ''}" onclick="toggleFavorite(${hero.id}, event)" aria-pressed="${!!hero.favorite}" aria-label="Favorit">${HEART}</button>
-          <button class="chip" onclick="openEditModal(${hero.id}, event)">${PEN} Rediger</button>
+          ${hero.ro ? '' : `<button class="chip" onclick="openEditModal(${hero.id}, event)">${PEN} Rediger</button>`}
           ${isToday ? '' : `<button class="chip ghost" onclick="pickHero(${hero.id})">${en ? 'Back to today' : 'Tilbage til i dag'}</button>`}
         </div>
       </section>
@@ -955,7 +1190,7 @@
         ${recent.map(({ w, d }) => `
           <button class="mini ${w.id === heroPick ? 'active' : ''}" onclick="pickHero(${w.id})">
             ${tileFor(w)}
-            <span class="mini-word">${w.word}</span>
+            <span class="mini-word">${esc(w.word)}</span>
             <span class="mini-date">${formatDay(d)}</span>
           </button>`).join('')}
       </div>` : ''}
@@ -1130,11 +1365,11 @@
 
     const wordFace = `
       <div class="flash-label">Ordet</div>
-      <div class="flash-word">${flashEntry.word}</div>`;
+      <div class="flash-word">${esc(flashEntry.word)}</div>`;
     const defFace = `
       <div class="flash-label">Betydning</div>
-      <div class="flash-def">${flashEntry.def}</div>`;
-    const translation = flashEntry.comment ? `<div class="flash-da">${flashEntry.comment}</div>` : '';
+      <div class="flash-def">${esc(flashEntry.def)}</div>`;
+    const translation = flashEntry.comment ? `<div class="flash-da">${esc(flashEntry.comment)}</div>` : '';
 
     front.innerHTML = (flashShowWord ? wordFace : defFace) +
       `<div class="flash-hint">Tryk for svar · swipe for næste</div>`;
@@ -1472,10 +1707,8 @@
     const deletedKey = KEYS[sectionKey].deleted;
     const current = readStorage(wordsKey);
 
-    if (current.length === 0) {
-      writeStorage(wordsKey, [...seed].reverse());
-      return;
-    }
+    // Nye besøgende får ikke Casandras ord kopieret ind i deres egen liste – de vises via "Casandras ord".
+    if (current.length === 0) return;
 
     const seedById = new Map(seed.map(w => [w.id, w]));
     let backfilled = false;
@@ -1524,6 +1757,8 @@
 
   applyViewChrome();
   renderAll();
+  syncAll();
+  window.addEventListener('online', syncAll);
 </script>
 </body>
 </html>
