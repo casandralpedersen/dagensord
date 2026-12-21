@@ -98,7 +98,6 @@
     }
     .home.open { display: block; }
     .home-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap); }
-    .brand-logo { display: block; height: 30px; width: auto; }
     .brand { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 26px; line-height: 1; color: var(--red); }
     .lang-btn {
       display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 4px; border-radius: 999px; cursor: pointer;
@@ -482,6 +481,34 @@
     .ia-pos { font-family: 'EB Garamond', serif; font-style: italic; font-size: 19px; color: var(--muted); margin-top: 10px; opacity: 0; animation: rise .5s ease 1.6s forwards; }
     .ia-def { font-family: 'EB Garamond', serif; font-size: 21px; line-height: 1.4; color: var(--def); margin-top: 6px; opacity: 0; animation: rise .6s ease 1.85s forwards; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
+    /* Intro-varianter */
+    .intro-pick { margin: 8px 0 14px; }
+    .intro-pick .field-label { display: block; font-size: 17px; color: var(--navy); font-weight: 700; margin-bottom: 8px; }
+    .intro-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .caret { display: inline-block; width: 2px; height: .9em; background: var(--red); margin-left: 3px; vertical-align: -.08em; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .intro.morph .caret { display: none; }
+    .intro.morph .ia-label, .intro.morph .ia-rule, .intro.morph .ia-pos, .intro.morph .ia-def, .intro.morph .is-field { animation: none !important; opacity: 0 !important; transition: none; }
+    .is-type .ia-pos { animation-delay: 2.1s; } .is-type .ia-def { animation-delay: 2.35s; }
+    .is-field { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px; border-radius: 999px; background: rgba(255,252,246,.8); border: 1.5px solid rgba(0,48,73,.14); color: var(--muted); font-family: 'Barlow', sans-serif; font-size: 19px; box-shadow: 0 10px 30px -18px rgba(0,48,73,.35); opacity: 0; animation: rise .45s ease .15s forwards; }
+    .is-text { color: var(--navy); }
+    .is-result { margin-top: 26px; opacity: 0; animation: rise .55s cubic-bezier(.2,.7,.2,1) var(--rd, 1.6s) forwards; }
+    .is-search .ia-label, .is-search .ia-rule, .is-search .ia-pos, .is-search .ia-def { animation-delay: 0s; }
+    .is-search .ia-rule { animation: grow .7s cubic-bezier(.6,0,.2,1) var(--rd, 1.6s) both; }
+    .is-search .ia-pos, .is-search .ia-def { opacity: 1; animation: none; }
+    .is-search .ia-label { opacity: 1; animation: none; }
+    .intro.morph .is-field { opacity: 0; transition: opacity .2s; }
+    .id-window { height: 3.15em; margin: -.6em 0 -1.05em; font-family: 'Instrument Serif', serif; font-size: clamp(54px, 16vw, 76px); line-height: 1.05; position: relative; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 36%, #000 64%, transparent); overflow: hidden; }
+    .id-col { position: absolute; left: 0; right: 0; top: 1.05em; animation: dict-scroll 2.1s cubic-bezier(.15,.7,.15,1) .4s both; }
+    .id-row { height: 1.05em; color: rgba(0,48,73,.22); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .id-row.ia-word { color: var(--navy); min-height: 0; }
+    @keyframes dict-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--to) * -1.05em)); } }
+    .is-dict .ia-pos { animation-delay: 2.5s; } .is-dict .ia-def { animation-delay: 2.7s; }
+    .intro.morph .id-window { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+    .intro.morph .id-row:not(.ia-word) { opacity: 0; transition: opacity .2s; }
+    .is-dict .id-row:not(.ia-word) { animation: fade-out .5s ease 2.4s forwards; }
+    .intro.morph .is-result > :not(.ia-word) { opacity: 0; transition: opacity .18s ease; }
+
     /* Overgang fra intro til forside */
     .intro.mesh, .intro { background: transparent; }
     .intro-bg { position: absolute; inset: 0; z-index: 0; transition: clip-path .85s cubic-bezier(.7,0,.2,1), opacity .5s ease .35s; clip-path: inset(0 0 0 0 round 0); }
@@ -489,14 +516,13 @@
     .intro.morph { pointer-events: none; }
     .intro.morph::before { opacity: 0; }
     .intro.morph .intro-bg { clip-path: var(--hx, inset(96px 18px 40% 18px round 30px)); opacity: 0; }
-    .intro.morph .ia > :not(.ia-word), .intro.morph .intro-skip { opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease; }
+    .intro.morph .ia > :not(.ia-word):not(.id-window):not(.is-result), .intro.morph .intro-skip { opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease; }
     .intro.morph .ia-word { transition: transform .85s cubic-bezier(.7,0,.2,1), color .6s ease .2s; }
     .ia-word { will-change: transform; }
     .hero.from-intro { animation: hero-reveal .9s cubic-bezier(.7,0,.2,1) both; }
     .hero.from-intro > :not(.hero-word) { animation: rise .5s ease .55s both; }
     .home.from-intro .ha-date { animation: rise .5s ease .3s both; }
     .home.from-intro .row-head, .home.from-intro .ha-list { animation: rise .55s cubic-bezier(.2,.7,.2,1) .8s both; }
-    .home.from-intro .home-top { animation: rise .5s ease .4s both; }
     @keyframes hero-reveal { from { clip-path: inset(40% 10% 40% 10% round 30px); opacity: .2; } to { clip-path: inset(0 0 0 0 round 30px); opacity: 1; } }
 
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -556,7 +582,7 @@
 
     /* ── Forside-forslag ── */
     /* A · Fokus */
-    .ha-date { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; color: var(--ink-soft); margin: 18px 2px 0; }
+    .ha-date { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; color: var(--ink-soft); margin: 10px 2px 0; }
     .home .ha-hero { margin-top: 10px; }
     .ha-hero .hero-word { margin-top: 14px; }
     .ha-list { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
@@ -623,10 +649,6 @@
   <div class="intro" id="intro" hidden onclick="endIntro()"></div>
 
   <main class="home" id="homeView">
-    <div class="home-top">
-      <img class="brand-logo" src="data:image/png;base64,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" alt="Dagens Ord" width="35" height="30">
-      <div class="top-right"><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path pathLength="1" d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
-    </div>
     <div id="homeBody"></div>
   </main>
 
@@ -638,11 +660,14 @@
       <button class="tab" data-tab="main" onclick="openArchive()" aria-label="Alle ord">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="2"/><rect x="3" y="11" width="18" height="5" rx="2"/><path pathLength="1" d="M3 20h18"/></svg>
       </button>
+      <button class="tab tab-add" onclick="openModal()" aria-label="Tilføj nyt ord">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
       <button class="tab" data-tab="flash" onclick="openFlash()" aria-label="Flashcards">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="15" height="13" rx="3"/><path pathLength="1" d="M7 4h12a3 3 0 0 1 3 3v10"/></svg>
       </button>
-      <button class="tab tab-add" onclick="openModal()" aria-label="Tilføj nyt ord">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <button class="tab" data-tab="profile" onclick="openProfile()" aria-label="Profil og Casandras ord">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
       </button>
     </div>
   </nav>
@@ -650,7 +675,6 @@
   <div class="header" id="mainHeader">
     <div class="header-top">
       <button class="icon-btn back-btn" id="backBtn" onclick="goBack()" aria-label="Tilbage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <div class="top-right"><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path pathLength="1" d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
     </div>
     <div class="header-title" id="headerTitle">Alle ord</div>
     <div class="header-meta"><div class="header-count" id="wordCount"></div></div>
@@ -877,7 +901,7 @@
         </div>
       </div>
       ${reminderRow()}
-      <button class="chip" style="margin-top:4px" onclick="closeProfile(); goHome(); setTimeout(() => startIntro(true), 350)">Se introen igen</button>
+      ${introRow()}
         <div class="modal-actions"><button class="btn-cancel" onclick="logout()">Log ud</button><button class="btn-add" onclick="closeProfile()">Færdig</button></div>`;
       setSync(syncState);
       return;
@@ -896,7 +920,7 @@
         </div>
       </div>
       ${reminderRow()}
-      <button class="chip" style="margin-top:4px" onclick="closeProfile(); goHome(); setTimeout(() => startIntro(true), 350)">Se introen igen</button>
+      ${introRow()}
       <details class="owner-login">
         <summary>Er du Casandra? Log ind</summary>
         <form onsubmit="login(event)">
@@ -1059,6 +1083,7 @@
     document.getElementById('favFilterBtn').style.display   = inFlash ? 'none' : '';
     document.getElementById('trashBtn').style.display       = inFlash ? 'none' : '';
     document.getElementById('backBtn').style.visibility     = inDeleted ? 'visible' : 'hidden';
+    document.querySelector('#mainHeader .header-top').style.display = inDeleted ? '' : 'none';
     document.getElementById('restoreAllBtn').style.display  = inDeleted ? 'inline-flex' : 'none';
     document.getElementById('emptyTrashBtn').style.display  = inDeleted ? 'inline-flex' : 'none';
     document.getElementById('cardList').style.display       = inFlash || inHome ? 'none' : '';
@@ -1491,31 +1516,76 @@
 
   /* ── Intro "Opslaget": dagens ord slås op bogstav for bogstav og glider derefter på plads i forsidens kort ── */
   let introTimers = [];
-  function startIntro(force) {
+  const INTRO_STYLES = { scramble: 'Opslaget', type: 'Skrivemaskine', search: 'Søgning', dict: 'Ordbogen' };
+  function introStyle() {
+    const m = location.hash.match(/^#intro-(\w+)$/);
+    if (m && INTRO_STYLES[m[1]]) return m[1];
+    const v = localStorage.getItem('dagensord-intro-style');
+    return INTRO_STYLES[v] ? v : 'scramble';
+  }
+  function tryIntro(v) {
+    try { localStorage.setItem('dagensord-intro-style', v); } catch {}
+    closeProfile(); goHome();
+    setTimeout(() => startIntro(true, v), 350);
+  }
+  function introRow() {
+    const cur = introStyle();
+    return `<div class="intro-pick"><span class="field-label">Intro</span>
+        <div class="intro-opts">${Object.entries(INTRO_STYLES).map(([k, n]) => `<button class="chip ${cur === k ? 'solid' : ''}" onclick="tryIntro('${k}')">${n}</button>`).join('')}</div></div>`;
+  }
+  function startIntro(force, style) {
     const seen = localStorage.getItem('dagensord-intro-seen');
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hashed = /^#intro/.test(location.hash);
     if (!force && !hashed && (seen || isOwner() || calm)) return;
     try { localStorage.setItem('dagensord-intro-seen', '1'); } catch {}
+    const v = style || introStyle();
     const first = wordsByDate()[0];
     const w = first ? first.w : { word: 'Dagens ord', def: '', pos: '' };
     const en = section === 'en';
     const el = document.getElementById('intro');
     introTimers.forEach(clearTimeout); introTimers = [];
-    el.className = 'intro';
-    el.innerHTML = `<div class="intro-bg mesh"></div>
-      <div class="ia">
-        <div class="ia-label">${en ? 'Word of the day' : 'Dagens ord'}</div>
-        <div class="ia-rule"></div>
-        <div class="ia-word" aria-label="${esc(w.word)}"></div>
-        ${w.pos ? `<div class="ia-pos">${esc(posLabel(w.pos).toLowerCase())}</div>` : ''}
-        ${w.def ? `<div class="ia-def">${esc(w.def)}</div>` : ''}
-      </div>
+    el.className = 'intro is-' + v;
+    const label = `<div class="ia-label">${en ? 'Word of the day' : 'Dagens ord'}</div><div class="ia-rule"></div>`;
+    const meta = `${w.pos ? `<div class="ia-pos">${esc(posLabel(w.pos).toLowerCase())}</div>` : ''}${w.def ? `<div class="ia-def">${esc(w.def)}</div>` : ''}`;
+    let inner, dur = 3400;
+    if (v === 'type') {
+      // Skrivemaskine: ordet skrives et bogstav ad gangen med en blinkende markør
+      inner = `${label}<div class="ia-word"></div>${meta}`;
+      dur = 900 + [...w.word].length * 110 + 1500;
+    } else if (v === 'search') {
+      // Søgning: ordet tastes i et søgefelt, og opslaget folder sig ud nedenunder
+      inner = `<div class="is-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="is-text"></span><span class="caret"></span></div>
+        <div class="is-result" style="--rd:${(700 + [...w.word].length * 95 + 350) / 1000}s">${label}<div class="ia-word">${esc(w.word)}</div>${meta}</div>`;
+      dur = 700 + [...w.word].length * 95 + 2100;
+    } else if (v === 'dict') {
+      // Ordbogen: der bladres ned gennem alfabetet og bremses op på dagens ord
+      const alpha = [...new Set(loadWords().map(x => x.word))].sort((x, y) => x.localeCompare(y, 'da'));
+      let i = alpha.indexOf(w.word);
+      if (i < 0) { alpha.push(w.word); alpha.sort((x, y) => x.localeCompare(y, 'da')); i = alpha.indexOf(w.word); }
+      const from = Math.max(0, i - 9), list = alpha.slice(from, i + 4), idx = i - from;
+      inner = `${label}<div class="id-window"><div class="id-col" style="--to:${idx}">${list.map((x, k) => `<div class="id-row ${k === idx ? 'ia-word' : ''}">${esc(x)}</div>`).join('')}</div></div>${meta}`;
+      dur = 3700;
+    } else {
+      inner = `${label}<div class="ia-word" aria-label="${esc(w.word)}"></div>${meta}`;
+    }
+    el.innerHTML = `<div class="intro-bg mesh"></div><div class="ia">${inner}</div>
       <span class="intro-skip">${en ? 'Tap to skip' : 'Tryk for at springe over'}</span>`;
     el.dataset.word = w.word;
-    scrambleWord(el.querySelector('.ia-word'), w.word, 500, 1100);
-    introTimers.push(setTimeout(endIntro, 3400));
+    if (v === 'scramble') scrambleWord(el.querySelector('.ia-word'), w.word, 500, 1100);
+    if (v === 'type') typeInto(el.querySelector('.ia-word'), w.word, 900, 110, true);
+    if (v === 'search') typeInto(el.querySelector('.is-text'), w.word, 700, 95, false);
+    introTimers.push(setTimeout(endIntro, dur));
     el.hidden = false;
+  }
+  function typeInto(box, word, delay, step, caret) {
+    const chars = [...word];
+    box.innerHTML = caret ? '<span class="caret"></span>' : '';
+    chars.forEach((c, i) => introTimers.push(setTimeout(() => {
+      if (box.dataset.done) return;
+      const t = document.createTextNode(c);
+      if (caret) box.insertBefore(t, box.lastChild); else box.appendChild(t);
+    }, delay + i * step)));
   }
   function scrambleWord(box, word, delay, dur) {
     const letters = 'abcdefghijklmnoprstuvyæøå';
