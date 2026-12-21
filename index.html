@@ -1731,7 +1731,7 @@
     const radio = (k, label, hint) => `<button class="radio ${practice.dir === k ? 'on' : ''}" onclick="setPractice('dir','${k}')" aria-pressed="${practice.dir === k}">${label}<small>${hint}</small></button>`;
     const size = n => `<button class="${practice.size === n ? 'on' : ''}" onclick="setPractice('size',${n})">${n || `Alle (${all.length})`}</button>`;
     const iconCards = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="15" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v12"/></svg>';
-    const iconQuiz = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></svg>';
+    const iconQuiz = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 14.5z"/><path d="M9.7 8.2a2.4 2.4 0 0 1 4.6.9c0 1.6-2.3 2-2.3 3.3"/><circle cx="12" cy="14.3" r=".6" fill="currentColor"/></svg>';
     return `<div class="p-setup">
       <h1 class="p-title">Øv dig</h1>
       <h2 class="p-h">Hvordan vil du øve?</h2>
