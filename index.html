@@ -63,7 +63,9 @@
     }
     .icon-btn:active { transform: scale(.92); }
     .icon-btn.active { background: var(--navy); color: var(--bg); border-color: var(--navy); }
-    .icon-btn.fav.active { background: var(--red); border-color: var(--red); color: var(--bg); }
+    .icon-btn.fav { background: transparent; border-color: transparent; color: #14212B; }
+    .icon-btn.fav svg { width: 22px; height: 22px; stroke-width: 1.7; }
+    .icon-btn.fav.active { background: transparent; border-color: transparent; color: #14212B; }
     .icon-btn.fav.active svg { fill: currentColor; }
 
     /* ── Pill / chip ── */
@@ -131,7 +133,7 @@
     }
     .hero-actions { display: flex; gap: 8px; margin-top: 20px; }
     .hero .icon-btn { background: rgba(253,240,213,.14); border-color: transparent; color: var(--bg); }
-    .hero .icon-btn.fav.active { background: var(--bg); color: var(--red); }
+    .hero .icon-btn.fav, .hero .icon-btn.fav.active { background: transparent; color: var(--bg); }
     .hero .chip { background: var(--bg); color: var(--red); border-color: var(--bg); }
     .hero .chip.ghost { background: transparent; color: var(--bg); border-color: rgba(253,240,213,.35); }
 
@@ -247,7 +249,7 @@
     }
     .header-actions::-webkit-scrollbar { display: none; }
     .sort-btn::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: 4px; }
-    .fav-filter-btn.active { background: var(--red); border-color: var(--red); color: var(--bg); }
+    .fav-filter-btn.active { background: var(--card); border-color: #14212B; color: #14212B; }
     .fav-filter-btn.active svg { fill: currentColor; }
     .restore-all-btn, .empty-trash-btn { display: none; }
     .deleted-badge {
@@ -490,7 +492,6 @@
     .hero.from-intro { animation: hero-reveal .9s cubic-bezier(.7,0,.2,1) both; }
     .hero.from-intro > :not(.hero-word) { animation: rise .5s ease .55s both; }
     .home.from-intro .ha-date { animation: rise .5s ease .3s both; }
-    .home.from-intro .ha-tiles { animation: rise .55s cubic-bezier(.2,.7,.2,1) .65s both; }
     .home.from-intro .row-head, .home.from-intro .ha-list { animation: rise .55s cubic-bezier(.2,.7,.2,1) .8s both; }
     .home.from-intro .home-top { animation: rise .5s ease .4s both; }
     @keyframes hero-reveal { from { clip-path: inset(40% 10% 40% 10% round 30px); opacity: .2; } to { clip-path: inset(0 0 0 0 round 30px); opacity: 1; } }
@@ -555,12 +556,6 @@
     .ha-date { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; color: var(--ink-soft); margin: 18px 2px 0; }
     .home .ha-hero { margin-top: 10px; }
     .ha-hero .hero-word { margin-top: 14px; }
-    .ha-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .ha-tile { text-align: left; cursor: pointer; border-radius: var(--r-md); padding: 16px; min-height: 128px; display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1.5px solid var(--line); color: var(--navy); }
-    .ha-tile svg { margin-bottom: auto; }
-    .ha-tile b { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; line-height: 1; }
-    .ha-tile small { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 15px; opacity: .75; }
-    .ha-tile.blue { border: none; background: radial-gradient(70% 90% at 100% 0%, rgba(215,229,238,.85) 0%, transparent 65%), radial-gradient(70% 90% at 0% 100%, rgba(0,48,73,.45) 0%, transparent 70%), linear-gradient(150deg, #7FAAC6 0%, #669BBC 50%, #4F86AA 100%); }
     .ha-list { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
     .ha-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; background: none; border: none; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; color: var(--navy); }
     .ha-row:last-child { border-bottom: none; }
@@ -1461,8 +1456,6 @@
 
   /* ── Forside (Fokus): ét kort, to genveje og en rolig liste over de seneste dage ── */
   const CHEV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
-  const CARDS_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="15" height="13" rx="3"/><path d="M7 4h12a3 3 0 0 1 3 3v10"/></svg>';
-  const LIST_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="2"/><rect x="3" y="11" width="18" height="5" rx="2"/><path d="M3 20h18"/></svg>';
   function heroActions(c) {
     const h = c.hero;
     return `<div class="hero-actions">
@@ -1485,10 +1478,6 @@
         ${h.comment ? `<p class="hero-comment">${esc(h.comment)}</p>` : ''}
         ${heroActions(c)}
       </section>
-      <div class="ha-tiles">
-        <button class="ha-tile grain blue" onclick="openFlash()">${CARDS_ICON}<b>${en ? 'Practice' : 'Øv dig'}</b><small>${c.withDef} ${en ? 'words' : 'ord'}</small></button>
-        <button class="ha-tile" onclick="openArchive()">${LIST_ICON}<b>${en ? 'All words' : 'Alle ord'}</b><small>${c.all.length} ${en ? 'words' : 'ord'} · ${favs} ♥</small></button>
-      </div>
       ${c.recent.length ? `
       <div class="row-head"><h2 class="row-title">${en ? 'Recent days' : 'De seneste dage'}</h2><button class="chip" onclick="openArchive()">${en ? 'See all' : 'Se alle'}</button></div>
       <div class="ha-list">
