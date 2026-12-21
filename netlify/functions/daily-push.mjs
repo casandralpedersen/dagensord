@@ -1,4 +1,6 @@
-// Sender dagens ord som notifikation hver morgen kl. 8 (dansk vintertid; 9 om sommeren).
+// Sender dagens ord som notifikation hver dag kl. 12 dansk tid, både vinter og sommer.
+// Netlify kører planlagte funktioner i UTC, så funktionen kører kl. 10 og 11 UTC
+// og sender kun, når klokken er 12 i København.
 import { getStore } from '@netlify/blobs';
 import * as webpush from 'web-push';
 
@@ -15,7 +17,13 @@ export function pickWord(words, now = Date.now()) {
   return { word: withDef[idx], isNew: false };
 }
 
+export function isNoonInCopenhagen(now = new Date()) {
+  const hour = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Copenhagen', hour: '2-digit', hourCycle: 'h23' }).format(now);
+  return Number(hour) === 12;
+}
+
 export default async () => {
+  if (!isNoonInCopenhagen()) return new Response('Ikke kl. 12 i København, springer over');
   const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY } = process.env;
   if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) return new Response('VAPID-nøgler mangler', { status: 500 });
   webpush.setVapidDetails(process.env.URL || 'https://dagensord.netlify.app', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
@@ -50,4 +58,4 @@ export default async () => {
   return new Response(JSON.stringify({ sent, removed }), { headers: { 'content-type': 'application/json' } });
 };
 
-export const config = { schedule: '0 7 * * *' };
+export const config = { schedule: '0 10,11 * * *' };

@@ -991,7 +991,7 @@
     }
     if (!pushSupported()) return `<div class="pf-row pf-col"><span>Dagens ord hver morgen</span><small>Din browser understøtter desværre ikke påmindelser.</small></div>`;
     return `<button class="switch-row pf-row" role="switch" aria-checked="${remindOn()}" onclick="toggleReminder()" id="remindRow">
-        <span>Dagens ord hver morgen<small>En notifikation kl. 8</small></span><span class="switch ${remindOn() ? 'on' : ''}"></span>
+        <span>Dagens ord hver dag<small>En notifikation kl. 12</small></span><span class="switch ${remindOn() ? 'on' : ''}"></span>
       </button>
       <p class="profile-error" id="remindError"></p>`;
   }
