@@ -265,16 +265,14 @@
     .card {
       position: relative; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-md);
       padding: 14px 14px 14px 14px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: pan-y;
-      transition: background .25s, border-color .25s, transform .2s ease, opacity .2s ease;
+      transition: background .35s ease, border-color .35s ease, box-shadow .35s ease, transform .2s ease, opacity .2s ease;
     }
     .card-head { display: flex; align-items: center; gap: 14px; }
     .card-title { flex: 1; }
     .card-word { font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.05; color: var(--navy); overflow-wrap: anywhere; }
     .card-meta { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
     .card-fav-btn { width: 40px; height: 40px; }
-    .card.open { background: var(--blue-soft); border-color: transparent; }
-    .card.open .card-word { color: var(--red); }
-    .card.open .card-fav-btn:not(.active) { background: rgba(255,255,255,.6); border-color: transparent; }
+    .card.open { background: #FFFBF2; border-color: rgba(0,48,73,.14); box-shadow: 0 10px 26px -18px rgba(0,48,73,.35); }
 
     .card-expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.4,0,.2,1); }
     .card.open .card-expand { grid-template-rows: 1fr; }
@@ -419,6 +417,7 @@
       font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .btn-lookup[hidden] { display: none; }
     .btn-lookup:disabled { opacity: .6; cursor: default; }
     .modal-actions { display: flex; gap: 10px; margin-top: 6px; }
     .btn-add, .btn-cancel { min-height: 54px; border-radius: 999px; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; }
@@ -1823,6 +1822,7 @@
     document.getElementById('inputQuote').value = '';
     pickedPos = '';
     renderPosPick();
+    document.getElementById('lookupBtn').hidden = !isOwner();
     document.querySelector('#modalOverlay .modal').style.cssText = '';
     document.getElementById('modalOverlay').classList.add('open');
     setTimeout(() => document.getElementById('inputWord').focus(), 320);
@@ -1843,6 +1843,7 @@
     document.getElementById('inputQuote').value = entry.quote || '';
     pickedPos = entry.pos || '';
     renderPosPick();
+    document.getElementById('lookupBtn').hidden = !isOwner();
     document.getElementById('modalOverlay').classList.add('open');
     setTimeout(() => document.getElementById('inputWord').focus(), 320);
   }
@@ -1872,7 +1873,7 @@
     try {
       const res = await fetch('/.netlify/functions/lookup', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', 'x-admin-password': ownerPw },
         body: JSON.stringify({ word, lang: section }),
       });
       if (!res.ok) throw new Error();

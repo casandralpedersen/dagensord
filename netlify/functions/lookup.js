@@ -12,12 +12,25 @@ const SCHEMA = {
   additionalProperties: false,
 };
 
+const { timingSafeEqual, createHash } = require('node:crypto');
+
+// Kun ejeren (Casandra) må slå op, så fremmede ikke bruger af API-nøglen.
+function isOwner(event) {
+  const expected = process.env.DAGENSORD_ADMIN_PASSWORD;
+  const given = (event.headers || {})['x-admin-password'];
+  if (!expected || !given) return false;
+  const a = createHash('sha256').update(String(given)).digest();
+  const b = createHash('sha256').update(expected).digest();
+  return timingSafeEqual(a, b);
+}
+
 function json(statusCode, body) {
   return { statusCode, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) };
 }
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method Not Allowed' });
+  if (!isOwner(event)) return json(401, { error: 'Kun for ejeren' });
 
   let word, lang;
   try {
