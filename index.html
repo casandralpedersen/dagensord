@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="Dagens Ord">
   <meta name="theme-color" content="#FDF0D5">
 
-  <!-- Inline SVG ikon som apple-touch-icon -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FDF0D5'/%3E%3Ctext x='90' y='125' font-family='Georgia,serif' font-size='100' font-style='italic' fill='%23780000' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <title>Dagens Ord</title>
 
@@ -414,6 +414,10 @@
     .switch.on { background: var(--navy); }
     .switch.on::after { transform: translateX(20px); }
     .owner-login { margin-top: 18px; }
+    .switch-row small { display: block; font-weight: 500; font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
+    #remindRow { margin-bottom: 4px; }
+    .remind-note { background: var(--card); border: 1.5px dashed var(--line); border-radius: 20px; padding: 14px 18px; font-size: 16px; line-height: 1.45; color: var(--def); }
+    .remind-note b { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; color: var(--navy); }
     .lang-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 18px; }
     .lang-row .field-label { margin: 0; font-size: 17px; color: var(--navy); font-weight: 700; }
     .owner-login summary { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; color: var(--muted); cursor: pointer; padding: 10px 6px; list-style: none; }
@@ -745,6 +749,7 @@
           <button class="section-tab ${section === 'en' ? 'active' : ''}" onclick="pickLang('en')">Engelsk</button>
         </div>
       </div>
+      ${reminderRow()}
         <div class="modal-actions"><button class="btn-cancel" onclick="logout()">Log ud</button><button class="btn-add" onclick="closeProfile()">Færdig</button></div>`;
       setSync(syncState);
       return;
@@ -762,6 +767,7 @@
           <button class="section-tab ${section === 'en' ? 'active' : ''}" onclick="pickLang('en')">Engelsk</button>
         </div>
       </div>
+      ${reminderRow()}
       <details class="owner-login">
         <summary>Er du Casandra? Log ind</summary>
         <form onsubmit="login(event)">
@@ -771,6 +777,63 @@
           <button class="btn-add" type="submit" id="loginBtn">Log ind</button>
         </form>
       </details>`;
+  }
+
+  /* ── Daglig påmindelse (web push) ──
+     På iPhone virker det kun, når appen er føjet til hjemskærmen (iOS 16.4+). */
+  const REMIND_KEY = 'dagensord-remind';
+  const remindOn = () => localStorage.getItem(REMIND_KEY) === '1';
+  const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function reminderRow() {
+    if (isIOS() && !isStandalone()) {
+      return `<div class="remind-note"><b>Daglig påmindelse</b><br>Føj først appen til hjemskærmen: tryk på Del-ikonet i Safari og vælg "Føj til hjemmeskærm". Åbn den derfra, så kan du slå påmindelsen til her.</div>`;
+    }
+    if (!pushSupported()) return `<div class="remind-note"><b>Daglig påmindelse</b><br>Din browser understøtter desværre ikke påmindelser.</div>`;
+    return `<button class="switch-row" role="switch" aria-checked="${remindOn()}" onclick="toggleReminder()" id="remindRow">
+        <span>Dagens ord hver morgen<small>En notifikation kl. 8</small></span><span class="switch ${remindOn() ? 'on' : ''}"></span>
+      </button>
+      <p class="profile-error" id="remindError"></p>`;
+  }
+
+  function urlB64ToUint8(b64) {
+    const pad = '='.repeat((4 - b64.length % 4) % 4);
+    const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+  }
+
+  async function toggleReminder() {
+    const err = document.getElementById('remindError');
+    err.textContent = '';
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      if (remindOn()) {
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          await fetch('/.netlify/functions/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'unsubscribe', endpoint: sub.endpoint }) }).catch(() => {});
+          await sub.unsubscribe();
+        }
+        localStorage.setItem(REMIND_KEY, '0');
+      } else {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') throw new Error('Du skal tillade notifikationer for at få påmindelsen.');
+        const keyRes = await fetch('/.netlify/functions/push');
+        const { publicKey, error } = await keyRes.json();
+        if (!publicKey) throw new Error(error || 'Påmindelser er ikke sat op endnu.');
+        const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8(publicKey) });
+        const res = await fetch('/.netlify/functions/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'subscribe', subscription: sub.toJSON(), lang: section }) });
+        if (!res.ok) throw new Error('Kunne ikke gemme påmindelsen.');
+        localStorage.setItem(REMIND_KEY, '1');
+        toast('Du får dagens ord hver morgen');
+      }
+      renderProfile();
+    } catch (ex) {
+      renderProfile();
+      const e2 = document.getElementById('remindError');
+      if (e2) e2.textContent = ex.message || 'Noget gik galt.';
+    }
   }
 
   function pickLang(s) { if (s !== section) switchSection(s); renderProfile(); }
@@ -1957,6 +2020,7 @@
   applyViewChrome();
   renderAll();
   startIntro(location.hash === '#intro');
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
   syncAll();
   window.addEventListener('online', syncAll);
 </script>

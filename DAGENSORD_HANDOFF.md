@@ -52,6 +52,14 @@ Ingen andre filer. Alt er inline.
 - Favoritter på Casandras ord gemmes lokalt pr. enhed (`dagensord-casandra-favs-*`).
 - Hvis serveren ikke kan nås, og der ikke er en gemt kopi, vises de indbyggede ord (`SEED_DA` / `SEED_EN`).
 
+## Daglig påmindelse, app-installation og widget
+
+- `manifest.webmanifest`, `icons/` og `sw.js` gør appen installerbar og offline-klar. Service workeren henter altid nyeste version først.
+- Påmindelse: `netlify/functions/push.mjs` gemmer abonnementer i Netlify Blobs (store `dagensord-push`). `netlify/functions/daily-push.mjs` kører hver dag kl. 07 UTC og sender Casandras nyeste ord (eller et ord fra listen, der skifter dagligt).
+- Kræver miljøvariablerne `VAPID_PUBLIC_KEY` og `VAPID_PRIVATE_KEY` på Netlify (lav dem med `npx web-push generate-vapid-keys`).
+- På iPhone virker påmindelsen kun, når appen er føjet til hjemskærmen (iOS 16.4+).
+- Widget: `widget/dagens-ord-widget.js` er et script til appen Scriptable. Se vejledningen øverst i filen.
+
 ## Data-model
 
 Hvert ord gemmes som et objekt i `localStorage` under nøglen `dagensord-v1`:
