@@ -511,10 +511,10 @@
     @keyframes fade-out { to { opacity: 0; } }
 
     /* ── Grain: kornet tekstur og bløde farvefelter ── */
-    :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
     .grain { position: relative; isolation: isolate; overflow: hidden; }
-    .grain::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain); background-size: 180px; mix-blend-mode: overlay; opacity: .6; border-radius: inherit; }
-    .p-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain); background-size: 180px; mix-blend-mode: overlay; opacity: .6; }
+    .grain::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain); background-size: 200px; mix-blend-mode: overlay; opacity: .6; border-radius: inherit; }
+    .p-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain); background-size: 200px; mix-blend-mode: overlay; opacity: .6; }
     .mesh {
       background:
         radial-gradient(55% 38% at 18% 12%, #D7E5EE 0%, transparent 70%),
@@ -529,11 +529,48 @@
         radial-gradient(60% 45% at 25% 88%, rgba(102,155,188,.5) 0%, transparent 70%),
         radial-gradient(45% 40% at 85% 85%, rgba(120,0,0,.16) 0%, transparent 70%),
         var(--bg); background-attachment: fixed; }
-    body.in-session::before, .intro::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: var(--grain); background-size: 180px; mix-blend-mode: overlay; opacity: .7; }
+    body.in-session::before, .intro::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: var(--grain); background-size: 200px; mix-blend-mode: overlay; opacity: .7; }
     body.in-session .practice-wrap { position: relative; z-index: 1; }
     .intro > * { position: relative; z-index: 1; }
     .intro > .ic-field { position: absolute; }
     .intro > .intro-skip { position: absolute; }
+
+    /* ── Forside: stor kornet farveflade bag dagens ord ── */
+    body[data-view="home"] { background: var(--bg); position: relative; }
+    body[data-view="home"]::before, body[data-view="home"]::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 820px; pointer-events: none; z-index: 0; }
+    body[data-view="home"]::before {
+      background:
+        radial-gradient(70% 45% at 85% 8%, rgba(214,120,72,.55) 0%, transparent 70%),
+        radial-gradient(90% 60% at 10% 0%, #3E0509 0%, transparent 75%),
+        linear-gradient(180deg, #5C0208 0%, #780000 28%, #A8412A 52%, #E7A383 70%, #F6D7C0 82%, var(--bg) 100%);
+    }
+    body[data-view="home"]::after {
+      background-image: var(--grain); background-size: 200px; mix-blend-mode: overlay; opacity: .55;
+      -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent);
+    }
+    .home { position: relative; z-index: 1; }
+    .home .brand { color: var(--bg); }
+    .home .profile-btn { background: rgba(253,240,213,.16); border-color: rgba(253,240,213,.28); color: var(--bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .home .hero { background: transparent; padding: 18px 4px 8px; overflow: visible; }
+    .home .hero::after, .home .hero.grain::before { display: none; }
+    .home .hero-date { background: rgba(253,240,213,.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .home .hero-quote { background: rgba(253,240,213,.12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(253,240,213,.2); }
+    .home .row-title { color: var(--navy); }
+    .home .mini {
+      background: rgba(255,250,242,.5); border: 1px solid rgba(255,255,255,.6);
+      backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      box-shadow: 0 10px 30px -20px rgba(60,10,10,.45);
+    }
+    .home .row-head .chip { background: rgba(255,250,242,.55); border-color: rgba(255,255,255,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    /* Øve-session: lys baggrund med store slørede farvefelter og korn */
+    body.in-session { background:
+        radial-gradient(50% 40% at 100% 20%, rgba(102,155,188,.75) 0%, transparent 70%),
+        radial-gradient(45% 35% at 0% 75%, rgba(120,0,0,.35) 0%, transparent 70%),
+        radial-gradient(60% 40% at 90% 100%, rgba(231,163,131,.6) 0%, transparent 70%),
+        #FBF4E8; background-attachment: fixed; }
+
+    body.in-session .radio:not(.right):not(.wrong):not(.on), body.in-session .p-top .icon-btn { background: rgba(255,250,242,.55); border-color: rgba(255,255,255,.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 
     /* ── Mikroanimationer ── */
     .hero.enter > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
@@ -561,7 +598,8 @@
     .practice .arrow { animation: nudge 3.2s ease-in-out 1.2s infinite; }
     @keyframes nudge { 0%, 88%, 100% { transform: none; } 92% { transform: translateX(4px); } 96% { transform: translateX(-1px); } }
     .p-type svg { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
-    .p-type.on svg { transform: rotate(-8deg) scale(1.1); }
+    .p-type.wiggle svg { animation: wiggle .7s cubic-bezier(.3,1.4,.5,1); }
+    @keyframes wiggle { 0% { transform: none; } 25% { transform: rotate(-18deg) scale(1.12); } 55% { transform: rotate(10deg) scale(1.05); } 80% { transform: rotate(-4deg); } 100% { transform: none; } }
     .fx-fresh .p-card { animation: card-in .45s cubic-bezier(.2,.7,.2,1); }
     .fx-fresh .p-options .radio { animation: rise .4s cubic-bezier(.2,.7,.2,1) both; }
     .fx-fresh .p-options .radio:nth-child(2) { animation-delay: .05s; }
@@ -1012,6 +1050,7 @@
     const inHome    = viewMode === 'home';
     const inDeleted = viewMode === 'deleted';
     const inFlash   = viewMode === 'flash';
+    document.body.dataset.view = viewMode;
     document.getElementById('homeView').classList.toggle('open', inHome);
     document.getElementById('tabbar').classList.toggle('open', !inDeleted);
     document.querySelectorAll('.tab[data-tab]').forEach(t => t.classList.toggle('active', t.dataset.tab === viewMode));
@@ -1630,7 +1669,9 @@
     return [...order(pool.filter(x => x.s.due <= now)), ...order(pool.filter(x => x.s.due > now))].map(x => x.w);
   }
 
+  let wiggleType = null;
   function setPractice(key, val) {
+    if (key === 'type') wiggleType = val;
     practice[key] = val;
     try { localStorage.setItem(PRACTICE_KEY, JSON.stringify(practice)); } catch {}
     renderPractice();
@@ -1686,6 +1727,7 @@
     if (practiceState === 'session' && sess) el.innerHTML = sessionHTML();
     else if (practiceState === 'done' && sess) { el.innerHTML = doneHTML(); sess.fx = 'done'; }
     else el.innerHTML = setupHTML();
+    wiggleType = null;
     el.classList.remove('fx-fresh', 'fx-flip', 'fx-checked', 'fx-done');
     if (sess && sess.fx) el.classList.add('fx-' + sess.fx);
     if (sess && sess.fx === 'done') countUp(el.querySelector('.p-score'));
@@ -1698,7 +1740,7 @@
     const all = loadWords().filter(w => w.def);
     const m = loadSrs();
     const learned = all.filter(w => (m[w.id]?.box || 0) >= 3).length;
-    const type = (k, title, text, icon) => `<button class="p-type ${practice.type === k ? 'on' : ''}" onclick="setPractice('type','${k}')" aria-pressed="${practice.type === k}">${icon}<b>${title}</b></button>`;
+    const type = (k, title, text, icon) => `<button class="p-type ${practice.type === k ? 'on' : ''} ${wiggleType === k ? 'wiggle' : ''}" onclick="setPractice('type','${k}')" aria-pressed="${practice.type === k}">${icon}<b>${title}</b></button>`;
     const radio = (k, label, hint) => `<button class="radio ${practice.dir === k ? 'on' : ''}" onclick="setPractice('dir','${k}')" aria-pressed="${practice.dir === k}">${label}<small>${hint}</small></button>`;
     const size = n => `<button class="${practice.size === n ? 'on' : ''}" onclick="setPractice('size',${n})">${n || `Alle (${all.length})`}</button>`;
     const iconCards = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="15" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v12"/></svg>';
