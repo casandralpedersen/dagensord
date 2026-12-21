@@ -752,11 +752,11 @@
       <div class="ask-claude">
         <button type="button" class="btn-lookup" id="askClaudeBtn" onclick="askClaude()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
-          <span id="askClaudeLabel">Spørg Claude</span>
+          <span id="askClaudeLabel">Kopiér prompt til Claude</span>
         </button>
         <div class="paste-box" id="pasteBox" hidden>
           <textarea id="inputPaste" rows="2" placeholder="Indsæt hele svaret fra Claude her"></textarea>
-          <p class="paste-hint" id="pasteHint">Kopiér svaret i Claude og indsæt det her. Felterne udfyldes af sig selv.</p>
+          <p class="paste-hint" id="pasteHint">Sæt prompten ind i Claude, kopiér svaret, og indsæt det her. Felterne udfyldes af sig selv.</p>
         </div>
       </div>
       <span class="field-label">Ordklasse</span>
@@ -2026,17 +2026,33 @@ Eksempel: (én naturlig eksempelsætning med ordet)`;
     document.getElementById('inputPaste').value = '';
     const hint = document.getElementById('pasteHint');
     hint.classList.remove('ok');
-    hint.textContent = section === 'en' ? 'Copy the answer in Claude and paste it here. The fields fill in by themselves.' : 'Kopiér svaret i Claude og indsæt det her. Felterne udfyldes af sig selv.';
+    hint.textContent = section === 'en' ? 'Paste the prompt into Claude, copy the answer and paste it here. The fields fill in by themselves.' : 'Sæt prompten ind i Claude, kopiér svaret, og indsæt det her. Felterne udfyldes af sig selv.';
     document.getElementById('inputPaste').placeholder = section === 'en' ? 'Paste the whole answer from Claude here' : 'Indsæt hele svaret fra Claude her';
-    document.getElementById('askClaudeLabel').textContent = section === 'en' ? 'Ask Claude' : 'Spørg Claude';
+    document.getElementById('askClaudeLabel').textContent = section === 'en' ? 'Copy prompt for Claude' : 'Kopiér prompt til Claude';
   }
 
   function askClaude() {
     const input = document.getElementById('inputWord');
     const word = input.value.trim();
     if (!word) { input.focus(); return; }
-    window.open('https://claude.ai/new?q=' + encodeURIComponent(askPrompt(word)), '_blank', 'noopener');
-    document.getElementById('pasteBox').hidden = false;
+    const prompt = askPrompt(word);
+    const en = section === 'en';
+    const done = ok => {
+      document.getElementById('pasteBox').hidden = false;
+      toast(ok ? (en ? 'Prompt copied. Paste it into Claude.' : 'Prompten er kopieret. Sæt den ind i Claude.')
+               : (en ? 'Could not copy. Opening Claude instead.' : 'Kunne ikke kopiere. Åbner Claude i stedet.'));
+      if (!ok) window.open('https://claude.ai/new?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prompt).then(() => done(true), () => done(copyFallback(prompt)));
+    else done(copyFallback(prompt));
+  }
+
+  function copyFallback(text) {
+    const t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    t.remove(); return ok;
   }
 
   function posFromText(t) {
