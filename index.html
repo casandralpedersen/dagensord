@@ -879,6 +879,7 @@
         </div>
       </div>
       ${reminderRow()}
+      <button class="chip" style="margin-top:4px" onclick="closeProfile(); goHome(); setTimeout(() => startIntro(true), 350)">Se introen igen</button>
         <div class="modal-actions"><button class="btn-cancel" onclick="logout()">Log ud</button><button class="btn-add" onclick="closeProfile()">Færdig</button></div>`;
       setSync(syncState);
       return;
@@ -897,6 +898,7 @@
         </div>
       </div>
       ${reminderRow()}
+      <button class="chip" style="margin-top:4px" onclick="closeProfile(); goHome(); setTimeout(() => startIntro(true), 350)">Se introen igen</button>
       <details class="owner-login">
         <summary>Er du Casandra? Log ind</summary>
         <form onsubmit="login(event)">
