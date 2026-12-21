@@ -143,7 +143,7 @@
     /* Vandret række af de seneste dage */
     .recent-scroll {
       display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
-      margin: 0 -18px; padding: 2px 18px 6px; scrollbar-width: none;
+      margin: 0; padding: 2px 0 6px; scrollbar-width: none; border-radius: var(--r-md);
     }
     .recent-scroll::-webkit-scrollbar { display: none; }
     .mini {
@@ -512,6 +512,50 @@
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @keyframes grow { to { transform: scaleX(1); } }
     @keyframes fade-out { to { opacity: 0; } }
+
+    /* ── Mikroanimationer ── */
+    .hero.enter > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .hero.enter > :nth-child(2) { animation-delay: .06s; }
+    .hero.enter > :nth-child(3) { animation-delay: .12s; }
+    .hero.enter > :nth-child(4) { animation-delay: .18s; }
+    .hero.enter > :nth-child(5) { animation-delay: .24s; }
+    .hero.enter > :nth-child(n+6) { animation-delay: .3s; }
+    .recent-scroll.enter .mini { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+    .recent-scroll.enter .mini:nth-child(2) { animation-delay: .07s; }
+    .recent-scroll.enter .mini:nth-child(3) { animation-delay: .14s; }
+    .recent-scroll.enter .mini:nth-child(n+4) { animation-delay: .21s; }
+    .mini .tile { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+    .mini:hover .tile { transform: rotate(-6deg) scale(1.06); }
+    .fav.pop svg { animation: heart-pop .45s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes heart-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+    .tab svg { transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+    .tab:active svg { transform: scale(.85); }
+    .tab.active svg { animation: tab-hop .4s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes tab-hop { 40% { transform: translateY(-3px); } }
+    .tab-add svg { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+    .tab-add:hover svg, .tab-add:active svg { transform: rotate(90deg); }
+    .practice .arrow svg { transition: transform .25s ease; }
+    .practice:hover .arrow svg { transform: translateX(4px); }
+    .practice .arrow { animation: nudge 3.2s ease-in-out 1.2s infinite; }
+    @keyframes nudge { 0%, 88%, 100% { transform: none; } 92% { transform: translateX(4px); } 96% { transform: translateX(-1px); } }
+    .p-type svg { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+    .p-type.on svg { transform: rotate(-8deg) scale(1.1); }
+    .fx-fresh .p-card { animation: card-in .45s cubic-bezier(.2,.7,.2,1); }
+    .fx-fresh .p-options .radio { animation: rise .4s cubic-bezier(.2,.7,.2,1) both; }
+    .fx-fresh .p-options .radio:nth-child(2) { animation-delay: .05s; }
+    .fx-fresh .p-options .radio:nth-child(3) { animation-delay: .1s; }
+    .fx-fresh .p-options .radio:nth-child(4) { animation-delay: .15s; }
+    .fx-flip .p-card { animation: flip .5s cubic-bezier(.2,.7,.2,1); }
+    .fx-checked .radio.right { animation: right-pulse .5s ease; }
+    .fx-checked .radio.wrong { animation: shake .4s ease; }
+    .fx-done .p-done > * { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+    .fx-done .p-done > :nth-child(2) { animation-delay: .08s; }
+    .fx-done .p-done > :nth-child(n+3) { animation-delay: .16s; }
+    @keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes flip { 0% { transform: perspective(900px) rotateY(0); } 45% { transform: perspective(900px) rotateY(-12deg) scale(.98); } 100% { transform: perspective(900px) rotateY(0); } }
+    @keyframes right-pulse { 50% { transform: scale(1.03); } }
+    @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+    .chip:active, .icon-btn:active, .p-btn:active { transform: scale(.96); }
 
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
@@ -987,6 +1031,13 @@
     return words.slice().sort((a, b) => (entryDate(b) - entryDate(a)) || (b.id - a.id));
   }
 
+  function countUp(box) {
+    if (!box || !box.firstChild || box.firstChild.nodeType !== 3) return;
+    const node = box.firstChild, end = parseInt(node.textContent, 10) || 0, t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / 700); node.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    node.textContent = '0'; requestAnimationFrame(step);
+  }
+
   function toggleFavorite(id, e) {
     e.stopPropagation();
     const words = loadWords();
@@ -995,6 +1046,7 @@
     words[idx].favorite = !words[idx].favorite;
     saveWords(words);
     renderAll();
+    if (words[idx].favorite) document.querySelectorAll(`[onclick^="toggleFavorite(${id},"]`).forEach(b => { b.classList.add('pop'); });
   }
 
   function toggleFavFilter() {
@@ -1325,6 +1377,7 @@
   }
 
   let heroPick = null;
+  let lastHeroId = null;
 
   function pickHero(id) {
     heroPick = heroPick === id ? null : id;
@@ -1347,8 +1400,9 @@
     const isToday = !picked || picked === sorted[0];
     const recent = sorted.slice(isToday ? 1 : 0, 9);
     const withDef = all.filter(w => w.def).length;
+    const enter = lastHeroId !== hero.id; lastHeroId = hero.id;
     body.innerHTML = `
-      <section class="hero" aria-label="Dagens ord">
+      <section class="hero ${enter ? 'enter' : ''}" aria-label="Dagens ord">
         <div class="hero-top">
           <span class="hero-label">${isToday ? (en ? 'Word of the day' : 'Dagens ord') : (en ? 'From the archive' : 'Fra arkivet')}</span>
           <span class="hero-date">${heroDateText(heroDate)}</span>
@@ -1369,7 +1423,7 @@
         <h2 class="row-title">${en ? 'Recent days' : 'De seneste dage'}</h2>
         <button class="chip" onclick="openArchive()">${en ? 'See all' : 'Se alle'}</button>
       </div>
-      <div class="recent-scroll">
+      <div class="recent-scroll ${enter ? 'enter' : ''}">
         ${recent.map(({ w, d }) => `
           <button class="mini ${w.id === heroPick ? 'active' : ''}" onclick="pickHero(${w.id})">
             ${tileFor(w)}
@@ -1582,6 +1636,7 @@
     sess.revealed = false;
     sess.picked = null;
     sess.checked = false;
+    sess.fx = 'fresh';
     if (practice.type === 'quiz') {
       const others = loadWords().filter(w => w.def && w.id !== entry.id && w.word !== entry.word);
       for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [others[i], others[j]] = [others[j], others[i]]; }
@@ -1590,11 +1645,12 @@
     renderPractice();
   }
 
-  function revealCard() { if (sess && !sess.revealed) { sess.revealed = true; renderPractice(); } }
+  function revealCard() { if (sess && !sess.revealed) { sess.revealed = true; sess.fx = 'flip'; renderPractice(); } }
   function pickOption(id) { if (!sess.checked) { sess.picked = id; renderPractice(); } }
   function checkAnswer() {
     if (sess.checked || sess.picked == null) return;
     sess.checked = true;
+    sess.fx = 'checked';
     const ok = sess.picked === sess.entry.id;
     if (ok) sess.right++; else sess.missed.push(sess.entry.word);
     grade(sess.entry, ok);
@@ -1611,8 +1667,14 @@
     const el = document.getElementById('flashWrap');
     document.body.classList.toggle('in-session', viewMode === 'flash' && practiceState !== 'setup');
     if (practiceState === 'session' && sess) el.innerHTML = sessionHTML();
-    else if (practiceState === 'done' && sess) el.innerHTML = doneHTML();
+    else if (practiceState === 'done' && sess) { el.innerHTML = doneHTML(); sess.fx = 'done'; }
     else el.innerHTML = setupHTML();
+    el.classList.remove('fx-fresh', 'fx-flip', 'fx-checked', 'fx-done');
+    if (sess && sess.fx) el.classList.add('fx-' + sess.fx);
+    if (sess && sess.fx === 'done') countUp(el.querySelector('.p-score'));
+    const bar = el.querySelector('.p-progress span');
+    if (bar && sess) { const to = bar.style.width; bar.style.width = (sess.lastPct ?? 0) + '%'; requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = to; })); sess.lastPct = parseFloat(to); }
+    if (sess) sess.fx = '';
   }
 
   function setupHTML() {
@@ -1621,12 +1683,11 @@
     const learned = all.filter(w => (m[w.id]?.box || 0) >= 3).length;
     const type = (k, title, text, icon) => `<button class="p-type ${practice.type === k ? 'on' : ''}" onclick="setPractice('type','${k}')" aria-pressed="${practice.type === k}">${icon}<b>${title}</b></button>`;
     const radio = (k, label, hint) => `<button class="radio ${practice.dir === k ? 'on' : ''}" onclick="setPractice('dir','${k}')" aria-pressed="${practice.dir === k}">${label}<small>${hint}</small></button>`;
-    const size = n => `<button class="${practice.size === n ? 'on' : ''}" onclick="setPractice('size',${n})">${n || 'Alle'}</button>`;
+    const size = n => `<button class="${practice.size === n ? 'on' : ''}" onclick="setPractice('size',${n})">${n || `Alle (${all.length})`}</button>`;
     const iconCards = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="15" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v12"/></svg>';
     const iconQuiz = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></svg>';
     return `<div class="p-setup">
       <h1 class="p-title">Øv dig</h1>
-      <p class="p-subtitle">${all.length} ord at øve${practice.type === 'quiz' || learned ? ` · ${learned} lært` : ''}</p>
       <h2 class="p-h">Hvordan vil du øve?</h2>
       <div class="p-types">
         ${type('cards', 'Flashcards', 'Tænk over svaret, og vend kortet.', iconCards)}
