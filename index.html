@@ -393,6 +393,8 @@
     .switch.on { background: var(--navy); }
     .switch.on::after { transform: translateX(20px); }
     .owner-login { margin-top: 18px; }
+    .lang-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 18px; }
+    .lang-row .field-label { margin: 0; font-size: 17px; color: var(--navy); font-weight: 700; }
     .owner-login summary { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; color: var(--muted); cursor: pointer; padding: 10px 6px; list-style: none; }
     .owner-login summary::-webkit-details-marker { display: none; }
     .owner-login form { margin-top: 8px; }
@@ -416,7 +418,7 @@
   <main class="home" id="homeView">
     <div class="home-top">
       <div class="brand">Dagens Ord</div>
-      <div class="top-right"><button class="lang-btn" onclick="toggleLang()" aria-label="Skift sprog"><span data-lang="da" class="on">DA</span><span data-lang="en">EN</span></button><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
+      <div class="top-right"><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
     </div>
     <div id="homeBody"></div>
   </main>
@@ -444,7 +446,7 @@
   <div class="header" id="mainHeader">
     <div class="header-top">
       <button class="icon-btn back-btn" id="backBtn" onclick="goBack()" aria-label="Tilbage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <div class="top-right"><button class="lang-btn" onclick="toggleLang()" aria-label="Skift sprog"><span data-lang="da" class="on">DA</span><span data-lang="en">EN</span></button><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
+      <div class="top-right"><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
     </div>
     <div class="header-title" id="headerTitle">Alle ord</div>
     <div class="header-meta"><div class="header-count" id="wordCount"></div></div>
@@ -669,6 +671,13 @@
         <div class="modal-title">Hej Casandra</div>
         <p class="profile-text">Du er logget ind. Når du tilføjer, retter eller sletter et ord, ser alle, der følger dig, ændringen.</p>
         <p class="profile-status" id="syncStatus"></p>
+      <div class="lang-row">
+        <span class="field-label">Sprog</span>
+        <div class="section-tabs">
+          <button class="section-tab ${section === 'da' ? 'active' : ''}" onclick="pickLang('da')">Dansk</button>
+          <button class="section-tab ${section === 'en' ? 'active' : ''}" onclick="pickLang('en')">Engelsk</button>
+        </div>
+      </div>
         <div class="modal-actions"><button class="btn-cancel" onclick="logout()">Log ud</button><button class="btn-add" onclick="closeProfile()">Færdig</button></div>`;
       setSync(syncState);
       return;
@@ -679,6 +688,13 @@
       <button class="switch-row" role="switch" aria-checked="${following}" onclick="toggleFollow()">
         <span>Vis Casandras ord</span><span class="switch ${following ? 'on' : ''}"></span>
       </button>
+      <div class="lang-row">
+        <span class="field-label">Sprog</span>
+        <div class="section-tabs">
+          <button class="section-tab ${section === 'da' ? 'active' : ''}" onclick="pickLang('da')">Dansk</button>
+          <button class="section-tab ${section === 'en' ? 'active' : ''}" onclick="pickLang('en')">Engelsk</button>
+        </div>
+      </div>
       <details class="owner-login">
         <summary>Er du Casandra? Log ind</summary>
         <form onsubmit="login(event)">
@@ -689,6 +705,8 @@
         </form>
       </details>`;
   }
+
+  function pickLang(s) { if (s !== section) switchSection(s); renderProfile(); }
 
   function toggleFollow() {
     following = !following;
