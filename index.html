@@ -2250,7 +2250,7 @@
   renderAll();
   startIntro(location.hash === '#intro');
   if (location.hash === '#login') openProfile();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   syncAll();
   window.addEventListener('online', syncAll);
 </script>

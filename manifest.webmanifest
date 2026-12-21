@@ -1,16 +1,29 @@
 {
   "name": "Dagens Ord",
   "short_name": "Dagens Ord",
-  "description": "Casandras ordsamling – ét nyt ord om dagen.",
+  "description": "Et ord om dagen – og din egen ordsamling.",
   "lang": "da",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#FDF0D5",
-  "theme_color": "#FDF0D5",
+  "background_color": "#FEF8EC",
+  "theme_color": "#FEF8EC",
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

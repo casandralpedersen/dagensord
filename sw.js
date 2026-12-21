@@ -1,6 +1,6 @@
 // Service worker: gør appen installerbar, virker offline og modtager den daglige påmindelse.
-const CACHE = 'dagensord-v2';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
+const CACHE = 'dagensord-v3';
+const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -32,8 +32,8 @@ self.addEventListener('push', e => {
   try { data = e.data ? e.data.json() : {}; } catch { data = { body: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(data.title || 'Dagens ord', {
     body: data.body || 'Et nyt ord venter på dig.',
-    icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    icon: 'icons/icon-192.png',
+    badge: 'icons/icon-192.png',
     tag: 'dagens-ord',
     data: { url: data.url || '/' },
   }));
