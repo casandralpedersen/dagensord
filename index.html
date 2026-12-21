@@ -501,13 +501,13 @@
     .ia-def { font-family: 'EB Garamond', serif; font-size: 21px; line-height: 1.4; color: var(--def); margin-top: 6px; opacity: 0; animation: rise .6s ease 1.85s forwards; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
     /* Intro: Ordbogen */
-    .id-window { height: 3.15em; margin: -.6em 0 -1.05em; font-family: 'Instrument Serif', serif; font-size: clamp(54px, 16vw, 76px); line-height: 1.05; position: relative; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 36%, #000 64%, transparent); overflow: hidden; }
+    .id-window { height: 3.15em; margin: -.6em 0 -1.05em; font-family: 'Instrument Serif', serif; font-size: clamp(54px, 16vw, 76px); line-height: 1.05; position: relative; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 36%, #000 64%, transparent); overflow: hidden; clip-path: inset(calc(.6em - 14px) 0 0 0); }
     .id-col { position: absolute; left: 0; right: 0; top: 1.05em; animation: dict-scroll 2.1s cubic-bezier(.15,.7,.15,1) .4s both; }
     .id-row { height: 1.05em; color: rgba(0,48,73,.22); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .id-row.ia-word { color: var(--navy); min-height: 0; }
     @keyframes dict-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--to) * -1.05em)); } }
     .is-dict .ia-pos { animation-delay: 2.5s; } .is-dict .ia-def { animation-delay: 2.7s; }
-    .intro.morph .id-window { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+    .intro.morph .id-window { -webkit-mask-image: none; mask-image: none; overflow: visible; clip-path: none; }
     .intro.morph .id-row:not(.ia-word) { opacity: 0; transition: opacity .2s; }
     .is-dict .id-row:not(.ia-word) { animation: fade-out .5s ease 2.4s forwards; }
     .intro.morph .ia-label, .intro.morph .ia-rule, .intro.morph .ia-pos, .intro.morph .ia-def { animation: none !important; opacity: 0 !important; transition: none; }
