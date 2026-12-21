@@ -310,9 +310,9 @@
     body.flash-locked { overflow: hidden; height: 100dvh; }
     .flash-modes { display: flex; gap: 6px; width: 100%; overflow-x: auto; scrollbar-width: none; }
     .flash-modes::-webkit-scrollbar { display: none; }
-    .flash-modes .section-tab { flex: 1; white-space: nowrap; min-height: 40px; border: 1.5px solid var(--line); background: var(--card); }
+    .flash-modes .section-tab { flex: 1 0 auto; white-space: nowrap; min-height: 40px; border: 1.5px solid var(--line); background: var(--card); }
     .flash-modes .section-tab.active { border-color: var(--navy); background: var(--navy); }
-    .flash-card { width: 100%; flex: 1; min-height: 0; max-height: 460px; perspective: 1600px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .flash-card { width: 100%; flex: 1; min-height: 240px; max-height: 460px; perspective: 1600px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
     .flash-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4,0,.2,1); }
     .flash-card.flipped .flash-inner { transform: rotateY(180deg); }
     .flash-card.no-anim .flash-inner { transition: none; }
@@ -335,6 +335,27 @@
       background: var(--blue); color: var(--navy); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px;
     }
     .flash-next:active { transform: scale(.98); }
+    .flash-actions { display: flex; gap: 10px; width: 100%; }
+    .flash-actions > button { flex: 1; min-height: 56px; border-radius: 999px; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; }
+    .flash-no { background: var(--card); color: var(--red); border: 1.5px solid rgba(120,0,0,.3); }
+    .flash-yes { background: var(--navy); color: var(--bg); border: none; }
+    .choices-btn { min-height: 38px; font-size: 15px; padding: 0 12px 0 8px; gap: 8px; }
+    .choices-btn .switch { width: 34px; height: 20px; }
+    .choices-btn .switch::after { width: 14px; height: 14px; }
+    .choices-btn.active .switch { background: var(--navy); }
+    .choices-btn.active .switch::after { transform: translateX(14px); }
+    .flash-options { display: grid; gap: 8px; width: 100%; }
+    .flash-options:empty { display: none; }
+    .flash-options.words { grid-template-columns: 1fr 1fr; }
+    .opt {
+      min-height: 52px; padding: 10px 14px; border-radius: 18px; cursor: pointer; text-align: left;
+      background: var(--card); border: 1.5px solid var(--line); color: var(--navy); line-height: 1.3;
+    }
+    .flash-options.words .opt { font-family: 'Instrument Serif', serif; font-size: 22px; text-align: center; }
+    .flash-options.defs .opt { font-size: 16px; }
+    .opt.right { background: #DCEFE3; border-color: #2F6B4F; color: #1E4A35; }
+    .opt.wrong { background: #F3D3CC; border-color: var(--red); color: var(--red); }
+    .opt:disabled { cursor: default; }
     @media (max-height: 720px) {
       .flash-def { font-size: 18px; }
       .flash-face { padding: 22px 20px 52px; }
@@ -407,6 +428,35 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    /* ── Intro ── */
+    .intro {
+      position: fixed; inset: 0; z-index: 50; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      animation: intro-out .7s cubic-bezier(.76,0,.24,1) 3.6s forwards;
+    }
+    .intro[hidden] { display: none; }
+    .intro-think { width: 110px; height: auto; margin-left: -170px; }
+    .intro-think .bubble { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 1; animation: draw .9s ease-out forwards; }
+    .intro-think .dot { fill: var(--navy); opacity: .2; animation: think 1s ease-in-out .6s 3; }
+    .intro-think .d2 { animation-delay: .75s; }
+    .intro-think .d3 { animation-delay: .9s; }
+    .intro-word { width: min(78vw, 360px); height: auto; animation: fade-out .3s ease 3.2s forwards; }
+    .intro-word path { fill: none; stroke: var(--red); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 1; animation: draw-word 2.2s cubic-bezier(.15,0,.5,1) .7s forwards; }
+    .intro-think { animation: fade-out .3s ease 3.2s forwards; }
+    @keyframes draw { to { stroke-dasharray: 1 0; } }
+    @keyframes draw-word { to { stroke-dasharray: 1 0; } }
+    @keyframes think { 0%, 100% { opacity: .2; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+    @keyframes fade-out { to { opacity: 0; } }
+    @keyframes intro-out { to { transform: translateY(-100%); } }
+
+    /* ── Velkomst ── */
+    .welcome { margin-top: 18px; background: var(--navy); color: var(--bg); border-radius: var(--r-lg); padding: 20px 22px; }
+    .welcome h2 { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.05; color: var(--bg); }
+    .welcome p { font-size: 18px; line-height: 1.5; margin-top: 8px; opacity: .9; }
+    .welcome .row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .welcome .chip { background: var(--bg); color: var(--navy); border-color: var(--bg); }
+    .welcome .chip.ghost { background: transparent; color: var(--bg); border-color: rgba(253,240,213,.35); }
+
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -415,10 +465,25 @@
 </head>
 <body>
 
+  <!-- Intro første gang: en tankeboble "tænker", mens "dagens ord" tegnes i skråskrift -->
+  <div class="intro" id="intro" hidden onclick="endIntro()">
+    <svg class="intro-think" viewBox="0 0 120 90" aria-hidden="true">
+      <path class="bubble" pathLength="1" d="M30 52c-11 0-18-8-16-17 2-8 10-12 17-10 2-9 11-15 21-13 7 1 12 6 14 11 7-4 17-2 21 5 5 0 12 3 13 11 1 9-6 15-14 15-3 5-10 8-17 6-6 5-16 5-22 0-6 2-13 0-17-8z"/>
+      <circle class="bubble" pathLength="1" cx="22" cy="68" r="5"/>
+      <circle class="bubble" pathLength="1" cx="12" cy="80" r="3"/>
+      <circle class="dot d1" cx="44" cy="38" r="4"/>
+      <circle class="dot d2" cx="58" cy="38" r="4"/>
+      <circle class="dot d3" cx="72" cy="38" r="4"/>
+    </svg>
+    <svg class="intro-word" viewBox="-80 -1420 8300 2400" aria-label="Dagens ord" role="img">
+      <g><path pathLength="1" d="M1115 -1314Q1104 -1298 1079.0 -1261.0Q1054 -1224 1021.0 -1173.0Q988 -1122 949.5 -1060.0Q911 -998 872.5 -932.0Q834 -866 797.5 -798.5Q761 -731 733 -669Q689 -573 660.5 -497.5Q632 -422 615.5 -363.0Q599 -304 592.5 -260.5Q586 -217 586 -186Q586 -129 603.5 -107.0Q621 -85 651 -85Q682 -85 710.5 -101.0Q739 -117 765.5 -142.0Q792 -167 815.5 -199.0Q839 -231 859.5 -263.0Q880 -295 897.0 -324.0Q914 -353 927 -373L963 -345Q952 -327 935.5 -297.5Q919 -268 898.0 -233.0Q877 -198 850.0 -162.5Q823 -127 790.5 -98.0Q758 -69 718.5 -50.5Q679 -32 633 -32Q611 -32 586.5 -38.0Q562 -44 541.0 -59.0Q520 -74 504.0 -100.5Q488 -127 483 -168Q408 -87 337.0 -45.5Q266 -4 203 -4Q171 -4 132.5 -15.0Q94 -26 60.0 -53.0Q26 -80 3.0 -124.5Q-20 -169 -20 -235Q-20 -309 3.0 -376.0Q26 -443 65.0 -500.5Q104 -558 154.5 -604.5Q205 -651 260.0 -683.5Q315 -716 370.5 -734.0Q426 -752 475 -752Q540 -752 577.0 -736.0Q614 -720 633 -704Q647 -732 671.0 -775.5Q695 -819 727.0 -872.5Q759 -926 798.0 -986.5Q837 -1047 881.0 -1108.5Q925 -1170 973.5 -1230.0Q1022 -1290 1072 -1342ZM482 -243Q487 -317 516.5 -417.5Q546 -518 607 -649Q593 -670 567.5 -681.5Q542 -693 510 -693Q461 -693 410.5 -673.0Q360 -653 313.5 -619.0Q267 -585 226.0 -538.5Q185 -492 154.5 -439.0Q124 -386 106.5 -328.5Q89 -271 89 -215Q89 -140 120.5 -98.0Q152 -56 205 -56Q230 -56 260.0 -66.0Q290 -76 325.5 -98.5Q361 -121 400.0 -156.5Q439 -192 482 -243Z"/><path pathLength="1" d="M1722 -665Q1709 -639 1685.5 -597.0Q1662 -555 1635.0 -504.5Q1608 -454 1580.5 -399.0Q1553 -344 1530.5 -291.5Q1508 -239 1493.5 -192.5Q1479 -146 1479 -114Q1479 -82 1491.5 -72.5Q1504 -63 1524 -63Q1553 -63 1583.5 -80.0Q1614 -97 1643.5 -124.0Q1673 -151 1701.0 -185.0Q1729 -219 1753.5 -253.5Q1778 -288 1798.0 -319.5Q1818 -351 1832 -373L1868 -345Q1851 -313 1828.0 -276.0Q1805 -239 1777.5 -201.5Q1750 -164 1718.0 -129.0Q1686 -94 1650.5 -67.0Q1615 -40 1576.0 -24.0Q1537 -8 1496 -8Q1436 -8 1408.0 -44.0Q1380 -80 1380 -137Q1380 -141 1380.5 -154.5Q1381 -168 1383 -176Q1333 -113 1287.5 -72.0Q1242 -31 1199.5 -7.0Q1157 17 1117.5 26.5Q1078 36 1042 36Q1004 36 970.5 23.5Q937 11 911.5 -13.0Q886 -37 871.5 -72.0Q857 -107 857 -153Q857 -210 882.5 -283.5Q908 -357 973 -442Q1028 -515 1087.5 -565.0Q1147 -615 1204.5 -645.5Q1262 -676 1314.0 -689.0Q1366 -702 1407 -702Q1499 -702 1546.0 -671.5Q1593 -641 1603 -578Q1623 -603 1645.0 -628.0Q1667 -653 1690 -679ZM1415 -285Q1428 -306 1447.0 -338.5Q1466 -371 1487.0 -405.5Q1508 -440 1528.0 -472.0Q1548 -504 1563 -526Q1563 -535 1560.5 -555.0Q1558 -575 1547.0 -595.5Q1536 -616 1512.0 -631.0Q1488 -646 1445 -646Q1414 -646 1375.5 -636.5Q1337 -627 1293.5 -604.5Q1250 -582 1204.0 -545.0Q1158 -508 1112 -453Q1043 -370 1005.5 -286.5Q968 -203 968 -136Q968 -79 994.0 -48.0Q1020 -17 1068 -17Q1123 -17 1171.0 -41.5Q1219 -66 1261.0 -105.0Q1303 -144 1341.0 -191.5Q1379 -239 1415 -285Z"/><path pathLength="1" d="M2213 -34Q2161 1 2105.5 22.5Q2050 44 1999 44Q1961 44 1923.0 33.0Q1885 22 1854.0 -3.5Q1823 -29 1803.5 -71.0Q1784 -113 1784 -175Q1784 -250 1811.0 -319.0Q1838 -388 1883.0 -447.5Q1928 -507 1986.0 -556.0Q2044 -605 2105.5 -639.5Q2167 -674 2228.0 -693.0Q2289 -712 2339 -712Q2388 -712 2422.5 -701.5Q2457 -691 2481.0 -675.5Q2505 -660 2519.0 -642.0Q2533 -624 2542 -608L2596 -679L2629 -657Q2629 -656 2613.0 -625.5Q2597 -595 2571.0 -544.0Q2545 -493 2510.5 -424.5Q2476 -356 2438.5 -279.0Q2401 -202 2362.5 -120.0Q2324 -38 2289 41Q2380 -11 2449.0 -59.0Q2518 -107 2572.5 -156.0Q2627 -205 2671.0 -258.0Q2715 -311 2756 -373L2793 -345Q2753 -280 2706.5 -224.5Q2660 -169 2597.5 -114.5Q2535 -60 2451.5 -2.5Q2368 55 2253 124Q2158 357 2070.0 509.5Q1982 662 1903.5 751.0Q1825 840 1757.5 876.0Q1690 912 1636 912Q1614 912 1588.5 906.5Q1563 901 1541.0 885.0Q1519 869 1504.5 841.0Q1490 813 1490 769Q1490 685 1534.5 603.0Q1579 521 1663.5 440.0Q1748 359 1870.5 279.0Q1993 199 2148 118Q2167 75 2183.0 36.5Q2199 -2 2213 -34ZM2265 -144Q2292 -195 2318.5 -244.5Q2345 -294 2373.5 -343.5Q2402 -393 2434.5 -445.0Q2467 -497 2507 -553Q2505 -568 2497.0 -584.0Q2489 -600 2475.0 -613.5Q2461 -627 2439.0 -636.0Q2417 -645 2387 -645Q2353 -645 2309.5 -636.0Q2266 -627 2218.0 -605.0Q2170 -583 2120.5 -546.0Q2071 -509 2024 -453Q1955 -371 1918.0 -289.5Q1881 -208 1881 -141Q1881 -76 1914.0 -42.5Q1947 -9 2004 -9Q2064 -9 2131.5 -46.0Q2199 -83 2265 -144ZM1636 861Q1674 861 1715.0 833.0Q1756 805 1798.0 756.5Q1840 708 1881.0 644.0Q1922 580 1962.0 507.5Q2002 435 2038.5 359.0Q2075 283 2108 210Q1959 288 1853.5 372.5Q1748 457 1681.0 534.0Q1614 611 1583.5 673.0Q1553 735 1553 768Q1553 809 1571.0 835.0Q1589 861 1636 861Z"/><path pathLength="1" d="M2832 -228Q2830 -216 2829.0 -204.0Q2828 -192 2828 -180Q2828 -144 2838.5 -111.5Q2849 -79 2869.5 -54.5Q2890 -30 2920.5 -16.0Q2951 -2 2990 -2Q3121 -2 3243.0 -91.0Q3365 -180 3486 -373L3520 -343Q3454 -233 3386.0 -157.5Q3318 -82 3250.5 -35.0Q3183 12 3118.0 33.0Q3053 54 2994 54Q2951 54 2903.0 42.0Q2855 30 2814.5 2.0Q2774 -26 2747.5 -73.0Q2721 -120 2721 -190Q2721 -265 2746.5 -334.5Q2772 -404 2813.0 -464.0Q2854 -524 2907.0 -573.5Q2960 -623 3014.5 -658.0Q3069 -693 3121.0 -712.5Q3173 -732 3213 -732Q3239 -732 3266.0 -724.0Q3293 -716 3314.5 -699.0Q3336 -682 3349.5 -654.0Q3363 -626 3363 -587Q3363 -534 3338.5 -487.5Q3314 -441 3273.0 -401.5Q3232 -362 3178.0 -330.5Q3124 -299 3065.0 -277.0Q3006 -255 2946.0 -242.0Q2886 -229 2832 -228ZM2840 -271Q2907 -278 2966.0 -299.0Q3025 -320 3074.0 -350.5Q3123 -381 3161.5 -417.0Q3200 -453 3226.0 -490.0Q3252 -527 3266.0 -561.0Q3280 -595 3280 -622Q3280 -649 3265.5 -665.0Q3251 -681 3231 -681Q3187 -681 3132.0 -649.5Q3077 -618 3022.0 -562.5Q2967 -507 2918.5 -432.0Q2870 -357 2840 -271Z"/><path pathLength="1" d="M4321 -519Q4321 -476 4306.0 -431.5Q4291 -387 4268.0 -342.5Q4245 -298 4219.0 -255.0Q4193 -212 4170.0 -172.0Q4147 -132 4132.0 -95.5Q4117 -59 4117 -29Q4117 -6 4127.0 2.0Q4137 10 4149 10Q4187 10 4234.0 -27.5Q4281 -65 4329.5 -122.0Q4378 -179 4426.0 -246.0Q4474 -313 4513 -373L4549 -345Q4541 -333 4520.0 -297.5Q4499 -262 4468.0 -216.5Q4437 -171 4398.5 -121.5Q4360 -72 4316.0 -30.5Q4272 11 4225.5 38.0Q4179 65 4132 65Q4105 65 4083.0 56.0Q4061 47 4045.5 31.0Q4030 15 4021.0 -6.5Q4012 -28 4012 -52Q4012 -91 4029.5 -136.5Q4047 -182 4073.0 -230.0Q4099 -278 4130.0 -326.5Q4161 -375 4187.0 -419.0Q4213 -463 4230.5 -500.5Q4248 -538 4248 -565Q4248 -596 4231.5 -617.0Q4215 -638 4185 -638Q4153 -638 4111.0 -611.5Q4069 -585 4017.0 -534.0Q3965 -483 3903.5 -408.5Q3842 -334 3770 -239Q3729 -184 3690 -133Q3673 -111 3656.0 -88.0Q3639 -65 3622.0 -42.5Q3605 -20 3590.0 0.5Q3575 21 3563 36L3475 0L3592 -161Q3617 -195 3643.0 -234.0Q3669 -273 3694.5 -314.5Q3720 -356 3743.0 -398.0Q3766 -440 3786 -480Q3815 -540 3826.0 -579.5Q3837 -619 3837 -643Q3837 -670 3827.0 -678.5Q3817 -687 3799 -687Q3780 -687 3755.5 -667.5Q3731 -648 3705.0 -617.5Q3679 -587 3652.5 -548.5Q3626 -510 3602.0 -472.0Q3578 -434 3557.0 -400.0Q3536 -366 3522 -345L3486 -373Q3537 -453 3578.5 -519.5Q3620 -586 3658.5 -634.0Q3697 -682 3733.5 -708.5Q3770 -735 3811 -735Q3833 -735 3853.5 -726.0Q3874 -717 3889.5 -699.5Q3905 -682 3914.0 -657.0Q3923 -632 3923 -599Q3923 -573 3917 -545Q3961 -588 3999.0 -616.0Q4037 -644 4069.0 -660.5Q4101 -677 4128.0 -684.0Q4155 -691 4177 -691Q4196 -691 4221.0 -684.0Q4246 -677 4268.0 -658.0Q4290 -639 4305.5 -605.5Q4321 -572 4321 -519Z"/><path pathLength="1" d="M4834 -785Q4829 -776 4821.0 -765.5Q4813 -755 4805.5 -741.5Q4798 -728 4792.5 -710.0Q4787 -692 4787 -667Q4787 -646 4797.5 -610.0Q4808 -574 4820.0 -527.5Q4832 -481 4842.5 -426.5Q4853 -372 4853 -314Q4853 -229 4830.0 -164.0Q4807 -99 4769 -53Q4847 -95 4922.0 -173.5Q4997 -252 5073 -373L5107 -343Q5064 -272 5009.5 -202.5Q4955 -133 4890.0 -77.5Q4825 -22 4750.0 12.5Q4675 47 4591 47Q4516 47 4464.5 11.5Q4413 -24 4401 -95L4437 -102Q4437 -96 4442.5 -82.5Q4448 -69 4460.0 -56.0Q4472 -43 4492.5 -33.0Q4513 -23 4543 -23Q4583 -23 4614.0 -41.5Q4645 -60 4668.0 -90.0Q4691 -120 4707.0 -158.5Q4723 -197 4732.5 -238.0Q4742 -279 4746.0 -318.0Q4750 -357 4750 -389Q4750 -421 4747.5 -460.0Q4745 -499 4742.0 -534.5Q4739 -570 4736.5 -596.5Q4734 -623 4734 -631V-633Q4721 -619 4703.0 -592.0Q4685 -565 4664.5 -533.0Q4644 -501 4623.5 -468.0Q4603 -435 4586.5 -408.0Q4570 -381 4559.5 -363.5Q4549 -346 4549 -345L4513 -373Q4514 -374 4538.0 -416.0Q4562 -458 4601.5 -522.5Q4641 -587 4691.0 -665.5Q4741 -744 4794 -818L4834 -785Z"/><path pathLength="1" d="M6237 -272Q6241 -271 6245.0 -271.0Q6249 -271 6254 -271Q6282 -271 6305.0 -276.5Q6328 -282 6347.5 -294.0Q6367 -306 6385.0 -325.5Q6403 -345 6420 -373L6456 -345Q6408 -277 6357.0 -250.0Q6306 -223 6249 -223Q6228 -223 6212 -227Q6169 -155 6120.0 -104.5Q6071 -54 6020.0 -22.0Q5969 10 5919.0 24.5Q5869 39 5826 39Q5782 39 5744.5 23.5Q5707 8 5680.0 -21.0Q5653 -50 5638.0 -90.0Q5623 -130 5623 -180Q5623 -230 5639.0 -282.0Q5655 -334 5682.5 -385.0Q5710 -436 5747.0 -483.5Q5784 -531 5827.0 -572.0Q5870 -613 5916.0 -646.0Q5962 -679 6008 -700L6040 -658Q5987 -620 5932.5 -562.0Q5878 -504 5833.5 -435.0Q5789 -366 5760.5 -291.5Q5732 -217 5732 -147Q5732 -84 5760.0 -49.5Q5788 -15 5845 -15Q5889 -15 5932.0 -33.0Q5975 -51 6016.0 -82.0Q6057 -113 6095.0 -155.5Q6133 -198 6167 -246Q6138 -263 6116.0 -291.5Q6094 -320 6079.0 -356.5Q6064 -393 6056.5 -435.0Q6049 -477 6049 -521Q6049 -565 6060.0 -604.0Q6071 -643 6090.5 -672.5Q6110 -702 6136.0 -719.0Q6162 -736 6193 -736Q6221 -736 6243.0 -721.5Q6265 -707 6280.0 -681.5Q6295 -656 6303.0 -621.0Q6311 -586 6311 -546Q6311 -516 6306.0 -480.0Q6301 -444 6291.5 -407.5Q6282 -371 6268.5 -335.5Q6255 -300 6237 -272ZM6101 -521Q6101 -492 6106.0 -458.0Q6111 -424 6122.0 -392.0Q6133 -360 6150.0 -332.5Q6167 -305 6192 -289Q6210 -324 6222.5 -360.5Q6235 -397 6243.5 -431.0Q6252 -465 6255.5 -494.5Q6259 -524 6259 -546Q6259 -576 6254.0 -601.0Q6249 -626 6240.5 -644.5Q6232 -663 6219.5 -673.5Q6207 -684 6192 -684Q6172 -684 6155.0 -670.5Q6138 -657 6126.0 -634.5Q6114 -612 6107.5 -582.5Q6101 -553 6101 -521Z"/><path pathLength="1" d="M7051 -345Q7036 -323 7015.5 -285.5Q6995 -248 6968.0 -204.5Q6941 -161 6908.5 -116.0Q6876 -71 6837.5 -35.0Q6799 1 6754.0 24.0Q6709 47 6658 47Q6630 47 6605.0 38.5Q6580 30 6561.0 12.0Q6542 -6 6531.0 -32.5Q6520 -59 6520 -95Q6520 -144 6539.5 -197.5Q6559 -251 6585.0 -301.0Q6611 -351 6637.0 -392.5Q6663 -434 6675 -459Q6687 -484 6687 -502Q6687 -515 6678.5 -525.0Q6670 -535 6657.5 -544.5Q6645 -554 6631.5 -564.5Q6618 -575 6609 -590Q6584 -550 6558 -509Q6535 -474 6508.0 -430.5Q6481 -387 6456 -345L6420 -373L6634 -708L6663 -693Q6661 -687 6656.5 -674.0Q6652 -661 6652 -646Q6652 -635 6655.5 -624.5Q6659 -614 6670 -605Q6710 -569 6733.0 -549.5Q6756 -530 6766.5 -518.5Q6777 -507 6779.5 -499.5Q6782 -492 6782 -480Q6782 -468 6778.0 -451.0Q6774 -434 6764.5 -410.0Q6755 -386 6738.5 -353.5Q6722 -321 6697 -278Q6682 -252 6667.5 -225.5Q6653 -199 6641.5 -172.0Q6630 -145 6623.0 -118.0Q6616 -91 6616 -66Q6616 -47 6621.5 -35.5Q6627 -24 6636.0 -18.0Q6645 -12 6655.5 -10.0Q6666 -8 6676 -8Q6709 -8 6741.5 -27.5Q6774 -47 6805.5 -78.0Q6837 -109 6866.5 -148.5Q6896 -188 6923.0 -229.0Q6950 -270 6973.0 -307.5Q6996 -345 7014 -373Z"/><path pathLength="1" d="M8129 -1314Q8118 -1298 8093.0 -1261.0Q8068 -1224 8035.0 -1173.0Q8002 -1122 7963.5 -1060.0Q7925 -998 7886.5 -932.0Q7848 -866 7811.5 -798.5Q7775 -731 7747 -669Q7703 -573 7674.5 -497.5Q7646 -422 7629.5 -363.0Q7613 -304 7606.5 -260.5Q7600 -217 7600 -186Q7600 -129 7617.5 -107.0Q7635 -85 7665 -85Q7696 -85 7724.5 -101.0Q7753 -117 7779.5 -142.0Q7806 -167 7829.5 -199.0Q7853 -231 7873.5 -263.0Q7894 -295 7911.0 -324.0Q7928 -353 7941 -373L7977 -345Q7966 -327 7949.5 -297.5Q7933 -268 7912.0 -233.0Q7891 -198 7864.0 -162.5Q7837 -127 7804.5 -98.0Q7772 -69 7732.5 -50.5Q7693 -32 7647 -32Q7625 -32 7600.5 -38.0Q7576 -44 7555.0 -59.0Q7534 -74 7518.0 -100.5Q7502 -127 7497 -168Q7422 -87 7351.0 -45.5Q7280 -4 7217 -4Q7185 -4 7146.5 -15.0Q7108 -26 7074.0 -53.0Q7040 -80 7017.0 -124.5Q6994 -169 6994 -235Q6994 -309 7017.0 -376.0Q7040 -443 7079.0 -500.5Q7118 -558 7168.5 -604.5Q7219 -651 7274.0 -683.5Q7329 -716 7384.5 -734.0Q7440 -752 7489 -752Q7554 -752 7591.0 -736.0Q7628 -720 7647 -704Q7661 -732 7685.0 -775.5Q7709 -819 7741.0 -872.5Q7773 -926 7812.0 -986.5Q7851 -1047 7895.0 -1108.5Q7939 -1170 7987.5 -1230.0Q8036 -1290 8086 -1342ZM7496 -243Q7501 -317 7530.5 -417.5Q7560 -518 7621 -649Q7607 -670 7581.5 -681.5Q7556 -693 7524 -693Q7475 -693 7424.5 -673.0Q7374 -653 7327.5 -619.0Q7281 -585 7240.0 -538.5Q7199 -492 7168.5 -439.0Q7138 -386 7120.5 -328.5Q7103 -271 7103 -215Q7103 -140 7134.5 -98.0Q7166 -56 7219 -56Q7244 -56 7274.0 -66.0Q7304 -76 7339.5 -98.5Q7375 -121 7414.0 -156.5Q7453 -192 7496 -243Z"/></g>
+    </svg>
+  </div>
+
   <main class="home" id="homeView">
     <div class="home-top">
       <div class="brand">Dagens Ord</div>
-      <div class="top-right"><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
+      <div class="top-right"><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path pathLength="1" d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
     </div>
     <div id="homeBody"></div>
   </main>
@@ -426,15 +491,15 @@
   <nav class="tabbar" id="tabbar" aria-label="Navigation">
     <div class="tabbar-inner">
       <button class="tab" data-tab="home" onclick="goHome()" aria-label="Forside">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
         I dag
       </button>
       <button class="tab" data-tab="main" onclick="openArchive()" aria-label="Alle ord">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="2"/><rect x="3" y="11" width="18" height="5" rx="2"/><path d="M3 20h18"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="2"/><rect x="3" y="11" width="18" height="5" rx="2"/><path pathLength="1" d="M3 20h18"/></svg>
         Alle ord
       </button>
       <button class="tab" data-tab="flash" onclick="openFlash()" aria-label="Flashcards">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="15" height="13" rx="3"/><path d="M7 4h12a3 3 0 0 1 3 3v10"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="15" height="13" rx="3"/><path pathLength="1" d="M7 4h12a3 3 0 0 1 3 3v10"/></svg>
         Øv dig
       </button>
       <button class="tab tab-add" onclick="openModal()" aria-label="Tilføj nyt ord">
@@ -446,10 +511,11 @@
   <div class="header" id="mainHeader">
     <div class="header-top">
       <button class="icon-btn back-btn" id="backBtn" onclick="goBack()" aria-label="Tilbage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <div class="top-right"><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
+      <div class="top-right"><button class="icon-btn profile-btn" onclick="openProfile()" aria-label="Profil og Casandras ord"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path pathLength="1" d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>
     </div>
     <div class="header-title" id="headerTitle">Alle ord</div>
-    <div class="header-meta"><div class="header-count" id="wordCount"></div></div>
+    <div class="header-meta"><div class="header-count" id="wordCount"></div>
+      <button class="chip choices-btn" id="choicesBtn" onclick="toggleChoices()" aria-pressed="false" title="Vis fire svarmuligheder"><span class="switch"></span>Svarmuligheder</button></div>
     <div class="header-search" id="headerSearch">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
       <input type="search" id="searchInput" placeholder="Søg i dine ord" oninput="setSearch(this.value)">
@@ -459,10 +525,10 @@
       <button class="chip good restore-all-btn" id="restoreAllBtn" onclick="restoreAll()">Gendan alle</button>
       <button class="chip danger empty-trash-btn" id="emptyTrashBtn" onclick="emptyTrash()">Tøm papirkurv</button>
       <button class="icon-btn fav-filter-btn" id="favFilterBtn" onclick="toggleFavFilter()" title="Vis kun favoritter" aria-label="Vis kun favoritter">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       </button>
       <button class="icon-btn trash-btn" id="trashBtn" onclick="toggleView()" title="Papirkurv" aria-label="Papirkurv">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path pathLength="1" d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path pathLength="1" d="M10 11v6"/><path pathLength="1" d="M14 11v6"/><path pathLength="1" d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
         <span class="deleted-badge" id="deletedBadge"></span>
       </button>
       <button class="icon-btn pos-btn" id="posBtn" onclick="togglePosPanel()" title="Ordklasser og farver" aria-label="Ordklasser og farver" aria-expanded="false">
@@ -486,7 +552,8 @@
         <div class="flash-face flash-back" id="flashBack"></div>
       </div>
     </div>
-    <button class="flash-next" onclick="nextFlash(event)">Næste kort</button>
+    <div class="flash-options" id="flashOptions"></div>
+    <div class="flash-actions" id="flashActions"></div>
   </div>
 
   <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
@@ -796,6 +863,7 @@
     document.getElementById('headerSearch').style.display   = inDeleted || inFlash ? 'none' : '';
     document.getElementById('posFilter').style.display      = inDeleted || inFlash ? 'none' : '';
     document.getElementById('posBtn').style.display         = inDeleted || inFlash ? 'none' : '';
+    document.getElementById('choicesBtn').style.display     = inFlash ? '' : 'none';
     document.getElementById('favFilterBtn').style.display   = inFlash ? 'none' : '';
     document.getElementById('trashBtn').style.display       = inFlash ? 'none' : '';
     document.getElementById('backBtn').style.visibility     = inDeleted ? 'visible' : 'hidden';
@@ -803,7 +871,7 @@
     document.getElementById('emptyTrashBtn').style.display  = inDeleted ? 'inline-flex' : 'none';
     document.getElementById('cardList').style.display       = inFlash || inHome ? 'none' : '';
     document.getElementById('flashWrap').classList.toggle('open', inFlash);
-    document.body.classList.toggle('flash-locked', inFlash);
+    document.body.classList.toggle('flash-locked', inFlash && !flashChoices);
     if (!inFlash) window.scrollTo(0, 0);
     document.getElementById('headerTitle').textContent = inDeleted ? 'Papirkurv' : inFlash ? 'Øv dig' : 'Alle ord';
   }
@@ -1012,8 +1080,8 @@
     });
   }
 
-  const HEART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
-  const PEN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+  const HEART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+  const PEN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 20h9"/><path pathLength="1" d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 
   const POS = ['sub', 'verb', 'adj', 'adv'];
   const POS_LABEL = {
@@ -1182,7 +1250,7 @@
     const isToday = !picked || picked === sorted[0];
     const recent = sorted.slice(isToday ? 1 : 0, 9);
     const withDef = all.filter(w => w.def).length;
-    body.innerHTML = `
+    body.innerHTML = welcomeCard() + `
       <section class="hero" aria-label="Dagens ord">
         <div class="hero-top">
           <span class="hero-label">${isToday ? (en ? 'Word of the day' : 'Dagens ord') : (en ? 'From the archive' : 'Fra arkivet')}</span>
@@ -1219,6 +1287,35 @@
         </div>
         <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
       </button>`;
+  }
+
+  /* ── Intro og velkomst for nye besøgende ── */
+  function startIntro(force) {
+    const seen = localStorage.getItem('dagensord-intro-seen');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!force && (seen || isOwner() || calm)) return;
+    try { localStorage.setItem('dagensord-intro-seen', '1'); } catch {}
+    const el = document.getElementById('intro');
+    el.hidden = false;
+    setTimeout(endIntro, 4400);
+  }
+  function endIntro() { document.getElementById('intro').hidden = true; }
+
+  function dismissWelcome(then) {
+    try { localStorage.setItem('dagensord-welcome-done', '1'); } catch {}
+    if (then === 'flash') openFlash(); else renderHome();
+  }
+
+  function welcomeCard() {
+    if (isOwner() || localStorage.getItem('dagensord-welcome-done')) return '';
+    return `<section class="welcome" aria-label="Velkommen">
+      <h2>Hej, jeg er Casandra</h2>
+      <p>Hver dag lærer jeg et nyt ord sammen med min veninde. Her kan du følge med i mine ord, øve dig med flashcards og samle dine egne med +.</p>
+      <div class="row">
+        <button class="chip" onclick="dismissWelcome()">Kom i gang</button>
+        <button class="chip ghost" onclick="dismissWelcome('flash')">Øv dig med det samme</button>
+      </div>
+    </section>`;
   }
 
   function goHome() {
@@ -1319,7 +1416,30 @@
     });
   })();
 
+  /* ── Flashcards med gentagelse ──
+     Hvert ord har en "boks" (0–4). Kunne den → op i næste boks og kommer igen senere.
+     Kunne den ikke → tilbage i boks 0 og kommer igen om få kort. Gemmes lokalt pr. enhed. */
+  const SRS_DAYS = [0, 1, 3, 7, 14];
+  let flashChoices = localStorage.getItem('dagensord-flash-choices') === '1';
+  let flashAnswered = false;
+  let flashOptions = [];
+
+  function srsKey() { return 'dagensord-srs-' + section; }
+  function loadSrs() { return readOrNull(srsKey()) || {}; }
+  function saveSrs(m) { try { localStorage.setItem(srsKey(), JSON.stringify(m)); } catch {} }
+
+  function grade(known) {
+    if (!flashEntry) return;
+    const m = loadSrs();
+    const cur = m[flashEntry.id] || { box: 0, due: 0 };
+    const box = known ? Math.min(cur.box + 1, SRS_DAYS.length - 1) : 0;
+    m[flashEntry.id] = { box, due: Date.now() + SRS_DAYS[box] * 86400000 };
+    saveSrs(m);
+    if (!known) flashQueue.splice(Math.min(3, flashQueue.length), 0, flashEntry);
+  }
+
   function slideToNext(dir) {
+    if (!flashChoices || !flashAnswered) grade(dir > 0);
     const card = document.getElementById('flashCard');
     card.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
     card.style.transform = `translateX(${dir * 130}%) rotate(${dir * 8}deg)`;
@@ -1336,15 +1456,38 @@
     }, 190);
   }
 
+  function answer(known) { slideToNext(known ? 1 : -1); }
+
   function setFlashMode(mode) {
     flashMode = mode;
-    document.querySelectorAll('#flashModes .section-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+    document.querySelectorAll('#flashModes .section-tab[data-mode]').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
     flashQueue = [];
     nextFlash();
   }
 
+  function toggleChoices() {
+    flashChoices = !flashChoices;
+    localStorage.setItem('dagensord-flash-choices', flashChoices ? '1' : '0');
+    document.getElementById('choicesBtn').classList.toggle('active', flashChoices);
+    document.getElementById('choicesBtn').setAttribute('aria-pressed', flashChoices);
+    document.body.classList.toggle('flash-locked', viewMode === 'flash' && !flashChoices);
+    renderFlash();
+  }
+
   function flipFlash() {
-    if (flashEntry) document.getElementById('flashCard').classList.toggle('flipped');
+    if (!flashEntry) return;
+    if (flashChoices && !flashAnswered) return; // vælg et svar først
+    document.getElementById('flashCard').classList.toggle('flipped');
+  }
+
+  function buildQueue() {
+    const now = Date.now();
+    const m = loadSrs();
+    const pool = loadWords().filter(w => w.def).map(w => ({ w, s: m[w.id] || { box: 0, due: 0 }, r: Math.random() }));
+    const due = pool.filter(x => x.s.due <= now);
+    const list = (due.length ? due : pool)
+      .sort((a, b) => (a.s.box - b.s.box) || (a.r - b.r));
+    return list.map(x => x.w);
   }
 
   function nextFlash(e) {
@@ -1356,28 +1499,49 @@
     card.classList.remove('no-anim');
 
     if (flashQueue.length === 0) {
-      const pool = loadWords().filter(w => w.def);
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      flashQueue = pool;
-      flashTotal = pool.length;
+      flashQueue = buildQueue();
+      flashTotal = flashQueue.length;
     }
     flashEntry = flashQueue.shift() || null;
     flashShowWord = flashMode === 'mix' ? Math.random() < 0.5 : flashMode === 'word';
+    flashAnswered = false;
+    flashOptions = [];
+    if (flashEntry) {
+      const others = loadWords().filter(w => w.def && w.id !== flashEntry.id);
+      for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [others[i], others[j]] = [others[j], others[i]]; }
+      flashOptions = [flashEntry, ...others.slice(0, 3)].sort(() => Math.random() - 0.5);
+    }
     renderFlash();
+  }
+
+  function pickOption(id) {
+    if (flashAnswered || !flashEntry) return;
+    flashAnswered = true;
+    const right = id === flashEntry.id;
+    grade(right);
+    document.querySelectorAll('.opt').forEach(b => {
+      const bid = Number(b.dataset.id);
+      if (bid === flashEntry.id) b.classList.add('right');
+      else if (bid === id) b.classList.add('wrong');
+      b.disabled = true;
+    });
+    document.getElementById('flashCard').classList.add('flipped');
+    document.getElementById('flashActions').innerHTML = `<button class="flash-next" onclick="nextFlash(event)">${right ? 'Rigtigt! Næste kort' : 'Næste kort'}</button>`;
   }
 
   function renderFlash() {
     const front = document.getElementById('flashFront');
     const back  = document.getElementById('flashBack');
     const count = document.getElementById('wordCount');
+    const actions = document.getElementById('flashActions');
+    const opts = document.getElementById('flashOptions');
 
     if (!flashEntry) {
       front.innerHTML = `<div class="flash-label">Tomt</div><div class="flash-def">Ingen ord med en definition i denne sektion endnu.</div>`;
       back.innerHTML = '';
       count.textContent = '';
+      actions.innerHTML = '';
+      opts.innerHTML = '';
       return;
     }
 
@@ -1390,11 +1554,25 @@
     const translation = flashEntry.comment ? `<div class="flash-da">${esc(flashEntry.comment)}</div>` : '';
 
     front.innerHTML = (flashShowWord ? wordFace : defFace) +
-      `<div class="flash-hint">Tryk for svar · swipe for næste</div>`;
-    back.innerHTML = (flashShowWord ? defFace : wordFace) + translation +
-      `<div class="flash-hint">Swipe for næste kort</div>`;
+      (flashChoices ? '' : `<div class="flash-hint">Tryk for svar · swipe → kunne den, ← kunne den ikke</div>`);
+    back.innerHTML = (flashShowWord ? defFace : wordFace) + translation;
 
-    count.textContent = `${flashTotal - flashQueue.length} af ${flashTotal}`;
+    if (flashChoices) {
+      const short = t => t.length > 90 ? t.slice(0, 88).trimEnd() + '…' : t;
+      opts.className = 'flash-options ' + (flashShowWord ? 'defs' : 'words');
+      opts.innerHTML = flashOptions.map(o => `<button class="opt" data-id="${o.id}" onclick="pickOption(${o.id})">${esc(flashShowWord ? short(o.def) : o.word)}</button>`).join('');
+      actions.innerHTML = '';
+    } else {
+      opts.innerHTML = '';
+      actions.innerHTML = `
+        <button class="flash-no" onclick="answer(false)">Kunne den ikke</button>
+        <button class="flash-yes" onclick="answer(true)">Kunne den</button>`;
+    }
+
+    const m = loadSrs();
+    const all = loadWords().filter(w => w.def);
+    const mastered = all.filter(w => (m[w.id]?.box || 0) >= 3).length;
+    count.textContent = `${flashTotal - flashQueue.length} af ${flashTotal} · ${mastered} lært`;
   }
 
   // Swipe-ned-for-at-lukke modal
@@ -1568,7 +1746,8 @@
     if ((e.key === 'Enter') && (e.metaKey || e.ctrlKey)) submitModal();
     if (viewMode !== 'flash' || document.getElementById('modalOverlay').classList.contains('open')) return;
     if (e.key === ' ')          { e.preventDefault(); flipFlash(); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); nextFlash(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (!flashChoices) answer(true); else if (flashAnswered) nextFlash(); }
+    if (e.key === 'ArrowLeft' && !flashChoices) { e.preventDefault(); answer(false); }
   });
 
   const SEED_DA = [
@@ -1773,8 +1952,11 @@
   backfillPos('da');
   backfillPos('en');
 
+  document.getElementById('choicesBtn').classList.toggle('active', flashChoices);
+  document.getElementById('choicesBtn').setAttribute('aria-pressed', flashChoices);
   applyViewChrome();
   renderAll();
+  startIntro(location.hash === '#intro');
   syncAll();
   window.addEventListener('online', syncAll);
 </script>
