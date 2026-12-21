@@ -588,7 +588,7 @@
     .pf-h { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin: 24px 4px 8px; }
     .pf-curator { border-radius: var(--r-md); padding: 16px; color: var(--bg); background: radial-gradient(70% 60% at 95% 0%, rgba(102,155,188,.7) 0%, transparent 65%), linear-gradient(160deg, #0C4466, #003049 55%, #00253A); }
     .pf-cur-top { display: flex; align-items: center; gap: 12px; }
-    .pf-cur-avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--red); font-family: 'Instrument Serif', serif; font-size: 24px; flex-shrink: 0; }
+    .pf-cur-avatar { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(253,240,213,.14); color: var(--bg); flex-shrink: 0; }
     .pf-curator b { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; }
     .pf-curator small { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; opacity: .8; }
     .pf-curator p { font-size: 17px; line-height: 1.45; margin-top: 12px; opacity: .9; }
@@ -679,7 +679,7 @@
       <button class="tab" data-tab="flash" onclick="openFlash()" aria-label="Flashcards">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></svg>
       </button>
-      <button class="tab" data-tab="profile" onclick="openProfile()" aria-label="Profil og Casandras ord">
+      <button class="tab" data-tab="profile" onclick="openProfile()" aria-label="Profil">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
       </button>
     </div>
@@ -933,7 +933,6 @@
           <div class="pf-id"><div class="pf-name">Casandra</div><div class="pf-sub" id="syncStatus"></div></div>
           <button class="icon-btn pf-close" onclick="closeProfile()" aria-label="Luk">✕</button>
         </div>
-        <div class="pf-stats">${stat(mine.length, en ? 'words' : 'ord')}${stat(favs, en ? 'favourites' : 'favoritter')}${stat(learned, en ? 'learned' : 'lært')}</div>
         <p class="pf-note">${en ? 'You are signed in. Everyone following your list sees your changes.' : 'Du er logget ind. Når du tilføjer, retter eller sletter et ord, ser alle, der følger dig, ændringen.'}</p>
         ${settings}`;
       setSync(syncState);
@@ -945,28 +944,27 @@
         <div class="pf-id"><div class="pf-name">${en ? 'Your collection' : 'Din ordsamling'}</div><div class="pf-sub">${en ? 'Saved on this device' : 'Gemt på denne enhed'}</div></div>
         <button class="icon-btn pf-close" onclick="closeProfile()" aria-label="Luk">✕</button>
       </div>
-      <div class="pf-stats">${stat(mine.length, en ? 'own words' : 'egne ord')}${stat(favs, en ? 'favourites' : 'favoritter')}${stat(learned, en ? 'learned' : 'lært')}</div>
 
-      <h3 class="pf-h">${en ? 'Following' : 'Følger'}</h3>
+      <h3 class="pf-h">${en ? 'Word lists' : 'Ordlister'}</h3>
       <div class="pf-curator grain">
         <div class="pf-cur-top">
-          <span class="pf-cur-avatar">C</span>
-          <div class="pf-id"><b>Casandras ord</b><small>${casCount} ${en ? 'words · a new one every day' : 'ord · et nyt hver dag'}</small></div>
+          <span class="pf-cur-avatar">${book}</span>
+          <div class="pf-id"><b>${en ? 'Selected words' : 'Udvalgte ord'}</b><small>${casCount} ${en ? 'words · a new one every day' : 'ord · et nyt hver dag'}</small></div>
           <button class="pf-follow ${following ? 'on' : ''}" onclick="toggleFollow()" aria-pressed="${following}">${following ? (en ? 'Following' : 'Følger') : (en ? 'Follow' : 'Følg')}</button>
         </div>
-        <p>${en ? 'A Danish word a day, picked and explained by Casandra. Her words appear alongside your own.' : 'Et ord om dagen, udvalgt og forklaret af Casandra. Hendes ord vises sammen med dine egne, og du kan altid slå dem fra.'}</p>
+        <p>${en ? 'A hand-picked word every day with meaning and example. They appear alongside your own words, and you can turn them off anytime.' : 'Et håndplukket ord hver dag med betydning og eksempel. Ordene vises sammen med dine egne, og du kan altid slå dem fra.'}</p>
       </div>
       ${settings}
       <p class="pf-note">${en ? 'No account needed. Your own words stay on this device and nobody else can see them.' : 'Du behøver ingen konto. Dine egne ord bliver på denne enhed, og ingen andre kan se dem.'}</p>
-      <details class="owner-login">
-        <summary>Er du Casandra? Log ind</summary>
+      ${location.hash === '#login' ? `<details class="owner-login" open>
+        <summary>Log ind som redaktør</summary>
         <form onsubmit="login(event)">
           <label class="field-label" for="ownerPw">Adgangskode</label>
           <input type="password" id="ownerPw" autocomplete="current-password">
           <p class="profile-error" id="loginError"></p>
           <button class="btn-add" type="submit" id="loginBtn">Log ind</button>
         </form>
-      </details>`;
+      </details>` : ''}`;
   }
 
   async function shareApp() {
@@ -1515,7 +1513,7 @@
     const en = section === 'en';
     const sorted = wordsByDate();
     if (sorted.length === 0) {
-      body.innerHTML = `<div class="home-empty"><h2>Intet ord endnu</h2><p>Tryk på + nederst for at tilføje dit første ord${following || isOwner() ? '' : ', eller slå Casandras ord til'}.</p>${following || isOwner() ? '' : '<button class="chip solid" style="margin-top:16px" onclick="toggleFollow()">Vis Casandras ord</button>'}</div>`;
+      body.innerHTML = `<div class="home-empty"><h2>Intet ord endnu</h2><p>Tryk på + nederst for at tilføje dit første ord${following || isOwner() ? '' : ', eller slå de udvalgte ord til'}.</p>${following || isOwner() ? '' : '<button class="chip solid" style="margin-top:16px" onclick="toggleFollow()">Vis udvalgte ord</button>'}</div>`;
       return;
     }
     const picked = sorted.find(x => x.w.id === heroPick);
@@ -2251,6 +2249,7 @@
   applyViewChrome();
   renderAll();
   startIntro(location.hash === '#intro');
+  if (location.hash === '#login') openProfile();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
   syncAll();
   window.addEventListener('online', syncAll);
