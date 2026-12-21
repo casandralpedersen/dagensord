@@ -1,5 +1,5 @@
 // Service worker: gør appen installerbar, virker offline og modtager den daglige påmindelse.
-const CACHE = 'dagensord-v1';
+const CACHE = 'dagensord-v2';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
