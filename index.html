@@ -93,14 +93,15 @@
       padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(120px + var(--safe-bottom));
     }
     .home.open { display: block; }
-    .home-top { display: flex; align-items: center; gap: 12px; }
-    .mark {
-      width: 48px; height: 48px; border-radius: 16px; flex-shrink: 0; display: grid; place-items: center;
-      background: var(--red); color: var(--bg); font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; line-height: 1;
+    .home-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap); }
+    .brand { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 26px; line-height: 1; color: var(--red); }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 4px; border-radius: 999px; cursor: pointer;
+      background: transparent; border: 1.5px solid var(--line); color: var(--ink-soft);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .04em;
     }
-    .home-hello { flex: 1; }
-    .brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--navy); letter-spacing: .01em; }
-    .brand-sub { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 15px; color: var(--ink-soft); margin-top: 3px; }
+    .lang-btn span { padding: 3px 7px; border-radius: 999px; }
+    .lang-btn span.on { background: var(--navy); color: var(--bg); }
 
     /* Dagens ord: stor farveflade */
     .hero {
@@ -368,15 +369,8 @@
 
   <main class="home" id="homeView">
     <div class="home-top">
-      <div class="mark" aria-hidden="true">O</div>
-      <div class="home-hello">
-        <div class="brand">Dagens Ord</div>
-        <div class="brand-sub" id="homeSub"></div>
-      </div>
-      <div class="section-tabs">
-        <button class="section-tab active" data-section="da" onclick="switchSection('da')">Dansk</button>
-        <button class="section-tab" data-section="en" onclick="switchSection('en')">Engelsk</button>
-      </div>
+      <div class="brand">Dagens Ord</div>
+      <button class="lang-btn" onclick="toggleLang()" aria-label="Skift sprog"><span data-lang="da" class="on">DA</span><span data-lang="en">EN</span></button>
     </div>
     <div id="homeBody"></div>
   </main>
@@ -404,10 +398,7 @@
   <div class="header" id="mainHeader">
     <div class="header-top">
       <button class="icon-btn back-btn" id="backBtn" onclick="goBack()" aria-label="Tilbage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <div class="section-tabs" id="sectionTabs">
-        <button class="section-tab active" data-section="da" onclick="switchSection('da')">Dansk</button>
-        <button class="section-tab" data-section="en" onclick="switchSection('en')">Engelsk</button>
-      </div>
+      <button class="lang-btn" onclick="toggleLang()" aria-label="Skift sprog"><span data-lang="da" class="on">DA</span><span data-lang="en">EN</span></button>
     </div>
     <div class="header-title" id="headerTitle">Alle ord</div>
     <div class="header-meta"><div class="header-count" id="wordCount"></div></div>
@@ -500,7 +491,7 @@
     showFavoritesOnly = false;
     document.getElementById('searchInput').value = '';
     document.getElementById('favFilterBtn').classList.remove('active');
-    document.querySelectorAll('.section-tab[data-section]').forEach(t => t.classList.toggle('active', t.dataset.section === s));
+    document.querySelectorAll('.lang-btn [data-lang]').forEach(t => t.classList.toggle('on', t.dataset.lang === s));
     if (viewMode === 'flash') {
       flashQueue = [];
       nextFlash();
@@ -512,6 +503,8 @@
     }
     renderAll();
   }
+
+  function toggleLang() { switchSection(section === 'da' ? 'en' : 'da'); }
 
   function applyViewChrome() {
     const inHome    = viewMode === 'home';
@@ -867,7 +860,6 @@
     const body = document.getElementById('homeBody');
     const all = loadWords();
     const en = section === 'en';
-    document.getElementById('homeSub').textContent = all.length === 1 ? (en ? '1 word collected' : '1 ord samlet') : (en ? `${all.length} words collected` : `${all.length} ord samlet`);
     const sorted = wordsByDate();
     if (sorted.length === 0) {
       body.innerHTML = `<div class="home-empty"><h2>Intet ord endnu</h2><p>Tryk på + nederst for at tilføje dit første ord.</p></div>`;
