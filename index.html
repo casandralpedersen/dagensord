@@ -427,6 +427,12 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-lookup[hidden] { display: none; }
+    .ask-claude { margin-bottom: 4px; }
+    .paste-box[hidden] { display: none; }
+    .paste-box { animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+    .paste-box textarea { border-style: dashed; margin-bottom: 4px; }
+    .paste-hint { font-family: 'Barlow', sans-serif; font-size: 13px; color: var(--ink-soft); margin: 0 4px 14px; }
+    .paste-hint.ok { color: #2F6B4F; }
     .btn-lookup:disabled { opacity: .6; cursor: default; }
     .modal-actions { display: flex; gap: 10px; margin-top: 6px; }
     .btn-add, .btn-cancel { min-height: 54px; border-radius: 999px; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; }
@@ -743,7 +749,16 @@
       <div class="modal-title" id="modalTitle">Nyt ord</div>
       <label class="field-label" for="inputWord">Ordet</label>
       <input type="text" id="inputWord" placeholder="Fx lakonisk" autocomplete="off" autocorrect="off" spellcheck="false">
-      <button type="button" class="btn-lookup" id="lookupBtn" onclick="lookupWord()">Slå op automatisk</button>
+      <div class="ask-claude">
+        <button type="button" class="btn-lookup" id="askClaudeBtn" onclick="askClaude()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+          <span id="askClaudeLabel">Spørg Claude</span>
+        </button>
+        <div class="paste-box" id="pasteBox" hidden>
+          <textarea id="inputPaste" rows="2" placeholder="Indsæt hele svaret fra Claude her"></textarea>
+          <p class="paste-hint" id="pasteHint">Kopiér svaret i Claude og indsæt det her. Felterne udfyldes af sig selv.</p>
+        </div>
+      </div>
       <span class="field-label">Ordklasse</span>
       <div class="pos-pick" id="posPick"></div>
       <label class="field-label" for="inputDef">Definition</label>
@@ -1945,7 +1960,7 @@
     document.getElementById('inputQuote').value = '';
     pickedPos = '';
     renderPosPick();
-    document.getElementById('lookupBtn').hidden = !isOwner();
+    resetAskClaude();
     document.querySelector('#modalOverlay .modal').style.cssText = '';
     document.getElementById('modalOverlay').classList.add('open');
     setTimeout(() => document.getElementById('inputWord').focus(), 320);
@@ -1966,7 +1981,7 @@
     document.getElementById('inputQuote').value = entry.quote || '';
     pickedPos = entry.pos || '';
     renderPosPick();
-    document.getElementById('lookupBtn').hidden = !isOwner();
+    resetAskClaude();
     document.getElementById('modalOverlay').classList.add('open');
     setTimeout(() => document.getElementById('inputWord').focus(), 320);
   }
@@ -1985,33 +2000,85 @@
     else addWord();
   }
 
-  async function lookupWord() {
+  /* ── Spørg Claude ──
+     Åbner en færdig prompt i Claude. Svaret kopieres tilbage i ét felt, som udfylder resten. */
+  const ASK_LABELS = {
+    da: { pos: 'Ordklasse', def: 'Definition', comment: 'Kommentar', quote: 'Eksempel' },
+    en: { pos: 'Word class', def: 'Definition', comment: 'Comment', quote: 'Example' },
+  };
+  function askPrompt(word) {
+    if (section === 'en') return `I'm collecting English words in a personal word list. Explain the word "${word}" and answer ONLY in exactly this format, with nothing before or after:
+
+Word class: (noun, verb, adjective or adverb)
+Definition: (a short, precise definition in one sentence)
+Comment: (a short linguistic note, e.g. origin or nuance)
+Example: (one natural example sentence using the word)`;
+    return `Jeg samler danske ord i en personlig ordliste. Forklar ordet "${word}", og svar KUN i præcis dette format, uden noget før eller efter:
+
+Ordklasse: (substantiv, verbum, adjektiv eller adverbium)
+Definition: (en kort, præcis definition på én sætning)
+Kommentar: (en kort sproglig note, fx oprindelse eller nuance)
+Eksempel: (én naturlig eksempelsætning med ordet)`;
+  }
+
+  function resetAskClaude() {
+    document.getElementById('pasteBox').hidden = true;
+    document.getElementById('inputPaste').value = '';
+    const hint = document.getElementById('pasteHint');
+    hint.classList.remove('ok');
+    hint.textContent = section === 'en' ? 'Copy the answer in Claude and paste it here. The fields fill in by themselves.' : 'Kopiér svaret i Claude og indsæt det her. Felterne udfyldes af sig selv.';
+    document.getElementById('inputPaste').placeholder = section === 'en' ? 'Paste the whole answer from Claude here' : 'Indsæt hele svaret fra Claude her';
+    document.getElementById('askClaudeLabel').textContent = section === 'en' ? 'Ask Claude' : 'Spørg Claude';
+  }
+
+  function askClaude() {
     const input = document.getElementById('inputWord');
     const word = input.value.trim();
     if (!word) { input.focus(); return; }
-    const btn = document.getElementById('lookupBtn');
-    const label = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Slår op...';
-    try {
-      const res = await fetch('/.netlify/functions/lookup', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-admin-password': ownerPw },
-        body: JSON.stringify({ word, lang: section }),
-      });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      if (data.def)     document.getElementById('inputDef').value = data.def;
-      if (data.comment) document.getElementById('inputComment').value = data.comment;
-      if (data.quote)   document.getElementById('inputQuote').value = data.quote;
-      if (POS.includes(data.pos)) { pickedPos = data.pos; renderPosPick(); }
-      btn.textContent = label;
-      btn.disabled = false;
-    } catch {
-      btn.textContent = 'Kunne ikke slå op - udfyld manuelt';
-      setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 2500);
-    }
+    window.open('https://claude.ai/new?q=' + encodeURIComponent(askPrompt(word)), '_blank', 'noopener');
+    document.getElementById('pasteBox').hidden = false;
   }
+
+  function posFromText(t) {
+    t = t.toLowerCase();
+    if (/^(sub|noun|navneord)/.test(t)) return 'sub';
+    if (/^(verb|udsagnsord)/.test(t)) return 'verb';
+    if (/^(adj|tillægsord)/.test(t)) return 'adj';
+    if (/^(adv|biord)/.test(t)) return 'adv';
+    return '';
+  }
+
+  function applyClaudeAnswer(text) {
+    const keys = {
+      pos: /^(ordklasse|word class)$/, def: /^(definition|betydning|meaning)$/,
+      comment: /^(kommentar|comment|note)$/, quote: /^(eksempel|example|citat|quote)$/,
+    };
+    const out = {}; let cur = null;
+    for (const raw of text.split(/\r?\n/)) {
+      const line = raw.replace(/\*\*|__|^#+\s*|^[-•]\s*/g, '').trim();
+      const m = line.match(/^([A-Za-zÆØÅæøå ]{3,20}):\s*(.*)$/);
+      const k = m && Object.keys(keys).find(k => keys[k].test(m[1].trim().toLowerCase()));
+      if (k) { cur = k; out[k] = m[2]; }
+      else if (cur && line) out[cur] += ' ' + line;
+    }
+    const clean = v => cap((v || '').trim().replace(/^["“„«]|["”«»]$/g, '').trim());
+    let n = 0;
+    if (out.def)     { document.getElementById('inputDef').value = clean(out.def); n++; }
+    if (out.comment) { document.getElementById('inputComment').value = clean(out.comment); n++; }
+    if (out.quote)   { document.getElementById('inputQuote').value = clean(out.quote); n++; }
+    const pos = posFromText(out.pos || '');
+    if (pos) { pickedPos = pos; renderPosPick(); n++; }
+    const hint = document.getElementById('pasteHint');
+    if (n) {
+      hint.classList.add('ok');
+      hint.textContent = section === 'en' ? 'Filled in. Check it and add the word.' : 'Udfyldt. Tjek det, og tilføj ordet.';
+    } else {
+      hint.classList.remove('ok');
+      hint.textContent = section === 'en' ? 'Couldn\'t read the answer. Copy the whole answer from Claude.' : 'Kunne ikke læse svaret. Kopiér hele svaret fra Claude.';
+    }
+    return n;
+  }
+  document.addEventListener('input', e => { if (e.target.id === 'inputPaste' && e.target.value.trim()) applyClaudeAnswer(e.target.value); });
 
   function cap(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : str; }
 
