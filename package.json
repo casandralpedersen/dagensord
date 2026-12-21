@@ -1,0 +1,8 @@
+{
+  "name": "dagensord",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "11.1.12",
+    "web-push": "4.0.0"
+  }
+}

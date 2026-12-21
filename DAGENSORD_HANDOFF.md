@@ -43,6 +43,23 @@ Ingen andre filer. Alt er inline.
 
 ---
 
+## Casandras ord og følgere
+
+- Casandras liste ligger online i Netlify Blobs (store `dagensord`, nøgler `casandra-da` og `casandra-en`) og hentes via `netlify/functions/words.mjs`.
+- Alle kan læse listen. Kun Casandra kan rette den: hun logger ind under profil-knappen med adgangskoden fra miljøvariablen `DAGENSORD_ADMIN_PASSWORD` på Netlify.
+- Første gang hun logger ind, og der ikke ligger en liste online, bliver listen fra den enhed, hun logger ind på, flyttet op.
+- Besøgende kan slå "Vis Casandras ord" til og fra. Deres egne ord gemmes kun i deres egen browser (`dagensord-v1` / `dagensord-en-v1`).
+- Favoritter på Casandras ord gemmes lokalt pr. enhed (`dagensord-casandra-favs-*`).
+- Hvis serveren ikke kan nås, og der ikke er en gemt kopi, vises de indbyggede ord (`SEED_DA` / `SEED_EN`).
+
+## Daglig påmindelse, app-installation og widget
+
+- `manifest.webmanifest`, `icons/` og `sw.js` gør appen installerbar og offline-klar. Service workeren henter altid nyeste version først.
+- Påmindelse: `netlify/functions/push.mjs` gemmer abonnementer i Netlify Blobs (store `dagensord-push`). `netlify/functions/daily-push.mjs` kører hver dag kl. 07 UTC og sender Casandras nyeste ord (eller et ord fra listen, der skifter dagligt).
+- Kræver miljøvariablerne `VAPID_PUBLIC_KEY` og `VAPID_PRIVATE_KEY` på Netlify (lav dem med `npx web-push generate-vapid-keys`).
+- På iPhone virker påmindelsen kun, når appen er føjet til hjemskærmen (iOS 16.4+).
+- Widget: `widget/dagens-ord-widget.js` er et script til appen Scriptable. Se vejledningen øverst i filen.
+
 ## Data-model
 
 Hvert ord gemmes som et objekt i `localStorage` under nøglen `dagensord-v1`:
