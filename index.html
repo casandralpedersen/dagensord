@@ -535,42 +535,31 @@
     .intro > .ic-field { position: absolute; }
     .intro > .intro-skip { position: absolute; }
 
-    /* ── Forside: stor kornet farveflade bag dagens ord ── */
-    body[data-view="home"] { background: var(--bg); position: relative; }
-    body[data-view="home"]::before, body[data-view="home"]::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 820px; pointer-events: none; z-index: 0; }
-    body[data-view="home"]::before {
+    /* ── Kort med kornet farveflade (baggrunden forbliver beige) ── */
+    .hero.grain {
       background:
-        radial-gradient(70% 45% at 85% 8%, rgba(214,120,72,.55) 0%, transparent 70%),
-        radial-gradient(90% 60% at 10% 0%, #3E0509 0%, transparent 75%),
-        linear-gradient(180deg, #5C0208 0%, #780000 28%, #A8412A 52%, #E7A383 70%, #F6D7C0 82%, var(--bg) 100%);
+        radial-gradient(70% 60% at 95% 0%, rgba(226,128,80,.75) 0%, transparent 65%),
+        radial-gradient(80% 70% at 0% 100%, #3E0509 0%, transparent 70%),
+        linear-gradient(160deg, #8E1410 0%, #780000 45%, #5A0309 100%);
     }
-    body[data-view="home"]::after {
-      background-image: var(--grain); background-size: 200px; mix-blend-mode: overlay; opacity: .55;
-      -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent);
+    .hero::after { display: none; }
+    .practice.grain {
+      background:
+        radial-gradient(70% 90% at 100% 0%, rgba(215,229,238,.85) 0%, transparent 65%),
+        radial-gradient(70% 90% at 0% 100%, rgba(0,48,73,.45) 0%, transparent 70%),
+        linear-gradient(150deg, #7FAAC6 0%, #669BBC 50%, #4F86AA 100%);
     }
-    .home { position: relative; z-index: 1; }
-    .home .brand { color: var(--bg); }
-    .home .profile-btn { background: rgba(253,240,213,.16); border-color: rgba(253,240,213,.28); color: var(--bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .home .hero { background: transparent; padding: 18px 4px 8px; overflow: visible; }
-    .home .hero::after, .home .hero.grain::before { display: none; }
-    .home .hero-date { background: rgba(253,240,213,.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .home .hero-quote { background: rgba(253,240,213,.12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(253,240,213,.2); }
-    .home .row-title { color: var(--navy); }
-    .home .mini {
-      background: rgba(255,250,242,.5); border: 1px solid rgba(255,255,255,.6);
-      backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
-      box-shadow: 0 10px 30px -20px rgba(60,10,10,.45);
-    }
-    .home .row-head .chip { background: rgba(255,250,242,.55); border-color: rgba(255,255,255,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-
-    /* Øve-session: lys baggrund med store slørede farvefelter og korn */
-    body.in-session { background:
-        radial-gradient(50% 40% at 100% 20%, rgba(102,155,188,.75) 0%, transparent 70%),
-        radial-gradient(45% 35% at 0% 75%, rgba(120,0,0,.35) 0%, transparent 70%),
-        radial-gradient(60% 40% at 90% 100%, rgba(231,163,131,.6) 0%, transparent 70%),
-        #FBF4E8; background-attachment: fixed; }
-
-    body.in-session .radio:not(.right):not(.wrong):not(.on), body.in-session .p-top .icon-btn { background: rgba(255,250,242,.55); border-color: rgba(255,255,255,.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .grain::before, .p-card::before { opacity: .55; }
+    .p-card { background:
+        radial-gradient(70% 55% at 95% 0%, rgba(226,128,80,.7) 0%, transparent 65%),
+        radial-gradient(80% 70% at 0% 100%, #3E0509 0%, transparent 70%),
+        linear-gradient(160deg, #8E1410 0%, #780000 45%, #5A0309 100%); }
+    .p-card.def { background:
+        radial-gradient(70% 55% at 95% 0%, rgba(102,155,188,.8) 0%, transparent 65%),
+        radial-gradient(80% 70% at 0% 100%, #001522 0%, transparent 70%),
+        linear-gradient(160deg, #0C4466 0%, #003049 50%, #00253A 100%); }
+    body.in-session { background: var(--bg) !important; }
+    body.in-session::before { display: none; }
 
     /* ── Mikroanimationer ── */
     .hero.enter > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
