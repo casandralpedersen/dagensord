@@ -16,868 +16,351 @@
   <title>Dagens Ord</title>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
 
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    /* ════════ REDESIGN 2026 ════════
+       Farver: Gochujang Red #780000 · Varden #FDF0D5 · Cosmos blue #003049 · Blue Marble #669BBC
+       Formsprog: store runde farveflader, runde ikonknapper, pill-chips, flydende bundmenu.
+       Type: Instrument Serif (ordene) · Barlow Condensed (overskrifter/UI) · EB Garamond (brødtekst) */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
 
     :root {
       --bg: #FDF0D5;
       --card: #FFF8EA;
       --ink: #003049;
-      --muted: #4D6F86;
-      --border: rgba(0,48,73,0.12);
-      --dashed: rgba(102,155,188,0.45);
-      --def: #1F4258;
-      --red: #780000;
-      --crimson: #780000;
       --navy: #003049;
+      --red: #780000;
       --blue: #669BBC;
+      --blue-soft: #D7E5EE;
+      --sand: #F5E3BC;
+      --muted: #4D6F86;
+      --ink-soft: rgba(0,48,73,0.68);
+      --line: rgba(0,48,73,0.14);
+      --def: #1F4258;
+      --r-lg: 30px;
+      --r-md: 22px;
+      --tap: 44px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    html, body {
-      height: 100%;
-      overscroll-behavior: none;
-    }
-
+    html, body { height: 100%; overscroll-behavior: none; }
     body {
-      background: var(--bg);
+      background: var(--bg); color: var(--ink);
       font-family: 'EB Garamond', serif;
-      min-height: 100dvh;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
     }
+    button { font: inherit; color: inherit; }
 
-    /* ── Header ── */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      width: 100%;
-      background: var(--bg);
-      padding: 56px 28px 16px;
-      max-width: 480px;
-      align-self: center;
+    .ui { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; }
+
+    /* ── Rund ikonknap ── */
+    .icon-btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: var(--tap); height: var(--tap); border-radius: 50%;
+      background: var(--card); border: 1.5px solid var(--line); color: var(--navy); cursor: pointer;
+      transition: transform .15s, background .15s, color .15s, border-color .15s;
     }
+    .icon-btn:active { transform: scale(.92); }
+    .icon-btn.active { background: var(--navy); color: var(--bg); border-color: var(--navy); }
+    .icon-btn.fav.active { background: var(--red); border-color: var(--red); color: var(--bg); }
+    .icon-btn.fav.active svg { fill: currentColor; }
 
-    .header-title {
-      font-family: 'Instrument Serif', serif;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #780000;
+    /* ── Pill / chip ── */
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 18px; flex-shrink: 0;
+      border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--navy);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; cursor: pointer; white-space: nowrap;
+      transition: background .15s, color .15s, border-color .15s;
     }
+    .chip:active { transform: scale(.97); }
+    .chip.solid { background: var(--navy); color: var(--bg); border-color: var(--navy); }
+    .chip.danger { color: var(--red); border-color: rgba(120,0,0,.3); }
+    .chip.good { color: #2F6B4F; border-color: rgba(47,107,79,.35); }
 
-    .header-count {
-      font-family: 'EB Garamond', serif;
-      font-size: 17px;
-      font-style: italic;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .header-actions {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      margin-top: 10px;
-      gap: 10px;
-    }
-
-    .sort-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border: 1px solid rgba(0,48,73,0.16);
-      border-radius: 999px;
-      background: rgba(0,48,73,0.06);
-      color: var(--ink);
-      font-family: 'EB Garamond', serif;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, transform 0.15s;
-    }
-
-    .sort-btn:hover {
-      background: rgba(0,48,73,0.12);
-      border-color: rgba(0,48,73,0.28);
-      transform: translateY(-1px);
-    }
-
-    .sort-btn::after {
-      content: '▾';
-      display: inline-block;
-      font-size: 11px;
-      line-height: 1;
-      color: var(--muted);
-    }
-
-    .header-search {
-      margin-top: 14px;
-    }
-
-    .header-search input {
-      width: 100%;
-      appearance: none;
-      border: 1px solid rgba(0,48,73,0.15);
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-family: 'EB Garamond', serif;
-      font-size: 15px;
-      color: var(--ink);
-      background: var(--card);
-      outline: none;
-    }
-
-    .header-search input::placeholder {
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .card.swipe-delete {
-      background: #F8D9D4;
-      border-color: rgba(120,0,0, 0.25);
-    }
-
-    .card.swipe-restore {
-      background: #ECFDF5;
-      border-color: rgba(34, 197, 94, 0.25);
-    }
-
-    /* ── Card list ── */
-    .card-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-      max-width: 480px;
-      padding: 8px 20px calc(100px + var(--safe-bottom));
-    }
-
-    /* ── Card ── */
-    .card {
-      position: relative;
-      background: var(--card);
-      border-radius: 18px;
-      padding: 22px 24px;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border: 1px solid var(--border);
-      transition: box-shadow 0.2s, transform 0.2s ease, opacity 0.2s ease;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: pan-y;
-    }
-
-    .card:active { opacity: 0.85; }
-
-    .card-word {
-      font-family: 'Instrument Serif', serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      padding-right: 32px;
-    }
-
-    .card-fav-btn {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-      color: var(--muted);
-      transition: color 0.15s, transform 0.15s;
-      line-height: 0;
-    }
-
-    .card-fav-btn:active { transform: scale(0.82); }
-    .card-fav-btn.active svg { fill: #780000; stroke: #780000; }
-    .card-fav-btn.active { color: #780000; }
-
-    .fav-filter-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border: 1px solid rgba(0,48,73,0.16);
-      border-radius: 50%;
-      background: rgba(0,48,73,0.06);
-      color: var(--muted);
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
-      flex-shrink: 0;
-    }
-
-    .fav-filter-btn:hover { background: rgba(0,48,73,0.12); }
-    .fav-filter-btn.active { color: #780000; border-color: rgba(120,0,0,0.35); background: rgba(120,0,0,0.08); }
-
-    .card-meta {
-      font-family: 'EB Garamond', serif;
-      font-size: 15px;
-      color: var(--muted);
-      margin-top: 4px;
-      font-style: italic;
-    }
-
-    .card-expand {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .card.open .card-expand {
-      max-height: 400px;
-    }
-
-    .card-def {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--dashed);
-      font-family: 'EB Garamond', serif;
-      font-size: 17px;
-      line-height: 1.75;
-      color: var(--def);
-    }
-
-    .card-def em {
-      font-style: italic;
-      color: #780000;
-    }
-
-    .card-quote {
-      margin-top: 10px;
-      font-family: 'EB Garamond', serif;
-      font-size: 16px;
-      font-style: italic;
-      line-height: 1.65;
-      color: #780000;
-    }
-
-    .card-comment {
-      margin-top: 10px;
-      font-family: 'EB Garamond', serif;
-      font-size: 16px;
-      line-height: 1.7;
-      color: #4F7FA0;
-    }
-
-    .card-edit-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 14px;
-      background: none;
-      border: 1px solid var(--dashed);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-family: 'EB Garamond', serif;
-      font-size: 14px;
-      color: var(--muted);
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
-    }
-
-    .card-edit-btn:hover { border-color: var(--ink); color: var(--ink); }
-    .card-edit-btn:active { opacity: 0.7; }
-
-    /* ── Empty state ── */
-    .empty {
-      text-align: center;
-      padding: 60px 24px;
-      color: var(--muted);
-    }
-
-    .empty-title {
-      font-family: 'Instrument Serif', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .empty-sub {
-      font-family: 'EB Garamond', serif;
-      font-size: 17px;
-      font-style: italic;
-      line-height: 1.6;
-    }
-
-    /* ── FAB ── */
-    .add-btn {
-      position: fixed;
-      bottom: calc(28px + var(--safe-bottom));
-      right: 24px;
-      width: 58px;
-      height: 58px;
-      background: var(--ink);
-      color: var(--card);
-      border: none;
-      font-size: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-      transition: transform 0.15s;
-      z-index: 6;
-    }
-
-    .add-btn:active { transform: scale(0.93); }
-
-    /* ── Trash button ── */
-    .trash-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border: 1px solid rgba(0,48,73,0.16);
-      border-radius: 50%;
-      background: rgba(0,48,73,0.06);
-      color: var(--ink);
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s;
-      flex-shrink: 0;
-    }
-
-    .trash-btn:hover { background: rgba(0,48,73,0.12); border-color: rgba(0,48,73,0.28); }
-    .trash-btn.active { background: rgba(0,48,73,0.18); border-color: rgba(0,48,73,0.4); }
-
-    .deleted-badge {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background: #780000;
-      color: #FFF8EA;
-      font-size: 10px;
-      font-family: 'EB Garamond', serif;
-      line-height: 1;
-      border-radius: 999px;
-      padding: 2px 5px;
-      display: none;
-      min-width: 16px;
-      text-align: center;
-    }
-
-    .deleted-badge.visible { display: block; }
-
-    /* ── Papirkurv action buttons ── */
-    .btn-restore {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 14px;
-      background: none;
-      border: 1px solid #B8D8B8;
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-family: 'EB Garamond', serif;
-      font-size: 14px;
-      color: #5A8A5A;
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
-    }
-
-    .btn-restore:hover { border-color: #5A8A5A; }
-    .btn-restore:active { opacity: 0.7; }
-
-    .btn-perm-delete {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 14px;
-      margin-left: 8px;
-      background: none;
-      border: 1px solid rgba(120,0,0,0.3);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-family: 'EB Garamond', serif;
-      font-size: 14px;
-      color: #780000;
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
-    }
-
-    .btn-perm-delete:hover { border-color: #780000; }
-    .btn-perm-delete:active { opacity: 0.7; }
-
-    .restore-all-btn {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border: 1px solid #B8D8B8;
-      border-radius: 999px;
-      background: rgba(34,197,94,0.07);
-      color: #5A8A5A;
-      font-family: 'EB Garamond', serif;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .restore-all-btn:hover { background: rgba(34,197,94,0.14); }
-
-    .empty-trash-btn {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border: 1px solid rgba(120,0,0,0.3);
-      border-radius: 999px;
-      background: rgba(120,0,0,0.07);
-      color: #780000;
-      font-family: 'EB Garamond', serif;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .empty-trash-btn:hover { background: rgba(120,0,0,0.14); }
-
-    /* ── Modal ── */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,48,73,0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 20;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: var(--card);
-      border-radius: 24px 24px 0 0;
-      padding: 32px 20px calc(32px + var(--safe-bottom));
-      width: 100%;
-      max-width: 480px;
-      animation: slideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(80px); opacity: 0; }
-      to   { transform: translateY(0);    opacity: 1; }
-    }
-
-    .modal-drag-area {
-      padding: 8px 0 16px;
-      display: flex;
-      justify-content: center;
-      cursor: grab;
-      touch-action: none;
-      margin: -8px -20px 0;
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-
-    .modal-handle {
-      width: 36px;
-      height: 4px;
-      background: var(--dashed);
-      border-radius: 2px;
-    }
-
-    .modal-title {
-      font-family: 'Instrument Serif', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 20px;
-    }
-
-    .modal input, .modal textarea {
-      width: 100%;
-      background: var(--bg);
-      border: none;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-family: 'EB Garamond', serif;
-      font-size: 18px;
-      color: var(--ink);
-      outline: none;
-      margin-bottom: 10px;
-      resize: none;
-      appearance: none;
-      -webkit-appearance: none;
-    }
-
-    .modal input::placeholder, .modal textarea::placeholder {
-      color: #669BBC;
-      font-style: italic;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .btn-add {
-      flex: 1;
-      background: var(--ink);
-      color: var(--card);
-      border: none;
-      border-radius: 14px;
-      padding: 16px;
-      font-family: 'Instrument Serif', serif;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-add:active { opacity: 0.8; }
-
-    .btn-cancel {
-      background: transparent;
-      border: 1px solid var(--dashed);
-      border-radius: 14px;
-      padding: 16px 20px;
-      font-family: 'EB Garamond', serif;
-      font-size: 17px;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .btn-lookup {
-      width: 100%;
-      margin-bottom: 12px;
-      padding: 11px;
-      background: transparent;
-      border: 1px dashed var(--dashed);
-      border-radius: 12px;
-      font-family: 'EB Garamond', serif;
-      font-size: 15px;
-      color: var(--muted);
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .btn-lookup:hover:not(:disabled) { background: rgba(0,48,73,0.05); color: var(--ink); }
-    .btn-lookup:disabled { opacity: 0.55; cursor: default; }
-
-    /* ── Section tabs ── */
-    .section-tabs {
-      display: flex;
-      margin-top: 10px;
-      background: rgba(0,48,73,0.06);
-      border-radius: 999px;
-      padding: 3px;
-      width: fit-content;
-    }
-
+    /* ── Sektion-skifter ── */
+    .section-tabs { display: inline-flex; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
     .section-tab {
-      padding: 5px 18px;
-      border: none;
-      border-radius: 999px;
-      background: none;
-      font-family: 'EB Garamond', serif;
-      font-size: 14px;
-      color: var(--muted);
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      min-height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: none; cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; color: var(--muted);
+      transition: background .15s, color .15s;
     }
+    .section-tab.active { background: var(--navy); color: var(--bg); }
 
-    .section-tab.active {
-      background: var(--card);
-      color: var(--ink);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-    }
-
-    /* ── Flashcards ── */
-    .flash-wrap {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      width: 100%;
-      max-width: 480px;
-      padding: 8px 20px calc(24px + var(--safe-bottom));
-    }
-
-    .flash-wrap.open { display: flex; flex: 1; min-height: 0; }
-
-    body.flash-locked { overflow: hidden; height: 100dvh; }
-
-    .flash-modes {
-      display: flex;
-      background: rgba(0,48,73,0.06);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .flash-modes .section-tab {
-      padding: 6px 13px;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .flash-card {
-      width: 100%;
-      flex: 1;
-      min-height: 0;
-      max-height: 440px;
-      perspective: 1600px;
-      cursor: grab;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .flash-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .flash-card.flipped .flash-inner { transform: rotateY(180deg); }
-    .flash-card.no-anim .flash-inner { transition: none; }
-
-    .flash-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      box-shadow: 0 3px 16px rgba(0,0,0,0.08);
-      padding: 34px 28px 62px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      overflow-y: auto;
-    }
-
-    .flash-back { transform: rotateY(180deg); }
-
-    .flash-label {
-      font-family: 'Instrument Serif', serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #780000;
-      margin-bottom: 20px;
-    }
-
-    .flash-word {
-      font-family: 'Instrument Serif', serif;
-      font-size: 36px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-
-    .flash-def {
-      font-family: 'EB Garamond', serif;
-      font-size: 19px;
-      line-height: 1.7;
-      color: var(--def);
-    }
-
-    .flash-da {
-      margin-top: 14px;
-      font-family: 'EB Garamond', serif;
-      font-size: 17px;
-      font-style: italic;
-      color: #4F7FA0;
-    }
-
-    .flash-hint {
-      position: absolute;
-      bottom: 26px;
-      left: 28px;
-      right: 28px;
-      font-family: 'EB Garamond', serif;
-      font-size: 14px;
-      font-style: italic;
-      color: var(--muted);
-    }
-
-    .flash-next {
-      width: 100%;
-      background: var(--ink);
-      color: var(--card);
-      border: none;
-      border-radius: 16px;
-      padding: 17px;
-      font-family: 'Instrument Serif', serif;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-
-    .flash-next:active { transform: scale(0.98); opacity: 0.85; }
-
-    @media (max-height: 720px) {
-      .flash-word { font-size: 30px; }
-      .flash-def  { font-size: 17px; line-height: 1.6; }
-      .flash-face { padding: 24px 22px 52px; }
-      .flash-label { margin-bottom: 14px; }
-    }
-  
-    /* ════════════ REBRAND 2026 ════════════
-       Farver: Gochujang Red #780000 · Crimson Blaze #780000 · Varden #FDF0D5 · Cosmos blue #003049 · Blue Marble #669BBC
-       Blue Marble bruges kun til linjer/flader (for lav kontrast til tekst på creme).
-       Type: Instrument Serif (ord) · Barlow Condensed (UI) · EB Garamond (brødtekst) */
-
-    :root { --ink-soft: rgba(0,48,73,0.72); --tap: 44px; }
-
-    .header-title, .card-meta, .sort-btn, .section-tab, .flash-label, .btn-add, .btn-cancel, .btn-lookup,
-    .flash-next, .restore-all-btn, .empty-trash-btn, .card-edit-btn, .btn-restore, .btn-perm-delete {
-      font-family: 'Barlow Condensed', sans-serif !important;
-      font-style: normal !important;
-      letter-spacing: 0.02em;
-      text-transform: none;
-    }
-
-    /* Arkiv-header */
-    .header { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
-    .header-top { display: flex; align-items: center; }
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 4px; min-height: var(--tap); margin-left: -10px; padding: 0 10px;
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 17px; color: var(--navy);
-      background: none; border: none; cursor: pointer; border-radius: 10px;
-    }
-    .header-title {
-      font-family: 'Instrument Serif', serif !important; font-weight: 400; font-size: 40px; line-height: 1;
-      letter-spacing: -0.01em; color: var(--red); margin-top: 4px;
-    }
-    .header-count { color: var(--ink-soft); font-size: 16px; }
-    .header-search input { font-size: 16px; min-height: var(--tap); }
-    .sort-btn, .fav-filter-btn, .trash-btn { min-height: var(--tap); }
-    .fav-filter-btn, .trash-btn { min-width: var(--tap); }
-    .sort-btn { font-weight: 600; font-size: 15px; }
-    .section-tab { font-weight: 600; font-size: 15px; min-height: 36px; }
-    .section-tab.active { background: var(--navy) !important; color: var(--bg) !important; }
-
-    /* Kort */
-    .card { background: var(--card); border: 1px solid var(--border); box-shadow: none; }
-    .card-word { font-weight: 400; font-size: 36px; color: var(--red); letter-spacing: -0.005em; }
-    .card-meta { font-size: 15px; font-weight: 500; color: var(--ink-soft); font-style: normal; }
-    .card-def { color: var(--def); }
-    .card-comment { color: var(--ink-soft); }
-    .card-quote { color: var(--red); border-left: 2px solid var(--red); padding-left: 12px; }
-    .card-edit-btn { min-height: 36px; font-size: 15px; }
-
-    /* Knapper & modal */
-    .add-btn { background: var(--blue); color: var(--navy); box-shadow: 0 6px 20px rgba(0,48,73,0.22); }
-    .btn-add { background: var(--navy) !important; color: var(--bg) !important; font-weight: 700; font-size: 17px; min-height: 48px; }
-    .btn-cancel { font-weight: 600; font-size: 17px; min-height: 48px; }
-    .btn-lookup { font-size: 15px; min-height: var(--tap); }
-    .modal { background: var(--bg); }
-    .modal-title { font-weight: 400; font-size: 34px; color: var(--red); }
-    .modal input, .modal textarea { background: var(--card); border-color: var(--border); color: var(--ink); font-size: 17px; }
-
-    .flash-word { font-weight: 400 !important; color: var(--red); }
-    .flash-label { color: var(--red); font-weight: 600; font-size: 15px; }
-    .flash-next { background: var(--navy); color: var(--bg); font-weight: 700; font-size: 17px; min-height: 52px; }
-    .empty-title { font-weight: 400; color: var(--red); font-size: 30px; }
-
-    /* ── Forside ── */
+    /* ════════ FORSIDE ════════ */
     .home {
       display: none; width: 100%; max-width: 480px;
-      padding: calc(18px + env(safe-area-inset-top, 0px)) 24px calc(110px + var(--safe-bottom));
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(120px + var(--safe-bottom));
     }
     .home.open { display: block; }
-    .home-top { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); }
-    .brand { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; color: var(--red); }
-    .home-top .section-tabs { margin: 0; }
-
-    .hero { margin-top: 40px; }
-    .hero-date {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 17px; color: var(--navy);
-      display: flex; align-items: center; gap: 10px;
+    .home-top { display: flex; align-items: center; gap: 12px; }
+    .mark {
+      width: 48px; height: 48px; border-radius: 16px; flex-shrink: 0; display: grid; place-items: center;
+      background: var(--red); color: var(--bg); font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; line-height: 1;
     }
-    .hero-date::before { content: ''; width: 28px; height: 3px; background: var(--red); border-radius: 2px; }
+    .home-hello { flex: 1; }
+    .brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--navy); letter-spacing: .01em; }
+    .brand-sub { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 15px; color: var(--ink-soft); margin-top: 3px; }
+
+    /* Dagens ord: stor farveflade */
+    .hero {
+      margin-top: 22px; background: var(--red); color: var(--bg);
+      border-radius: var(--r-lg); padding: 22px 22px 20px; position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ''; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(253,240,213,.07); pointer-events: none;
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+    .hero-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; opacity: .85; }
+    .hero-date {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px;
+      background: rgba(253,240,213,.16); border-radius: 999px; padding: 6px 12px; white-space: nowrap;
+    }
     .hero-word {
       font-family: 'Instrument Serif', serif; font-weight: 400;
-      font-size: clamp(54px, 18vw, 92px); line-height: 0.92; letter-spacing: -0.025em;
-      color: var(--red); margin: 18px 0 0; overflow-wrap: anywhere; hyphens: manual;
+      font-size: clamp(50px, 15vw, 78px); line-height: .95; letter-spacing: -.02em;
+      margin: 26px 0 0; overflow-wrap: anywhere; position: relative; z-index: 1;
     }
-    .hero-def { font-family: 'EB Garamond', serif; font-size: 21px; line-height: 1.45; color: var(--navy); margin-top: 24px; max-width: 34ch; }
-    .hero-comment { font-family: 'EB Garamond', serif; font-style: italic; font-size: 18px; line-height: 1.5; color: var(--ink-soft); margin-top: 14px; max-width: 36ch; }
+    .hero-def { font-size: 20px; line-height: 1.45; margin-top: 16px; }
+    .hero-comment { font-size: 17px; line-height: 1.5; margin-top: 10px; opacity: .75; }
     .hero-quote {
-      font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; line-height: 1.3;
-      color: var(--red); margin-top: 22px; padding: 2px 0 2px 16px; border-left: 3px solid var(--blue);
+      font-family: 'Instrument Serif', serif; font-style: italic; font-size: 21px; line-height: 1.3;
+      margin-top: 16px; background: rgba(253,240,213,.12); border-radius: 16px; padding: 12px 16px;
     }
-    .hero-actions { display: flex; gap: 8px; margin-top: 24px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 18px;
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px;
-      border-radius: 999px; cursor: pointer; border: 1.5px solid rgba(0,48,73,0.22); background: transparent; color: var(--navy);
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-    .pill:active { background: rgba(0,48,73,0.06); }
-    .pill.fav.active { color: var(--navy); border-color: var(--navy); background: rgba(102,155,188,0.18); }
-    .pill.fav.active svg { fill: var(--navy); }
+    .hero-actions { display: flex; gap: 8px; margin-top: 20px; }
+    .hero .icon-btn { background: rgba(253,240,213,.14); border-color: transparent; color: var(--bg); }
+    .hero .icon-btn.fav.active { background: var(--bg); color: var(--red); }
+    .hero .chip { background: var(--bg); color: var(--red); border-color: var(--bg); }
+    .hero .chip.ghost { background: transparent; color: var(--bg); border-color: rgba(253,240,213,.35); }
 
-    .recent { margin-top: 52px; }
-    .recent-title {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; color: var(--navy);
-      padding-bottom: 8px; border-bottom: 2px solid var(--blue);
-    }
-    .recent-list { list-style: none; }
-    .recent-item { border-bottom: 1px solid rgba(102,155,188,0.4); }
-    .recent-btn {
-      width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-      min-height: 60px; padding: 14px 0; background: none; border: none; cursor: pointer; text-align: left;
-    }
-    .recent-word { font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.05; color: var(--navy); transition: color 0.15s; }
-    .recent-date { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 16px; color: var(--ink-soft); white-space: nowrap; }
-    .recent-def { display: none; font-family: 'EB Garamond', serif; font-size: 18px; line-height: 1.5; color: var(--def); padding: 0 0 16px; }
-    .recent-item.open .recent-def { display: block; }
-    .recent-item.open .recent-word { color: var(--red); }
+    /* Sektion-overskrift med "Se alle" */
+    .row-head { display: flex; align-items: center; justify-content: space-between; margin: 28px 2px 12px; }
+    .row-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 21px; color: var(--navy); }
+    .row-head .chip { min-height: 36px; font-size: 15px; padding: 0 14px; }
 
-    /* Bundbar i tommelfingerzonen */
+    /* Vandret række af de seneste dage */
+    .recent-scroll {
+      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin: 0 -18px; padding: 2px 18px 6px; scrollbar-width: none;
+    }
+    .recent-scroll::-webkit-scrollbar { display: none; }
+    .mini {
+      flex: 0 0 150px; scroll-snap-align: start; text-align: left; cursor: pointer;
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 14px;
+      display: flex; flex-direction: column; gap: 14px; min-height: 132px;
+      transition: transform .15s, border-color .15s;
+    }
+    .mini:active { transform: scale(.97); }
+    .mini.active { border-color: var(--navy); }
+    .mini-word { font-family: 'Instrument Serif', serif; font-size: 24px; line-height: 1.05; color: var(--navy); overflow-wrap: anywhere; }
+    .mini-date { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 14px; color: var(--ink-soft); margin-top: auto; }
+
+    /* Monogram-felt */
+    .tile {
+      width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0; display: grid; place-items: center;
+      font-family: 'Instrument Serif', serif; font-size: 23px; line-height: 1;
+    }
+    .t0 { background: var(--red); color: var(--bg); }
+    .t1 { background: var(--navy); color: var(--bg); }
+    .t2 { background: var(--blue); color: var(--navy); }
+    .t3 { background: var(--sand); color: var(--red); }
+
+    /* Øv dig-kort */
+    .practice {
+      margin-top: 14px; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer;
+      background: var(--blue); color: var(--navy); border: none; border-radius: var(--r-lg); padding: 20px 18px 20px 22px;
+    }
+    .practice-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; }
+    .practice-sub { font-size: 17px; margin-top: 6px; }
+    .practice .arrow { margin-left: auto; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: var(--bg); display: grid; place-items: center; flex-shrink: 0; }
+
+    .home-empty { margin-top: 22px; background: var(--card); border-radius: var(--r-lg); padding: 32px 24px; border: 1.5px solid var(--line); }
+    .home-empty h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 38px; color: var(--red); }
+    .home-empty p { font-size: 19px; color: var(--ink-soft); margin-top: 6px; }
+
+    /* ════════ FLYDENDE BUNDMENU ════════ */
     .tabbar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: none;
-      padding: 12px 16px calc(12px + var(--safe-bottom));
-      background: linear-gradient(to top, var(--bg) 70%, rgba(253,240,213,0));
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; display: none;
+      padding: 14px 16px calc(14px + var(--safe-bottom));
+      pointer-events: none;
     }
     .tabbar.open { display: block; }
-    .tabbar-inner { max-width: 448px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 56px; gap: 10px; }
-    .tabbar button {
-      min-height: 56px; border-radius: 18px; cursor: pointer;
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    .tabbar-inner {
+      pointer-events: auto; max-width: 360px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+      background: var(--navy); border-radius: 999px; padding: 8px; box-shadow: 0 10px 30px rgba(0,48,73,.3);
     }
-    .tab-primary { background: var(--navy); color: var(--bg); border: none; }
-    .tab-primary .count { font-weight: 500; opacity: 0.7; }
-    .tab-secondary { background: var(--card); color: var(--navy); border: 1.5px solid var(--navy); }
-    .tab-add { background: var(--blue); color: var(--navy); border: none; }
-    .home-empty { margin-top: 64px; }
-    .home-empty h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; color: var(--red); }
-    .home-empty p { font-family: 'EB Garamond', serif; font-size: 19px; color: var(--ink-soft); margin-top: 8px; }
+    .tab {
+      flex: 1; height: 52px; border: none; background: none; border-radius: 999px; cursor: pointer;
+      color: rgba(253,240,213,.6); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 12px;
+      transition: color .15s, background .15s;
+    }
+    .tab.active { color: var(--bg); background: rgba(253,240,213,.12); }
+    .tab-add { flex: 0 0 52px; width: 52px; background: var(--blue); color: var(--navy); margin-left: 6px; }
 
-    /* Tilgængelighed */
-    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+    /* ════════ ARKIV-HEADER ════════ */
+    .header {
+      position: sticky; top: 0; z-index: 5; width: 100%; max-width: 480px; align-self: center;
+      background: var(--bg); padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 12px;
+    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: var(--tap); }
+    .back-btn { display: inline-flex; }
+    .header-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 44px; line-height: .95;
+      text-transform: uppercase; color: var(--navy); margin-top: 14px; letter-spacing: .005em;
+    }
+    .header-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+    .header-count { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 16px; color: var(--ink-soft); }
+    .header-search { margin-top: 14px; position: relative; }
+    .header-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .header-search input {
+      width: 100%; appearance: none; -webkit-appearance: none; min-height: 50px;
+      border: 1.5px solid var(--line); border-radius: 999px; padding: 0 18px 0 44px;
+      font-family: 'Barlow', sans-serif; font-size: 16px; color: var(--ink); background: var(--card); outline: none;
+    }
+    .header-search input:focus { border-color: var(--navy); }
+    .header-search input::placeholder { color: var(--muted); }
+    .header-actions {
+      display: flex; align-items: center; gap: 8px; margin: 12px -18px 0; padding: 0 18px 2px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .header-actions::-webkit-scrollbar { display: none; }
+    .sort-btn::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: 4px; }
+    .fav-filter-btn.active { background: var(--red); border-color: var(--red); color: var(--bg); }
+    .fav-filter-btn.active svg { fill: currentColor; }
+    .restore-all-btn, .empty-trash-btn { display: none; }
+    .deleted-badge {
+      position: absolute; top: -4px; right: -4px; display: none; min-width: 20px; height: 20px; padding: 0 5px;
+      border-radius: 999px; background: var(--red); color: var(--bg);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; line-height: 20px; text-align: center;
+    }
+    .deleted-badge.visible { display: block; }
+
+    /* ════════ ORD-KORT ════════ */
+    .card-list {
+      display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 480px;
+      padding: 6px 18px calc(120px + var(--safe-bottom));
+    }
+    .card {
+      position: relative; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-md);
+      padding: 14px 14px 14px 14px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: pan-y;
+      transition: background .25s, border-color .25s, transform .2s ease, opacity .2s ease;
+    }
+    .card-head { display: flex; align-items: center; gap: 14px; }
+    .card-title { flex: 1; }
+    .card-word { font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.05; color: var(--navy); overflow-wrap: anywhere; }
+    .card-meta { font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
+    .card-fav-btn { width: 40px; height: 40px; }
+    .card.open { background: var(--blue-soft); border-color: transparent; }
+    .card.open .card-word { color: var(--red); }
+    .card.open .card-fav-btn:not(.active) { background: rgba(255,255,255,.6); border-color: transparent; }
+
+    .card-expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.4,0,.2,1); }
+    .card.open .card-expand { grid-template-rows: 1fr; }
+    .card-expand > div { overflow: hidden; }
+    .card-body { padding: 14px 4px 2px; }
+    .card-def { font-size: 18px; line-height: 1.6; color: var(--def); }
+    .card-comment {
+      margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--ink-soft);
+      display: flex; gap: 8px;
+    }
+    .card-comment::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: 9px; }
+    .card-quote {
+      margin-top: 12px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 19px; line-height: 1.35;
+      color: var(--red); background: rgba(255,255,255,.55); border-radius: 14px; padding: 10px 14px;
+    }
+    .card-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .card-actions .chip { min-height: 40px; font-size: 15px; padding: 0 14px; background: rgba(255,255,255,.7); border-color: transparent; }
+    .card-actions .chip.solid { background: var(--navy); color: var(--bg); }
+
+    .card.swipe-delete { background: #F3D3CC; border-color: rgba(120,0,0,.3); }
+    .card.swipe-restore { background: #DCEFE3; border-color: rgba(47,107,79,.3); }
+    .card.deleted .card-word { color: var(--ink-soft); }
+
+    .empty { text-align: center; padding: 56px 24px; background: var(--card); border: 1.5px dashed var(--line); border-radius: var(--r-lg); }
+    .empty-title { font-family: 'Instrument Serif', serif; font-size: 32px; color: var(--red); margin-bottom: 6px; }
+    .empty-sub { font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
+
+    /* ════════ FLASHCARDS ════════ */
+    .flash-wrap {
+      display: none; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 480px;
+      padding: 4px 18px calc(108px + var(--safe-bottom));
+    }
+    .flash-wrap.open { display: flex; flex: 1; min-height: 0; }
+    body.flash-locked { overflow: hidden; height: 100dvh; }
+    .flash-modes { display: flex; gap: 6px; width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .flash-modes::-webkit-scrollbar { display: none; }
+    .flash-modes .section-tab { flex: 1; white-space: nowrap; min-height: 40px; border: 1.5px solid var(--line); background: var(--card); }
+    .flash-modes .section-tab.active { border-color: var(--navy); background: var(--navy); }
+    .flash-card { width: 100%; flex: 1; min-height: 0; max-height: 460px; perspective: 1600px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .flash-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4,0,.2,1); }
+    .flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+    .flash-card.no-anim .flash-inner { transition: none; }
+    .flash-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 34px; padding: 30px 26px 64px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; overflow-y: auto; background: var(--red); color: var(--bg);
+    }
+    .flash-back { transform: rotateY(180deg); background: var(--navy); }
+    .flash-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(253,240,213,.15); border-radius: 999px; padding: 6px 14px; margin-bottom: 22px;
+    }
+    .flash-word { font-family: 'Instrument Serif', serif; font-size: clamp(40px, 12vw, 56px); line-height: 1.02; overflow-wrap: anywhere; }
+    .flash-def { font-size: 21px; line-height: 1.55; }
+    .flash-da { margin-top: 14px; font-size: 17px; font-style: italic; opacity: .75; }
+    .flash-hint { position: absolute; bottom: 24px; left: 24px; right: 24px; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 15px; opacity: .65; }
+    .flash-next {
+      width: 100%; min-height: 56px; border: none; border-radius: 999px; cursor: pointer;
+      background: var(--blue); color: var(--navy); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px;
+    }
+    .flash-next:active { transform: scale(.98); }
+    @media (max-height: 720px) {
+      .flash-def { font-size: 18px; }
+      .flash-face { padding: 22px 20px 52px; }
+      .header-title { font-size: 36px; }
+    }
+
+    /* ════════ MODAL ════════ */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 20; align-items: flex-end; justify-content: center;
+      background: rgba(0,48,73,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 480px; background: var(--bg); border-radius: 32px 32px 0 0;
+      padding: 28px 18px calc(24px + var(--safe-bottom)); animation: slideUp .3s cubic-bezier(.32,.72,0,1);
+      max-height: 94dvh; overflow-y: auto;
+    }
+    @keyframes slideUp { from { transform: translateY(80px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .modal-drag-area { display: flex; justify-content: center; margin: -16px -18px 0; padding: 8px 18px 16px; cursor: grab; touch-action: none; }
+    .modal-handle { width: 40px; height: 5px; border-radius: 3px; background: rgba(0,48,73,.2); }
+    .modal-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 34px; text-transform: uppercase; color: var(--navy); margin-bottom: 16px; }
+    .field-label { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; color: var(--ink-soft); margin: 0 0 6px 6px; }
+    .modal input, .modal textarea {
+      width: 100%; background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+      padding: 13px 16px; font-family: 'EB Garamond', serif; font-size: 18px; color: var(--ink);
+      outline: none; margin-bottom: 12px; resize: none; appearance: none; -webkit-appearance: none;
+    }
+    .modal input:focus, .modal textarea:focus { border-color: var(--navy); }
+    .modal input#inputWord { font-family: 'Instrument Serif', serif; font-size: 26px; padding: 10px 16px; }
+    .modal input::placeholder, .modal textarea::placeholder { color: var(--muted); opacity: .7; font-style: italic; }
+    .btn-lookup {
+      width: 100%; min-height: var(--tap); margin: -2px 0 14px; border-radius: 999px; cursor: pointer;
+      background: var(--blue-soft); color: var(--navy); border: none;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-lookup:disabled { opacity: .6; cursor: default; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 6px; }
+    .btn-add, .btn-cancel { min-height: 54px; border-radius: 999px; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; }
+    .btn-add { flex: 1; background: var(--navy); color: var(--bg); border: none; }
+    .btn-cancel { padding: 0 24px; background: transparent; color: var(--navy); border: 1.5px solid var(--line); }
+
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -885,7 +368,11 @@
 
   <main class="home" id="homeView">
     <div class="home-top">
-      <div class="brand">Dagens Ord</div>
+      <div class="mark" aria-hidden="true">O</div>
+      <div class="home-hello">
+        <div class="brand">Dagens Ord</div>
+        <div class="brand-sub" id="homeSub"></div>
+      </div>
       <div class="section-tabs">
         <button class="section-tab active" data-section="da" onclick="switchSection('da')">Dansk</button>
         <button class="section-tab" data-section="en" onclick="switchSection('en')">Engelsk</button>
@@ -896,35 +383,47 @@
 
   <nav class="tabbar" id="tabbar" aria-label="Navigation">
     <div class="tabbar-inner">
-      <button class="tab-primary" onclick="openArchive()">Alle ord <span class="count" id="tabCount"></span></button>
-      <button class="tab-secondary" onclick="toggleFlash()">Flashcards</button>
-      <button class="tab-add" onclick="openModal()" aria-label="Tilføj nyt ord"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      <button class="tab" data-tab="home" onclick="goHome()" aria-label="Forside">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        I dag
+      </button>
+      <button class="tab" data-tab="main" onclick="openArchive()" aria-label="Alle ord">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="2"/><rect x="3" y="11" width="18" height="5" rx="2"/><path d="M3 20h18"/></svg>
+        Alle ord
+      </button>
+      <button class="tab" data-tab="flash" onclick="openFlash()" aria-label="Flashcards">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="15" height="13" rx="3"/><path d="M7 4h12a3 3 0 0 1 3 3v10"/></svg>
+        Øv dig
+      </button>
+      <button class="tab tab-add" onclick="openModal()" aria-label="Tilføj nyt ord">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
     </div>
   </nav>
 
   <div class="header" id="mainHeader">
-    <div class="header-top"><button class="back-btn" id="backBtn" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Forside</button></div>
-    <div class="header-title" id="headerTitle">Alle ord</div>
-    <div class="section-tabs" id="sectionTabs">
-      <button class="section-tab active" data-section="da" onclick="switchSection('da')">Dansk</button>
-      <button class="section-tab" data-section="en" onclick="switchSection('en')">Engelsk</button>
+    <div class="header-top">
+      <button class="icon-btn back-btn" id="backBtn" onclick="goBack()" aria-label="Tilbage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="section-tabs" id="sectionTabs">
+        <button class="section-tab active" data-section="da" onclick="switchSection('da')">Dansk</button>
+        <button class="section-tab" data-section="en" onclick="switchSection('en')">Engelsk</button>
+      </div>
     </div>
-    <div class="header-count" id="wordCount"></div>
+    <div class="header-title" id="headerTitle">Alle ord</div>
+    <div class="header-meta"><div class="header-count" id="wordCount"></div></div>
     <div class="header-search" id="headerSearch">
-      <input type="search" id="searchInput" placeholder="Søg ord..." oninput="setSearch(this.value)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+      <input type="search" id="searchInput" placeholder="Søg i dine ord" oninput="setSearch(this.value)">
     </div>
     <div class="header-actions">
-      <button class="sort-btn" id="sortBtn" onclick="toggleSort()">Sorter: Alfabetisk</button>
-      <button class="restore-all-btn" id="restoreAllBtn" onclick="restoreAll()">Gendan alle</button>
-      <button class="empty-trash-btn" id="emptyTrashBtn" onclick="emptyTrash()">Tøm papirkurv</button>
-      <button class="fav-filter-btn" id="favFilterBtn" onclick="toggleFavFilter()" title="Vis kun favoritter">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <button class="chip sort-btn" id="sortBtn" onclick="toggleSort()">Alfabetisk</button>
+      <button class="chip good restore-all-btn" id="restoreAllBtn" onclick="restoreAll()">Gendan alle</button>
+      <button class="chip danger empty-trash-btn" id="emptyTrashBtn" onclick="emptyTrash()">Tøm papirkurv</button>
+      <button class="icon-btn fav-filter-btn" id="favFilterBtn" onclick="toggleFavFilter()" title="Vis kun favoritter" aria-label="Vis kun favoritter">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       </button>
-      <button class="trash-btn" id="flashBtn" onclick="toggleFlash()" title="Flashcards">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="15" height="13" rx="2"/><path d="M7 4h13a2 2 0 0 1 2 2v11"/></svg>
-      </button>
-      <button class="trash-btn" id="trashBtn" onclick="toggleView()" title="Papirkurv">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      <button class="icon-btn trash-btn" id="trashBtn" onclick="toggleView()" title="Papirkurv" aria-label="Papirkurv">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
         <span class="deleted-badge" id="deletedBadge"></span>
       </button>
     </div>
@@ -947,19 +446,21 @@
     <button class="flash-next" onclick="nextFlash(event)">Næste kort</button>
   </div>
 
-  <button class="add-btn" id="addBtn" onclick="openModal()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-
   <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
     <div class="modal">
       <div class="modal-drag-area" id="modalDragArea">
         <div class="modal-handle"></div>
       </div>
       <div class="modal-title" id="modalTitle">Nyt ord</div>
-      <input type="text" id="inputWord" placeholder="Ordet..." autocomplete="off" autocorrect="off" spellcheck="false">
+      <label class="field-label" for="inputWord">Ordet</label>
+      <input type="text" id="inputWord" placeholder="Fx lakonisk" autocomplete="off" autocorrect="off" spellcheck="false">
       <button type="button" class="btn-lookup" id="lookupBtn" onclick="lookupWord()">Slå op automatisk</button>
-      <textarea id="inputDef" rows="2" placeholder="Definition..."></textarea>
-      <textarea id="inputComment" rows="2" placeholder="Din egen kommentar... (valgfrit)"></textarea>
-      <textarea id="inputQuote" rows="2" placeholder="Citat... (valgfrit)"></textarea>
+      <label class="field-label" for="inputDef">Definition</label>
+      <textarea id="inputDef" rows="2" placeholder="Hvad betyder det?"></textarea>
+      <label class="field-label" for="inputComment">Egen kommentar</label>
+      <textarea id="inputComment" rows="2" placeholder="Valgfrit"></textarea>
+      <label class="field-label" for="inputQuote">Citat / eksempel</label>
+      <textarea id="inputQuote" rows="2" placeholder="Valgfrit"></textarea>
       <div class="modal-actions">
         <button class="btn-cancel" onclick="closeModal()">Annuller</button>
         <button class="btn-add" id="modalSubmitBtn" onclick="submitModal()">Tilføj</button>
@@ -994,6 +495,7 @@
 
   function switchSection(s) {
     section = s;
+    heroPick = null;
     searchTerm = '';
     showFavoritesOnly = false;
     document.getElementById('searchInput').value = '';
@@ -1016,24 +518,22 @@
     const inDeleted = viewMode === 'deleted';
     const inFlash   = viewMode === 'flash';
     document.getElementById('homeView').classList.toggle('open', inHome);
-    document.getElementById('tabbar').classList.toggle('open', inHome);
+    document.getElementById('tabbar').classList.toggle('open', !inDeleted);
+    document.querySelectorAll('.tab[data-tab]').forEach(t => t.classList.toggle('active', t.dataset.tab === viewMode));
     document.getElementById('mainHeader').style.display = inHome ? 'none' : '';
     document.getElementById('trashBtn').classList.toggle('active', inDeleted);
-    document.getElementById('flashBtn').classList.toggle('active', inFlash);
     document.getElementById('sortBtn').style.display        = inDeleted || inFlash ? 'none' : '';
     document.getElementById('headerSearch').style.display   = inDeleted || inFlash ? 'none' : '';
     document.getElementById('favFilterBtn').style.display   = inFlash ? 'none' : '';
     document.getElementById('trashBtn').style.display       = inFlash ? 'none' : '';
-    document.getElementById('flashBtn').style.display       = inFlash ? 'none' : '';
-    document.getElementById('addBtn').style.display         = inHome || inDeleted || inFlash ? 'none' : '';
+    document.getElementById('backBtn').style.visibility     = inDeleted ? 'visible' : 'hidden';
     document.getElementById('restoreAllBtn').style.display  = inDeleted ? 'inline-flex' : 'none';
     document.getElementById('emptyTrashBtn').style.display  = inDeleted ? 'inline-flex' : 'none';
     document.getElementById('cardList').style.display       = inFlash || inHome ? 'none' : '';
     document.getElementById('flashWrap').classList.toggle('open', inFlash);
     document.body.classList.toggle('flash-locked', inFlash);
     if (!inFlash) window.scrollTo(0, 0);
-    document.getElementById('headerTitle').textContent = inDeleted ? 'Papirkurv' : inFlash ? 'Flashcards' : 'Alle ord';
-    document.getElementById('backBtn').lastChild.textContent = inDeleted ? 'Alle ord' : 'Forside';
+    document.getElementById('headerTitle').textContent = inDeleted ? 'Papirkurv' : inFlash ? 'Øv dig' : 'Alle ord';
   }
 
   function getVisibleWords() {
@@ -1073,7 +573,7 @@
 
   function toggleSort() {
     sortMode = sortMode === 'alpha' ? 'newest' : 'alpha';
-    document.getElementById('sortBtn').textContent = sortMode === 'alpha' ? 'Sorter: Alfabetisk' : 'Sorter: Nyeste først';
+    document.getElementById('sortBtn').textContent = sortMode === 'alpha' ? 'Alfabetisk' : 'Nyeste først';
     renderAll();
   }
 
@@ -1238,65 +738,68 @@
     });
   }
 
+  const HEART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+  const PEN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+
+  function tileFor(word) {
+    const ch = (word || '?').trim().charAt(0).toUpperCase() || '?';
+    const n = [...(word || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+    return `<div class="tile t${n}" aria-hidden="true">${ch}</div>`;
+  }
+
+  function cardBody(entry) {
+    return `
+      ${entry.def ? `<div class="card-def">${entry.def}</div>` : ''}
+      ${entry.comment ? `<div class="card-comment">${entry.comment}</div>` : ''}
+      ${entry.quote ? `<div class="card-quote">“${entry.quote}”</div>` : ''}`;
+  }
+
   function createCard(entry) {
     const card = document.createElement('div');
     card.className = 'card';
     card.dataset.id = entry.id;
-
-    const hasContent = entry.def || entry.comment || entry.quote;
     card.innerHTML = `
-      <div class="card-word">${entry.word}</div>
-      <div class="card-meta">${entry.date}</div>
-      ${hasContent ? `<div class="card-expand">
-        <div class="card-def">
-          ${entry.def || ''}
-          ${entry.comment ? `<div class="card-comment">${entry.comment}</div>` : ''}
-          ${entry.quote ? `<div class="card-quote">"${entry.quote}"</div>` : ''}
+      <div class="card-head">
+        ${tileFor(entry.word)}
+        <div class="card-title">
+          <div class="card-word">${entry.word}</div>
+          <div class="card-meta">${entry.date}</div>
         </div>
-        <button class="card-edit-btn" onclick="openEditModal(${entry.id}, event)">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          Rediger
-        </button>
-      </div>` : `
-      <div class="card-expand">
-        <button class="card-edit-btn" style="margin-top:16px" onclick="openEditModal(${entry.id}, event)">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          Rediger
-        </button>
-      </div>`}
-    `;
-
+        <button class="icon-btn fav card-fav-btn ${entry.favorite ? 'active' : ''}" onclick="toggleFavorite(${entry.id}, event)" aria-pressed="${!!entry.favorite}" aria-label="Favorit">${HEART}</button>
+      </div>
+      <div class="card-expand"><div>
+        <div class="card-body">
+          ${cardBody(entry)}
+          <div class="card-actions">
+            <button class="chip solid" onclick="openEditModal(${entry.id}, event)">${PEN} Rediger</button>
+          </div>
+        </div>
+      </div></div>`;
     makeSwipeCard(card, entry, deleteWord, null);
     return card;
   }
 
   function createDeletedCard(entry) {
     const card = document.createElement('div');
-    card.className = 'card';
+    card.className = 'card deleted';
     card.dataset.id = entry.id;
-
-    const hasContent = entry.def || entry.comment || entry.quote;
     card.innerHTML = `
-      <div class="card-word">${entry.word}</div>
-      <div class="card-meta">${entry.date} · Slettet ${entry.deletedAt}</div>
-      <div class="card-expand">
-        ${hasContent ? `<div class="card-def">
-          ${entry.def || ''}
-          ${entry.comment ? `<div class="card-comment">${entry.comment}</div>` : ''}
-          ${entry.quote ? `<div class="card-quote">"${entry.quote}"</div>` : ''}
-        </div>` : ''}
-        <div>
-          <button class="btn-restore" onclick="restoreWordBtn(${entry.id}, event)">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
-            Gendan
-          </button>
-          <button class="btn-perm-delete" onclick="permDeleteBtn(${entry.id}, event)">
-            Slet permanent
-          </button>
+      <div class="card-head">
+        ${tileFor(entry.word)}
+        <div class="card-title">
+          <div class="card-word">${entry.word}</div>
+          <div class="card-meta">${entry.date} · Slettet ${entry.deletedAt}</div>
         </div>
       </div>
-    `;
-
+      <div class="card-expand"><div>
+        <div class="card-body">
+          ${cardBody(entry)}
+          <div class="card-actions">
+            <button class="chip solid" onclick="restoreWordBtn(${entry.id}, event)">Gendan</button>
+            <button class="chip danger" onclick="permDeleteBtn(${entry.id}, event)">Slet permanent</button>
+          </div>
+        </div>
+      </div></div>`;
     makeSwipeCard(card, entry, permanentlyDeleteWord, restoreWord);
     return card;
   }
@@ -1352,49 +855,77 @@
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
+  let heroPick = null;
+
+  function pickHero(id) {
+    heroPick = heroPick === id ? null : id;
+    renderHome();
+    document.getElementById('homeView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function renderHome() {
     const body = document.getElementById('homeBody');
     const all = loadWords();
-    document.getElementById('tabCount').textContent = all.length;
+    const en = section === 'en';
+    document.getElementById('homeSub').textContent = all.length === 1 ? (en ? '1 word collected' : '1 ord samlet') : (en ? `${all.length} words collected` : `${all.length} ord samlet`);
     const sorted = wordsByDate();
     if (sorted.length === 0) {
-      body.innerHTML = `<div class="home-empty"><h2>Intet ord endnu</h2><p>Tryk på + for at tilføje dit første ord.</p></div>`;
+      body.innerHTML = `<div class="home-empty"><h2>Intet ord endnu</h2><p>Tryk på + nederst for at tilføje dit første ord.</p></div>`;
       return;
     }
-    const { w: hero, d: heroDate } = sorted[0];
-    const heart = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
-    const recent = sorted.slice(1, 7);
+    const picked = sorted.find(x => x.w.id === heroPick);
+    if (!picked) heroPick = null;
+    const { w: hero, d: heroDate } = picked || sorted[0];
+    const isToday = !picked || picked === sorted[0];
+    const recent = sorted.slice(isToday ? 1 : 0, 9);
+    const withDef = all.filter(w => w.def).length;
     body.innerHTML = `
       <section class="hero" aria-label="Dagens ord">
-        <div class="hero-date">${heroDateText(heroDate)}</div>
+        <div class="hero-top">
+          <span class="hero-label">${isToday ? (en ? 'Word of the day' : 'Dagens ord') : (en ? 'From the archive' : 'Fra arkivet')}</span>
+          <span class="hero-date">${heroDateText(heroDate)}</span>
+        </div>
         <h1 class="hero-word">${hero.word}</h1>
         ${hero.def ? `<p class="hero-def">${hero.def}</p>` : ''}
         ${hero.comment ? `<p class="hero-comment">${hero.comment}</p>` : ''}
-        ${hero.quote ? `<blockquote class="hero-quote">${hero.quote}</blockquote>` : ''}
+        ${hero.quote ? `<blockquote class="hero-quote">“${hero.quote}”</blockquote>` : ''}
         <div class="hero-actions">
-          <button class="pill fav ${hero.favorite ? 'active' : ''}" onclick="toggleFavorite(${hero.id}, event)" aria-pressed="${!!hero.favorite}">${heart}${hero.favorite ? 'Favorit' : 'Gem som favorit'}</button>
-          <button class="pill" onclick="openEditModal(${hero.id}, event)">Rediger</button>
+          <button class="icon-btn fav ${hero.favorite ? 'active' : ''}" onclick="toggleFavorite(${hero.id}, event)" aria-pressed="${!!hero.favorite}" aria-label="Favorit">${HEART}</button>
+          <button class="chip" onclick="openEditModal(${hero.id}, event)">${PEN} Rediger</button>
+          ${isToday ? '' : `<button class="chip ghost" onclick="pickHero(${hero.id})">${en ? 'Back to today' : 'Tilbage til i dag'}</button>`}
         </div>
       </section>
-      ${recent.length ? `<section class="recent">
-        <h2 class="recent-title">${section === 'en' ? 'Recent days' : 'De seneste dage'}</h2>
-        <ul class="recent-list">
-          ${recent.map(({ w, d }) => `
-            <li class="recent-item">
-              <button class="recent-btn" aria-expanded="false" onclick="toggleRecent(this)">
-                <span class="recent-word">${w.word}</span>
-                <span class="recent-date">${formatDay(d)}</span>
-              </button>
-              ${w.def ? `<div class="recent-def">${w.def}</div>` : ''}
-            </li>`).join('')}
-        </ul>
-      </section>` : ''}`;
+      ${recent.length ? `
+      <div class="row-head">
+        <h2 class="row-title">${en ? 'Recent days' : 'De seneste dage'}</h2>
+        <button class="chip" onclick="openArchive()">${en ? 'See all' : 'Se alle'}</button>
+      </div>
+      <div class="recent-scroll">
+        ${recent.map(({ w, d }) => `
+          <button class="mini ${w.id === heroPick ? 'active' : ''}" onclick="pickHero(${w.id})">
+            ${tileFor(w.word)}
+            <span class="mini-word">${w.word}</span>
+            <span class="mini-date">${formatDay(d)}</span>
+          </button>`).join('')}
+      </div>` : ''}
+      <button class="practice" onclick="openFlash()">
+        <div>
+          <div class="practice-title">${en ? 'Practice' : 'Øv dig'}</div>
+          <div class="practice-sub">${en ? `Flashcards with ${withDef} words` : `Flashcards med ${withDef} ord`}</div>
+        </div>
+        <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </button>`;
   }
 
-  function toggleRecent(btn) {
-    const item = btn.closest('.recent-item');
-    const open = item.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
+  function goHome() {
+    if (viewMode === 'home') { heroPick = null; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    viewMode = 'home';
+    applyViewChrome();
+    renderAll();
+  }
+
+  function openFlash() {
+    if (viewMode !== 'flash') toggleFlash();
   }
 
   function renderAll() {
