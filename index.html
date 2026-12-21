@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Dagens Ord">
-  <meta name="theme-color" content="#FDF0D5">
+  <meta name="theme-color" content="#FEF8EC">
 
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -26,8 +26,8 @@
     * { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
 
     :root {
-      --bg: #FDF0D5;
-      --card: #FFF8EA;
+      --bg: #FEF8EC;
+      --card: #FFFCF6;
       --ink: #003049;
       --navy: #003049;
       --red: #780000;
@@ -459,7 +459,7 @@
     .toast.has-action { display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 20px; white-space: nowrap; }
     .toast-action { font: inherit; font-weight: 700; color: var(--navy); background: var(--bg); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
 
-    /* ── Intro (tre varianter) ── */
+    /* ── Intro ── */
     .intro { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
     .intro[hidden] { display: none; }
     .intro.leaving { animation: intro-leave .6s cubic-bezier(.76,0,.24,1) forwards; }
@@ -477,34 +477,23 @@
     .ia-pos { font-family: 'EB Garamond', serif; font-style: italic; font-size: 19px; color: var(--muted); margin-top: 10px; opacity: 0; animation: rise .5s ease 1.6s forwards; }
     .ia-def { font-family: 'EB Garamond', serif; font-size: 21px; line-height: 1.4; color: var(--def); margin-top: 6px; opacity: 0; animation: rise .6s ease 1.85s forwards; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-    /* B · Bunken: ordkort i ordklassernes farver blandes, og dagens kort lægges øverst */
-    .ib { position: relative; width: min(74vw, 300px); aspect-ratio: 3 / 4; }
-    .ib-card { position: absolute; inset: 0; border-radius: 28px; box-shadow: 0 18px 40px -18px rgba(0,48,73,.45); display: flex; flex-direction: column; justify-content: space-between; padding: 24px; opacity: 0; }
-    .ib-card:nth-child(1) { background: var(--sand); animation: deal1 2.1s cubic-bezier(.3,.7,.2,1) forwards; }
-    .ib-card:nth-child(2) { background: var(--blue); animation: deal2 2.1s cubic-bezier(.3,.7,.2,1) .12s forwards; }
-    .ib-card:nth-child(3) { background: var(--navy); animation: deal3 2.1s cubic-bezier(.3,.7,.2,1) .24s forwards; }
-    .ib-card.top { background: linear-gradient(160deg, #9a1010, var(--red) 60%); color: var(--bg); animation: dealtop 1s cubic-bezier(.3,.7,.2,1) 1.25s forwards; }
-    .ib-card.top .k { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
-    .ib-card.top .w { font-family: 'Instrument Serif', serif; font-size: clamp(40px, 12vw, 56px); line-height: 1; overflow-wrap: anywhere; }
-    .ib-card.top .d { font-family: 'EB Garamond', serif; font-size: 17px; line-height: 1.35; opacity: .85; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    @keyframes deal1 { 0% { opacity: 0; transform: translate(-60vw, 30px) rotate(-30deg); } 35% { opacity: 1; transform: translate(0,0) rotate(-9deg); } 60% { transform: translate(-46px, 6px) rotate(-14deg); } 100% { opacity: 1; transform: translate(-14px, 8px) rotate(-7deg); } }
-    @keyframes deal2 { 0% { opacity: 0; transform: translate(60vw, 30px) rotate(30deg); } 35% { opacity: 1; transform: translate(0,0) rotate(8deg); } 60% { transform: translate(46px, 4px) rotate(13deg); } 100% { opacity: 1; transform: translate(14px, 6px) rotate(6deg); } }
-    @keyframes deal3 { 0% { opacity: 0; transform: translateY(60vh) rotate(-4deg); } 35% { opacity: 1; transform: translateY(0) rotate(2deg); } 60% { transform: translateY(-30px) rotate(-3deg); } 100% { opacity: 1; transform: translateY(2px) rotate(-1.5deg); } }
-    @keyframes dealtop { 0% { opacity: 0; transform: translateY(-50vh) rotate(8deg) scale(1.05); } 70% { opacity: 1; transform: translateY(6px) rotate(-1deg) scale(1); } 100% { opacity: 1; transform: none; } }
-
-    /* C · Farvefeltet: et rødt felt folder sig ud, siger "et ord om dagen" og bliver til dagens kort */
-    .ic-field { position: absolute; inset: 0; background: var(--red); clip-path: circle(0% at 50% 55%); animation: ic-open 1s cubic-bezier(.7,0,.2,1) .1s forwards, ic-card .9s cubic-bezier(.7,0,.2,1) 2.4s forwards; }
-    .ic-text { position: relative; color: var(--bg); text-align: center; animation: fade-out .35s ease 2.3s forwards; }
-    .ic-line { display: block; overflow: hidden; }
-    .ic-line span { display: inline-block; transform: translateY(110%); animation: ic-up .7s cubic-bezier(.2,.7,.2,1) forwards; }
-    .ic-big { font-family: 'Instrument Serif', serif; font-size: clamp(60px, 19vw, 92px); line-height: .95; }
-    .ic-small { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; margin-top: 18px; opacity: .85; }
-    .ic-word { position: absolute; top: 112px; left: 44px; right: 44px; color: var(--bg); opacity: 0; animation: rise .5s ease 3s forwards; }
-    .ic-word .k { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
-    .ic-word .w { font-family: 'Instrument Serif', serif; font-size: 60px; line-height: 1; margin-top: 18px; overflow-wrap: anywhere; }
-    @keyframes ic-open { to { clip-path: circle(80% at 50% 55%); } }
-    @keyframes ic-card { from { clip-path: circle(80% at 50% 55%); } to { clip-path: inset(84px 20px calc(100% - 420px) 20px round 32px); } }
-    @keyframes ic-up { to { transform: none; } }
+    /* Overgang fra intro til forside */
+    .intro.mesh, .intro { background: transparent; }
+    .intro-bg { position: absolute; inset: 0; z-index: 0; transition: clip-path .85s cubic-bezier(.7,0,.2,1), opacity .5s ease .35s; clip-path: inset(0 0 0 0 round 0); }
+    .intro::before { z-index: 0; transition: opacity .6s ease; }
+    .intro.morph { pointer-events: none; }
+    .intro.morph::before { opacity: 0; }
+    .intro.morph .intro-bg { clip-path: var(--hx, inset(96px 18px 40% 18px round 30px)); opacity: 0; }
+    .intro.morph .ia > :not(.ia-word), .intro.morph .intro-skip { opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease; }
+    .intro.morph .ia-word { transition: transform .85s cubic-bezier(.7,0,.2,1), color .6s ease .2s; }
+    .ia-word { will-change: transform; }
+    .hero.from-intro { animation: hero-reveal .9s cubic-bezier(.7,0,.2,1) both; }
+    .hero.from-intro > :not(.hero-word) { animation: rise .5s ease .55s both; }
+    .home.from-intro .ha-date { animation: rise .5s ease .3s both; }
+    .home.from-intro .ha-tiles { animation: rise .55s cubic-bezier(.2,.7,.2,1) .65s both; }
+    .home.from-intro .row-head, .home.from-intro .ha-list { animation: rise .55s cubic-bezier(.2,.7,.2,1) .8s both; }
+    .home.from-intro .home-top { animation: rise .5s ease .4s both; }
+    @keyframes hero-reveal { from { clip-path: inset(40% 10% 40% 10% round 30px); opacity: .2; } to { clip-path: inset(0 0 0 0 round 30px); opacity: 1; } }
 
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @keyframes grow { to { transform: scaleX(1); } }
@@ -532,7 +521,7 @@
     body.in-session::before, .intro::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: var(--grain); background-size: 200px; mix-blend-mode: overlay; opacity: .7; }
     body.in-session .practice-wrap { position: relative; z-index: 1; }
     .intro > * { position: relative; z-index: 1; }
-    .intro > .ic-field { position: absolute; }
+    .intro > .intro-bg { position: absolute; z-index: 0; }
     .intro > .intro-skip { position: absolute; }
 
     /* ── Kort med kornet farveflade (baggrunden forbliver beige) ── */
@@ -564,7 +553,7 @@
     /* ── Forside-forslag ── */
     /* A · Fokus */
     .ha-date { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; color: var(--ink-soft); margin: 18px 2px 0; }
-    .home[data-layout="a"] .hero { margin-top: 10px; }
+    .home .ha-hero { margin-top: 10px; }
     .ha-hero .hero-word { margin-top: 14px; }
     .ha-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .ha-tile { text-align: left; cursor: pointer; border-radius: var(--r-md); padding: 16px; min-height: 128px; display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1.5px solid var(--line); color: var(--navy); }
@@ -580,54 +569,6 @@
     .ha-row-word { font-family: 'Instrument Serif', serif; font-size: 23px; line-height: 1.1; }
     .ha-row-date { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; color: var(--ink-soft); }
     .ha-row svg { color: var(--muted); }
-
-    /* B · Bunken */
-    .hb-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; text-transform: uppercase; color: var(--navy); margin: 18px 2px 14px; }
-    .hb-deck { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
-    .hb-deck::-webkit-scrollbar { display: none; }
-    .hb-card { flex: 0 0 86%; scroll-snap-align: start; border-radius: var(--r-lg); padding: 20px 20px 24px; min-height: 340px; color: var(--bg); display: flex; flex-direction: column; }
-    .hb-card.today { background: radial-gradient(70% 60% at 95% 0%, rgba(226,128,80,.75) 0%, transparent 65%), radial-gradient(80% 70% at 0% 100%, #3E0509 0%, transparent 70%), linear-gradient(160deg, #8E1410 0%, #780000 45%, #5A0309 100%); }
-    .hb-card.p-sub { background: radial-gradient(70% 60% at 95% 0%, rgba(102,155,188,.7) 0%, transparent 65%), linear-gradient(160deg, #0C4466, #003049 60%, #00253A); }
-    .hb-card.p-verb { background: radial-gradient(70% 60% at 95% 0%, rgba(215,229,238,.8) 0%, transparent 65%), linear-gradient(160deg, #7FAAC6, #669BBC 50%, #4F86AA); color: var(--navy); }
-    .hb-card.p-adj { background: radial-gradient(70% 60% at 95% 0%, rgba(226,128,80,.6) 0%, transparent 65%), linear-gradient(160deg, #8E1410, #780000 50%, #5A0309); }
-    .hb-card.p-adv, .hb-card.p-none { background: radial-gradient(70% 60% at 95% 0%, rgba(255,255,255,.7) 0%, transparent 65%), linear-gradient(160deg, #F8E9C8, #F5E3BC 50%, #E9D2A2); color: var(--navy); }
-    .hb-top { display: flex; align-items: center; justify-content: space-between; }
-    .hb-card .icon-btn { background: rgba(253,240,213,.16); border-color: transparent; color: inherit; }
-    .hb-card .icon-btn.fav.active { background: var(--bg); color: var(--red); }
-    .hb-word { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(46px, 13vw, 66px); line-height: .95; margin-top: auto; padding-top: 40px; overflow-wrap: anywhere; }
-    .hb-def { font-size: 19px; line-height: 1.4; margin-top: 12px; opacity: .92; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-    .hb-dots { display: flex; justify-content: center; gap: 6px; margin: 14px 0 6px; }
-    .hb-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,48,73,.2); transition: width .25s, background .25s; }
-    .hb-dots span.on { width: 18px; border-radius: 999px; background: var(--navy); }
-    .hb-stats { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-md); margin-top: 14px; }
-    .hb-stats div { padding: 14px 10px; text-align: center; border-right: 1px solid var(--line); }
-    .hb-stats div:last-child { border-right: none; }
-    .hb-stats b { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1; color: var(--navy); }
-    .hb-stats small { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; color: var(--ink-soft); }
-    .hb-cta { margin-top: 12px; width: 100%; min-height: 58px; border: none; border-radius: 18px; background: #14212B; color: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; }
-
-    /* C · Dagbogen */
-    .hc-head { display: flex; flex-direction: column; margin: 18px 2px 0; }
-    .hc-weekday { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
-    .hc-big { font-family: 'Instrument Serif', serif; font-size: 44px; line-height: 1; color: var(--navy); }
-    .hc-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 16px 0 6px; padding: 10px 6px; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-md); }
-    .hc-day { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: none; padding: 4px 0; border-radius: 12px; cursor: pointer; color: var(--ink-soft); }
-    .hc-day small { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; text-transform: capitalize; }
-    .hc-day .tile { width: 34px; height: 34px; font-size: 17px; border-radius: 11px; }
-    .hc-day.on { background: rgba(0,48,73,.07); }
-    .hc-day.on small { color: var(--navy); font-weight: 700; }
-    .hc-day:disabled { cursor: default; }
-    .hc-empty { width: 34px; height: 34px; border-radius: 11px; border: 1.5px dashed rgba(0,48,73,.18); }
-    .hc-entry { padding: 26px 4px 6px; }
-    .hc-entry.enter > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
-    .hc-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
-    .hc-word { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(58px, 17vw, 84px); line-height: .92; color: var(--red); margin-top: 6px; overflow-wrap: anywhere; }
-    .hc-pos { font-style: italic; font-size: 19px; color: var(--muted); margin-top: 6px; }
-    .hc-def { font-size: 22px; line-height: 1.4; color: var(--navy); margin-top: 14px; }
-    .hc-comment { font-size: 17px; line-height: 1.5; color: var(--ink-soft); margin-top: 8px; }
-    .hc-quote { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 21px; line-height: 1.3; color: var(--navy); border-left: 2px solid var(--red); padding-left: 14px; margin-top: 16px; }
-    .hc-entry .chip { background: var(--card); }
-    .hc-entry .icon-btn.fav.active { background: var(--red); color: var(--bg); border-color: var(--red); }
 
     /* ── Mikroanimationer ── */
     .hero.enter > * { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
@@ -938,8 +879,6 @@
         </div>
       </div>
       ${reminderRow()}
-      ${homeLayoutRow()}
-      ${introRow()}
         <div class="modal-actions"><button class="btn-cancel" onclick="logout()">Log ud</button><button class="btn-add" onclick="closeProfile()">Færdig</button></div>`;
       setSync(syncState);
       return;
@@ -958,8 +897,6 @@
         </div>
       </div>
       ${reminderRow()}
-      ${homeLayoutRow()}
-      ${introRow()}
       <details class="owner-login">
         <summary>Er du Casandra? Log ind</summary>
         <form onsubmit="login(event)">
@@ -1516,73 +1453,11 @@
     const recent = sorted.slice(isToday ? 1 : 0, 9);
     const withDef = all.filter(w => w.def).length;
     const enter = lastHeroId !== hero.id; lastHeroId = hero.id;
-    const layout = homeLayout();
-    document.getElementById('homeView').dataset.layout = layout;
-    const ctx = { all, en, sorted, hero, heroDate, isToday, recent, withDef, enter };
-    if (layout === 'a') { body.innerHTML = homeFocus(ctx); return; }
-    if (layout === 'b') { body.innerHTML = homeDeck(ctx); return; }
-    if (layout === 'c') { body.innerHTML = homeJournal(ctx); return; }
-    body.innerHTML = `
-      <section class="hero grain ${enter ? 'enter' : ''}" aria-label="Dagens ord">
-        <div class="hero-top">
-          <span class="hero-label">${isToday ? (en ? 'Word of the day' : 'Dagens ord') : (en ? 'From the archive' : 'Fra arkivet')}</span>
-          <span class="hero-date">${heroDateText(heroDate)}</span>
-        </div>
-        <h1 class="hero-word">${esc(hero.word)}</h1>
-        ${hero.pos ? `<div class="hero-pos">${posLabel(hero.pos).toLowerCase()}</div>` : ''}
-        ${hero.def ? `<p class="hero-def">${esc(hero.def)}</p>` : ''}
-        ${hero.comment ? `<p class="hero-comment">${esc(hero.comment)}</p>` : ''}
-        ${hero.quote ? `<blockquote class="hero-quote">“${esc(hero.quote)}”</blockquote>` : ''}
-        <div class="hero-actions">
-          <button class="icon-btn fav ${hero.favorite ? 'active' : ''}" onclick="toggleFavorite(${hero.id}, event)" aria-pressed="${!!hero.favorite}" aria-label="Favorit">${HEART}</button>
-          ${hero.ro ? '' : `<button class="chip" onclick="openEditModal(${hero.id}, event)">${PEN} Rediger</button>`}
-          ${isToday ? '' : `<button class="chip ghost" onclick="pickHero(${hero.id})">${en ? 'Back to today' : 'Tilbage til i dag'}</button>`}
-        </div>
-      </section>
-      ${recent.length ? `
-      <div class="row-head">
-        <h2 class="row-title">${en ? 'Recent days' : 'De seneste dage'}</h2>
-        <button class="chip" onclick="openArchive()">${en ? 'See all' : 'Se alle'}</button>
-      </div>
-      <div class="recent-scroll ${enter ? 'enter' : ''}">
-        ${recent.map(({ w, d }) => `
-          <button class="mini ${w.id === heroPick ? 'active' : ''}" onclick="pickHero(${w.id})">
-            ${tileFor(w)}
-            <span class="mini-word">${esc(w.word)}</span>
-            <span class="mini-date">${formatDay(d)}</span>
-          </button>`).join('')}
-      </div>` : ''}
-      <button class="practice grain" onclick="openFlash()">
-        <div>
-          <div class="practice-title">${en ? 'Practice' : 'Øv dig'}</div>
-          <div class="practice-sub">${en ? `Flashcards with ${withDef} words` : `Flashcards med ${withDef} ord`}</div>
-        </div>
-        <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </button>`;
+    body.innerHTML = homeFocus({ all, en, sorted, hero, heroDate, isToday, recent, withDef, enter });
   }
 
 
-  /* ── Forside: tre alternative opbygninger (a: Fokus, b: Bunken, c: Dagbogen) ── */
-  const HOME_LAYOUTS = { now: 'Nu', a: 'Fokus', b: 'Bunken', c: 'Dagbog' };
-  function homeLayout() {
-    const m = location.hash.match(/^#home-([abc])$/);
-    if (m) return m[1];
-    const v = localStorage.getItem('dagensord-home-layout');
-    return HOME_LAYOUTS[v] ? v : 'now';
-  }
-  function setHomeLayout(v) {
-    try { localStorage.setItem('dagensord-home-layout', v); } catch {}
-    if (location.hash.startsWith('#home-')) history.replaceState(null, '', location.pathname);
-    lastHeroId = null;
-    closeProfile(); goHome(); renderHome();
-  }
-  function homeLayoutRow() {
-    const cur = homeLayout();
-    return `<div class="lang-row">
-        <span class="field-label">Forside</span>
-        <div class="section-tabs">${Object.entries(HOME_LAYOUTS).map(([k, n]) => `<button class="section-tab ${cur === k ? 'active' : ''}" onclick="setHomeLayout('${k}')">${n}</button>`).join('')}</div>
-      </div>`;
-  }
+  /* ── Forside (Fokus): ét kort, to genveje og en rolig liste over de seneste dage ── */
   const CHEV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
   const CARDS_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="15" height="13" rx="3"/><path d="M7 4h12a3 3 0 0 1 3 3v10"/></svg>';
   const LIST_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="2"/><rect x="3" y="11" width="18" height="5" rx="2"/><path d="M3 20h18"/></svg>';
@@ -1595,7 +1470,6 @@
       </div>`;
   }
 
-  // A · Fokus: ét kort, to genveje, og en rolig liste over de seneste dage
   function homeFocus(c) {
     const h = c.hero, en = c.en;
     const favs = c.all.filter(w => w.favorite).length;
@@ -1621,125 +1495,32 @@
       </div>` : ''}`;
   }
 
-  // B · Bunken: swipe mellem dagene som en stak kort, og én tydelig knap til at øve
-  function homeDeck(c) {
-    const en = c.en;
-    const days = [c.sorted[0], ...c.sorted.slice(1, 7)];
-    const learned = (() => { const m = loadSrs(); return c.all.filter(w => (m[w.id]?.box || 0) >= 3).length; })();
-    const favs = c.all.filter(w => w.favorite).length;
-    return `
-      <h1 class="hb-title">${en ? 'Today' : 'I dag'}</h1>
-      <div class="hb-deck" id="hbDeck" onscroll="deckDots()">
-        ${days.map(({ w, d }, i) => `
-          <article class="hb-card grain ${i === 0 ? 'today' : posClass(w.pos)}">
-            <div class="hb-top"><span class="hero-label">${i === 0 ? (en ? 'Word of the day' : 'Dagens ord') : formatDay(d)}</span>
-              <button class="icon-btn fav ${w.favorite ? 'active' : ''}" onclick="toggleFavorite(${w.id}, event)" aria-pressed="${!!w.favorite}" aria-label="Favorit">${HEART}</button></div>
-            <h2 class="hb-word">${esc(w.word)}</h2>
-            ${w.pos ? `<div class="hero-pos">${posLabel(w.pos).toLowerCase()}</div>` : ''}
-            ${w.def ? `<p class="hb-def">${esc(w.def)}</p>` : ''}
-          </article>`).join('')}
-      </div>
-      <div class="hb-dots" id="hbDots">${days.map((_, i) => `<span class="${i === 0 ? 'on' : ''}"></span>`).join('')}</div>
-      <div class="hb-stats">
-        <div><b>${c.all.length}</b><small>${en ? 'words' : 'ord'}</small></div>
-        <div><b>${favs}</b><small>${en ? 'favourites' : 'favoritter'}</small></div>
-        <div><b>${learned}</b><small>${en ? 'learned' : 'lært'}</small></div>
-      </div>
-      <button class="hb-cta" onclick="openFlash()">${en ? 'Practise' : 'Øv dig'} <span>${CHEV}</span></button>`;
-  }
-  function deckDots() {
-    const deck = document.getElementById('hbDeck'), dots = document.getElementById('hbDots');
-    if (!deck || !dots) return;
-    const card = deck.firstElementChild; if (!card) return;
-    const i = Math.round(deck.scrollLeft / (card.offsetWidth + 12));
-    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
-  }
-
-  // C · Dagbogen: dato som overskrift, en uge-strimmel, og ordet sat som i en ordbog
-  function homeJournal(c) {
-    const h = c.hero, en = c.en;
-    const week = [];
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    for (let i = 6; i >= 0; i--) {
-      const day = new Date(today); day.setDate(day.getDate() - i);
-      const hit = c.sorted.find(x => { const t = new Date(x.d); t.setHours(0, 0, 0, 0); return +t === +day; });
-      week.push({ day, hit });
-    }
-    const wd = d => d.toLocaleDateString(en ? 'en-GB' : 'da-DK', { weekday: 'short' }).replace('.', '').slice(0, 3);
-    const big = c.heroDate.toLocaleDateString(en ? 'en-GB' : 'da-DK', { day: 'numeric', month: 'long' });
-    const weekday = c.heroDate.toLocaleDateString(en ? 'en-GB' : 'da-DK', { weekday: 'long' });
-    return `
-      <header class="hc-head"><span class="hc-weekday">${weekday}</span><span class="hc-big">${big}</span></header>
-      <div class="hc-week">
-        ${week.map(({ day, hit }) => `
-          <button class="hc-day ${hit && hit.w.id === h.id ? 'on' : ''}" ${hit ? `onclick="pickHero(${hit.w.id === c.sorted[0].w.id ? 'heroPick' : hit.w.id})"` : 'disabled'}>
-            <small>${wd(day)}</small>${hit ? `<span class="tile ${posClass(hit.w.pos)}">${esc(hit.w.word.charAt(0).toUpperCase())}</span>` : '<span class="hc-empty"></span>'}
-          </button>`).join('')}
-      </div>
-      <article class="hc-entry ${c.enter ? 'enter' : ''}">
-        <span class="hc-label">${c.isToday ? (en ? 'Word of the day' : 'Dagens ord') : (en ? 'From the archive' : 'Fra arkivet')}</span>
-        <h1 class="hc-word">${esc(h.word)}</h1>
-        ${h.pos ? `<div class="hc-pos">${posLabel(h.pos).toLowerCase()}</div>` : ''}
-        ${h.def ? `<p class="hc-def">${esc(h.def)}</p>` : ''}
-        ${h.comment ? `<p class="hc-comment">${esc(h.comment)}</p>` : ''}
-        ${h.quote ? `<blockquote class="hc-quote">${esc(h.quote)}</blockquote>` : ''}
-        ${heroActions(c)}
-      </article>
-      <button class="practice grain" onclick="openFlash()">
-        <div><div class="practice-title">${en ? 'Practice' : 'Øv dig'}</div><div class="practice-sub">${c.withDef} ${en ? 'words ready' : 'ord klar'}</div></div>
-        <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-      </button>`;
-  }
-
-  /* ── Intro: tre varianter at vælge imellem (a: opslaget, b: bunken, c: farvefeltet) ── */
-  const INTRO_VARIANTS = { a: 'Opslaget', b: 'Bunken', c: 'Farvefeltet' };
+  /* ── Intro "Opslaget": dagens ord slås op bogstav for bogstav og glider derefter på plads i forsidens kort ── */
   let introTimers = [];
-  function introVariant() {
-    const m = location.hash.match(/^#intro-([abc])$/);
-    if (m) return m[1];
-    const v = localStorage.getItem('dagensord-intro-variant');
-    return INTRO_VARIANTS[v] ? v : 'a';
-  }
-  function startIntro(force, variant) {
+  function startIntro(force) {
     const seen = localStorage.getItem('dagensord-intro-seen');
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hashed = /^#intro-[abc]$/.test(location.hash);
+    const hashed = /^#intro/.test(location.hash);
     if (!force && !hashed && (seen || isOwner() || calm)) return;
     try { localStorage.setItem('dagensord-intro-seen', '1'); } catch {}
-    const v = variant || introVariant();
     const first = wordsByDate()[0];
     const w = first ? first.w : { word: 'Dagens ord', def: '', pos: '' };
     const en = section === 'en';
     const el = document.getElementById('intro');
     introTimers.forEach(clearTimeout); introTimers = [];
-    el.className = 'intro mesh v-' + v;
-    const skip = `<span class="intro-skip">${en ? 'Tap to skip' : 'Tryk for at springe over'}</span>`;
-    if (v === 'a') {
-      el.innerHTML = `<div class="ia">
-          <div class="ia-label">${en ? 'Word of the day' : 'Dagens ord'}</div>
-          <div class="ia-rule"></div>
-          <div class="ia-word" aria-label="${esc(w.word)}"></div>
-          ${w.pos ? `<div class="ia-pos">${esc(posLabel(w.pos).toLowerCase())}</div>` : ''}
-          ${w.def ? `<div class="ia-def">${esc(w.def)}</div>` : ''}
-        </div>${skip}`;
-      scrambleWord(el.querySelector('.ia-word'), w.word, 500, 1100);
-      introTimers.push(setTimeout(endIntro, 3700));
-    } else if (v === 'b') {
-      el.innerHTML = `<div class="ib">
-          <div class="ib-card"></div><div class="ib-card"></div><div class="ib-card"></div>
-          <div class="ib-card top"><span class="k">${en ? 'Word of the day' : 'Dagens ord'}</span><span class="w">${esc(w.word)}</span><span class="d">${esc(w.def || '')}</span></div>
-        </div>${skip}`;
-      introTimers.push(setTimeout(endIntro, 3600));
-    } else {
-      el.innerHTML = `<div class="ic-field"></div>
-        <div class="ic-text">
-          <span class="ic-line ic-big"><span style="animation-delay:.75s">Dagens</span></span>
-          <span class="ic-line ic-big"><span style="animation-delay:.9s">Ord</span></span>
-          <span class="ic-line ic-small"><span style="animation-delay:1.25s">${en ? 'One word a day' : 'Et ord om dagen'}</span></span>
-        </div>
-        <div class="ic-word"><div class="k">${en ? 'Word of the day' : 'Dagens ord'}</div><div class="w">${esc(w.word)}</div></div>`;
-      introTimers.push(setTimeout(endIntro, 3900));
-    }
+    el.className = 'intro';
+    el.innerHTML = `<div class="intro-bg mesh"></div>
+      <div class="ia">
+        <div class="ia-label">${en ? 'Word of the day' : 'Dagens ord'}</div>
+        <div class="ia-rule"></div>
+        <div class="ia-word" aria-label="${esc(w.word)}"></div>
+        ${w.pos ? `<div class="ia-pos">${esc(posLabel(w.pos).toLowerCase())}</div>` : ''}
+        ${w.def ? `<div class="ia-def">${esc(w.def)}</div>` : ''}
+      </div>
+      <span class="intro-skip">${en ? 'Tap to skip' : 'Tryk for at springe over'}</span>`;
+    el.dataset.word = w.word;
+    scrambleWord(el.querySelector('.ia-word'), w.word, 500, 1100);
+    introTimers.push(setTimeout(endIntro, 3400));
     el.hidden = false;
   }
   function scrambleWord(box, word, delay, dur) {
@@ -1749,7 +1530,7 @@
     const spans = [...box.children];
     const t0 = performance.now() + delay;
     function tick(now) {
-      if (box.closest('[hidden]')) return;
+      if (box.closest('[hidden]') || box.dataset.done) return;
       const p = (now - t0) / dur;
       chars.forEach((c, i) => {
         if (c === ' ') return;
@@ -1765,22 +1546,42 @@
   }
   function endIntro() {
     const el = document.getElementById('intro');
-    if (el.hidden || el.classList.contains('leaving')) return;
+    if (el.hidden || el.classList.contains('leaving') || el.classList.contains('morph')) return;
     introTimers.forEach(clearTimeout); introTimers = [];
-    el.classList.add('leaving');
-    setTimeout(() => { el.hidden = true; el.classList.remove('leaving'); el.innerHTML = ''; }, 600);
-  }
-  function tryIntro(v) {
-    try { localStorage.setItem('dagensord-intro-variant', v); } catch {}
-    closeProfile();
-    startIntro(true, v);
-  }
-  function introRow() {
-    const cur = introVariant();
-    return `<div class="lang-row">
-        <span class="field-label">Intro</span>
-        <div class="section-tabs">${Object.entries(INTRO_VARIANTS).map(([k, n]) => `<button class="section-tab ${cur === k ? 'active' : ''}" onclick="tryIntro('${k}')">${n}</button>`).join('')}</div>
-      </div>`;
+    const src = el.querySelector('.ia-word');
+    const target = viewMode === 'home' ? document.querySelector('#homeView .hero-word') : null;
+    const tr = target && target.getBoundingClientRect();
+    const finish = () => { el.hidden = true; el.className = 'intro'; el.innerHTML = ''; };
+    if (!src || !tr || tr.bottom < 0 || tr.top > innerHeight) {
+      el.classList.add('leaving');
+      setTimeout(finish, 600);
+      return;
+    }
+    // Ordet flyver fra opslaget hen på sin plads i dagens kort, mens forsiden toner frem bag det
+    src.dataset.done = '1';
+    src.textContent = el.dataset.word;
+    const sr = src.getBoundingClientRect();
+    const scale = parseFloat(getComputedStyle(target).fontSize) / parseFloat(getComputedStyle(src).fontSize);
+    const card = target.closest('.hero');
+    target.style.visibility = 'hidden';
+    if (card) {
+      const cr = card.getBoundingClientRect();
+      el.style.setProperty('--hx', `inset(${cr.top}px ${innerWidth - cr.right}px ${innerHeight - cr.bottom}px ${cr.left}px round 30px)`);
+      card.classList.add('from-intro');
+      document.getElementById('homeView').classList.add('from-intro');
+    }
+    el.classList.add('morph');
+    src.style.transformOrigin = '0 0';
+    src.style.transform = 'none';
+    requestAnimationFrame(() => {
+      src.style.transform = `translate(${tr.left - sr.left}px, ${tr.top - sr.top}px) scale(${scale})`;
+      src.style.color = getComputedStyle(target).color;
+    });
+    setTimeout(() => {
+      target.style.visibility = '';
+      finish();
+      if (card) setTimeout(() => { card.classList.remove('from-intro'); document.getElementById('homeView').classList.remove('from-intro'); }, 1000);
+    }, 900);
   }
 
   function goHome() {
