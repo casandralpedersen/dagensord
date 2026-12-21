@@ -171,6 +171,13 @@
     .p-verb { background: var(--blue); color: var(--navy); }
     .p-adv  { background: var(--sand); color: var(--red); }
     .p-none { background: transparent; color: var(--ink-soft); box-shadow: inset 0 0 0 1.5px var(--line); }
+    .tile { position: relative; isolation: isolate; overflow: hidden; }
+    .tile::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 120px; mix-blend-mode: overlay; opacity: .6; border-radius: inherit; pointer-events: none; }
+    .tile.p-none::before { display: none; }
+    .tile.p-adj  { background: radial-gradient(80% 70% at 95% 0%, rgba(226,128,80,.7) 0%, transparent 65%), linear-gradient(160deg, #8E1410, #780000 55%, #5A0309); }
+    .tile.p-sub  { background: radial-gradient(80% 80% at 95% 0%, rgba(102,155,188,.75) 0%, transparent 65%), linear-gradient(160deg, #0C4466, #003049 55%, #00253A); }
+    .tile.p-verb { background: radial-gradient(80% 80% at 95% 0%, rgba(220,236,245,.8) 0%, transparent 65%), linear-gradient(160deg, #7FAECB, #669BBC 55%, #4F84A6); }
+    .tile.p-adv  { background: radial-gradient(80% 80% at 95% 0%, rgba(255,250,236,.9) 0%, transparent 65%), linear-gradient(160deg, #F8EACB, #F5E3BC 55%, #E8D2A2); }
     .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
     .dot.p-none { box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
 
@@ -420,6 +427,21 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-lookup[hidden] { display: none; }
+    .ask-claude { margin-bottom: 4px; }
+    .ask-claude .btn-lookup { justify-content: flex-start; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 22px; }
+    .ask-icon { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; color: var(--bg); position: relative; isolation: isolate; overflow: hidden;
+      background: radial-gradient(90% 90% at 100% 0%, rgba(102,155,188,.5) 0%, transparent 70%), linear-gradient(160deg, #0C4466, #003049 55%, #00253A); }
+    .ask-icon::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 120px; mix-blend-mode: overlay; opacity: .5; }
+    .ask-icon svg { transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+    .ask-claude .btn-lookup:active .ask-icon svg { transform: rotate(45deg) scale(.9); }
+    .ask-copy { margin-left: auto; color: var(--navy); opacity: .55; flex-shrink: 0; }
+    .ask-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; text-align: left; }
+    .ask-text small { font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 13px; color: var(--ink-soft); }
+    .paste-box[hidden] { display: none; }
+    .paste-box { animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+    .paste-box textarea { border-style: dashed; margin-bottom: 4px; }
+    .paste-hint { font-family: 'Barlow', sans-serif; font-size: 13px; color: var(--ink-soft); margin: 0 4px 14px; }
+    .paste-hint.ok { color: #2F6B4F; }
     .btn-lookup:disabled { opacity: .6; cursor: default; }
     .modal-actions { display: flex; gap: 10px; margin-top: 6px; }
     .btn-add, .btn-cancel { min-height: 54px; border-radius: 999px; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; }
@@ -479,13 +501,13 @@
     .ia-def { font-family: 'EB Garamond', serif; font-size: 21px; line-height: 1.4; color: var(--def); margin-top: 6px; opacity: 0; animation: rise .6s ease 1.85s forwards; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
     /* Intro: Ordbogen */
-    .id-window { height: 3.15em; margin: -.6em 0 -1.05em; font-family: 'Instrument Serif', serif; font-size: clamp(54px, 16vw, 76px); line-height: 1.05; position: relative; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 36%, #000 64%, transparent); overflow: hidden; }
+    .id-window { height: 3.15em; margin: -.6em 0 -1.05em; font-family: 'Instrument Serif', serif; font-size: clamp(54px, 16vw, 76px); line-height: 1.05; position: relative; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 36%, #000 64%, transparent); overflow: hidden; clip-path: inset(calc(.6em - 14px) 0 0 0); }
     .id-col { position: absolute; left: 0; right: 0; top: 1.05em; animation: dict-scroll 2.1s cubic-bezier(.15,.7,.15,1) .4s both; }
     .id-row { height: 1.05em; color: rgba(0,48,73,.22); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .id-row.ia-word { color: var(--navy); min-height: 0; }
     @keyframes dict-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--to) * -1.05em)); } }
     .is-dict .ia-pos { animation-delay: 2.5s; } .is-dict .ia-def { animation-delay: 2.7s; }
-    .intro.morph .id-window { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+    .intro.morph .id-window { -webkit-mask-image: none; mask-image: none; overflow: visible; clip-path: none; }
     .intro.morph .id-row:not(.ia-word) { opacity: 0; transition: opacity .2s; }
     .is-dict .id-row:not(.ia-word) { animation: fade-out .5s ease 2.4s forwards; }
     .intro.morph .ia-label, .intro.morph .ia-rule, .intro.morph .ia-pos, .intro.morph .ia-def { animation: none !important; opacity: 0 !important; transition: none; }
@@ -632,8 +654,20 @@
     .practice .arrow { animation: nudge 3.2s ease-in-out 1.2s infinite; }
     @keyframes nudge { 0%, 88%, 100% { transform: none; } 92% { transform: translateX(4px); } 96% { transform: translateX(-1px); } }
     .p-type svg { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
-    .p-type.wiggle svg { animation: wiggle .7s cubic-bezier(.3,1.4,.5,1); }
-    @keyframes wiggle { 0% { transform: none; } 25% { transform: rotate(-18deg) scale(1.12); } 55% { transform: rotate(10deg) scale(1.05); } 80% { transform: rotate(-4deg); } 100% { transform: none; } }
+    .p-type.wiggle svg { animation: wiggle .9s cubic-bezier(.4,0,.2,1); }
+    @keyframes wiggle { 0% { transform: none; } 35% { transform: rotate(-6deg) scale(1.04); } 70% { transform: rotate(2deg); } 100% { transform: none; } }
+    /* Valgte knapper i Øv dig med samme kornede farveflade som dagens ord */
+    .p-type.on, .seg button.on, .p-setup .p-btn { position: relative; isolation: isolate; overflow: hidden; }
+    .p-type.on { background: radial-gradient(70% 60% at 95% 0%, rgba(226,128,80,.7) 0%, transparent 65%), radial-gradient(80% 70% at 0% 100%, #3E0509 0%, transparent 70%), linear-gradient(160deg, #8E1410 0%, #780000 45%, #5A0309 100%); border-color: transparent; }
+    .seg button.on { background: radial-gradient(70% 90% at 95% 0%, rgba(102,155,188,.75) 0%, transparent 65%), radial-gradient(80% 90% at 0% 100%, #001522 0%, transparent 70%), linear-gradient(160deg, #0C4466 0%, #003049 50%, #00253A 100%); }
+    .radio-list .radio { position: relative; isolation: isolate; overflow: hidden; transition: background .35s ease, color .35s ease, border-color .35s ease; }
+    .radio-list .radio.on { border-color: transparent; color: var(--bg); background: radial-gradient(90% 160% at 100% 0%, rgba(102,155,188,.38) 0%, rgba(102,155,188,.12) 45%, transparent 80%), radial-gradient(80% 120% at 0% 100%, rgba(0,21,34,.7) 0%, transparent 75%), linear-gradient(160deg, #0C4466 0%, #003049 50%, #00253A 100%); }
+    .radio-list .radio.on small { color: rgba(254,248,236,.7); }
+    .radio-list .radio.on::before { border-color: var(--bg); background-color: var(--bg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003049' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); }
+    .radio-list .radio.on::after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 200px; mix-blend-mode: overlay; opacity: .4; border-radius: inherit; pointer-events: none; }
+    .p-setup .p-btn { background: radial-gradient(90% 160% at 100% 0%, rgba(102,155,188,.38) 0%, rgba(102,155,188,.12) 45%, transparent 80%), radial-gradient(80% 120% at 0% 100%, rgba(0,21,34,.7) 0%, transparent 75%), linear-gradient(160deg, #0C4466 0%, #003049 50%, #00253A 100%); }
+    .p-type.on::before, .seg button.on::before, .p-setup .p-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain); background-size: 200px; mix-blend-mode: overlay; opacity: .55; border-radius: inherit; }
+    .p-type { transition: background .45s ease, color .45s ease, border-color .45s ease; }
     .fx-fresh .p-card { animation: card-in .45s cubic-bezier(.2,.7,.2,1); }
     .fx-fresh .p-options .radio { animation: rise .4s cubic-bezier(.2,.7,.2,1) both; }
     .fx-fresh .p-options .radio:nth-child(2) { animation-delay: .05s; }
@@ -724,7 +758,17 @@
       <div class="modal-title" id="modalTitle">Nyt ord</div>
       <label class="field-label" for="inputWord">Ordet</label>
       <input type="text" id="inputWord" placeholder="Fx lakonisk" autocomplete="off" autocorrect="off" spellcheck="false">
-      <button type="button" class="btn-lookup" id="lookupBtn" onclick="lookupWord()">Slå op automatisk</button>
+      <div class="ask-claude">
+        <button type="button" class="btn-lookup" id="askClaudeBtn" onclick="askClaude()">
+          <span class="ask-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
+          <span class="ask-text"><span id="askClaudeLabel">Kopiér prompt til Claude</span><small id="askClaudeSub">og spring den manuelle udfyldning over</small></span>
+          <svg class="ask-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+        <div class="paste-box" id="pasteBox" hidden>
+          <textarea id="inputPaste" rows="2" placeholder="Indsæt hele svaret fra Claude her"></textarea>
+          <p class="paste-hint" id="pasteHint">Sæt prompten ind i Claude, kopiér svaret, og indsæt det her. Felterne udfyldes af sig selv.</p>
+        </div>
+      </div>
       <span class="field-label">Ordklasse</span>
       <div class="pos-pick" id="posPick"></div>
       <label class="field-label" for="inputDef">Definition</label>
@@ -1926,7 +1970,7 @@
     document.getElementById('inputQuote').value = '';
     pickedPos = '';
     renderPosPick();
-    document.getElementById('lookupBtn').hidden = !isOwner();
+    resetAskClaude();
     document.querySelector('#modalOverlay .modal').style.cssText = '';
     document.getElementById('modalOverlay').classList.add('open');
     setTimeout(() => document.getElementById('inputWord').focus(), 320);
@@ -1947,7 +1991,7 @@
     document.getElementById('inputQuote').value = entry.quote || '';
     pickedPos = entry.pos || '';
     renderPosPick();
-    document.getElementById('lookupBtn').hidden = !isOwner();
+    resetAskClaude();
     document.getElementById('modalOverlay').classList.add('open');
     setTimeout(() => document.getElementById('inputWord').focus(), 320);
   }
@@ -1966,33 +2010,102 @@
     else addWord();
   }
 
-  async function lookupWord() {
+  /* ── Spørg Claude ──
+     Åbner en færdig prompt i Claude. Svaret kopieres tilbage i ét felt, som udfylder resten. */
+  const ASK_LABELS = {
+    da: { pos: 'Ordklasse', def: 'Definition', comment: 'Kommentar', quote: 'Eksempel' },
+    en: { pos: 'Word class', def: 'Definition', comment: 'Comment', quote: 'Example' },
+  };
+  function askPrompt(word) {
+    if (section === 'en') return `I'm collecting English words in a personal word list. Explain the word "${word}" and answer ONLY in exactly this format, with nothing before or after:
+
+Word class: (noun, verb, adjective or adverb)
+Definition: (a short, precise definition in one sentence)
+Comment: (a short linguistic note, e.g. origin or nuance)
+Example: (one natural example sentence using the word)`;
+    return `Jeg samler danske ord i en personlig ordliste. Forklar ordet "${word}", og svar KUN i præcis dette format, uden noget før eller efter:
+
+Ordklasse: (substantiv, verbum, adjektiv eller adverbium)
+Definition: (en kort, præcis definition på én sætning)
+Kommentar: (en kort sproglig note, fx oprindelse eller nuance)
+Eksempel: (én naturlig eksempelsætning med ordet)`;
+  }
+
+  function resetAskClaude() {
+    document.getElementById('pasteBox').hidden = true;
+    document.getElementById('inputPaste').value = '';
+    const hint = document.getElementById('pasteHint');
+    hint.classList.remove('ok');
+    hint.textContent = section === 'en' ? 'Paste the prompt into Claude, copy the answer and paste it here. The fields fill in by themselves.' : 'Sæt prompten ind i Claude, kopiér svaret, og indsæt det her. Felterne udfyldes af sig selv.';
+    document.getElementById('inputPaste').placeholder = section === 'en' ? 'Paste the whole answer from Claude here' : 'Indsæt hele svaret fra Claude her';
+    document.getElementById('askClaudeLabel').textContent = section === 'en' ? 'Copy prompt for Claude' : 'Kopiér prompt til Claude';
+    document.getElementById('askClaudeSub').textContent = section === 'en' ? 'and skip filling it in by hand' : 'og spring den manuelle udfyldning over';
+  }
+
+  function askClaude() {
     const input = document.getElementById('inputWord');
     const word = input.value.trim();
     if (!word) { input.focus(); return; }
-    const btn = document.getElementById('lookupBtn');
-    const label = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Slår op...';
-    try {
-      const res = await fetch('/.netlify/functions/lookup', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-admin-password': ownerPw },
-        body: JSON.stringify({ word, lang: section }),
-      });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      if (data.def)     document.getElementById('inputDef').value = data.def;
-      if (data.comment) document.getElementById('inputComment').value = data.comment;
-      if (data.quote)   document.getElementById('inputQuote').value = data.quote;
-      if (POS.includes(data.pos)) { pickedPos = data.pos; renderPosPick(); }
-      btn.textContent = label;
-      btn.disabled = false;
-    } catch {
-      btn.textContent = 'Kunne ikke slå op - udfyld manuelt';
-      setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 2500);
-    }
+    const prompt = askPrompt(word);
+    const en = section === 'en';
+    const done = ok => {
+      document.getElementById('pasteBox').hidden = false;
+      toast(ok ? (en ? 'Prompt copied. Paste it into Claude.' : 'Prompten er kopieret. Sæt den ind i Claude.')
+               : (en ? 'Could not copy. Opening Claude instead.' : 'Kunne ikke kopiere. Åbner Claude i stedet.'));
+      if (!ok) window.open('https://claude.ai/new?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prompt).then(() => done(true), () => done(copyFallback(prompt)));
+    else done(copyFallback(prompt));
   }
+
+  function copyFallback(text) {
+    const t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    t.remove(); return ok;
+  }
+
+  function posFromText(t) {
+    t = t.toLowerCase();
+    if (/^(sub|noun|navneord)/.test(t)) return 'sub';
+    if (/^(verb|udsagnsord)/.test(t)) return 'verb';
+    if (/^(adj|tillægsord)/.test(t)) return 'adj';
+    if (/^(adv|biord)/.test(t)) return 'adv';
+    return '';
+  }
+
+  function applyClaudeAnswer(text) {
+    const keys = {
+      pos: /^(ordklasse|word class)$/, def: /^(definition|betydning|meaning)$/,
+      comment: /^(kommentar|comment|note)$/, quote: /^(eksempel|example|citat|quote)$/,
+    };
+    const out = {}; let cur = null;
+    for (const raw of text.split(/\r?\n/)) {
+      const line = raw.replace(/\*\*|__|^#+\s*|^[-•]\s*/g, '').trim();
+      const m = line.match(/^([A-Za-zÆØÅæøå ]{3,20}):\s*(.*)$/);
+      const k = m && Object.keys(keys).find(k => keys[k].test(m[1].trim().toLowerCase()));
+      if (k) { cur = k; out[k] = m[2]; }
+      else if (cur && line) out[cur] += ' ' + line;
+    }
+    const clean = v => cap((v || '').trim().replace(/^["“„«]|["”«»]$/g, '').trim());
+    let n = 0;
+    if (out.def)     { document.getElementById('inputDef').value = clean(out.def); n++; }
+    if (out.comment) { document.getElementById('inputComment').value = clean(out.comment); n++; }
+    if (out.quote)   { document.getElementById('inputQuote').value = clean(out.quote); n++; }
+    const pos = posFromText(out.pos || '');
+    if (pos) { pickedPos = pos; renderPosPick(); n++; }
+    const hint = document.getElementById('pasteHint');
+    if (n) {
+      hint.classList.add('ok');
+      hint.textContent = section === 'en' ? 'Filled in. Check it and add the word.' : 'Udfyldt. Tjek det, og tilføj ordet.';
+    } else {
+      hint.classList.remove('ok');
+      hint.textContent = section === 'en' ? 'Couldn\'t read the answer. Copy the whole answer from Claude.' : 'Kunne ikke læse svaret. Kopiér hele svaret fra Claude.';
+    }
+    return n;
+  }
+  document.addEventListener('input', e => { if (e.target.id === 'inputPaste' && e.target.value.trim()) applyClaudeAnswer(e.target.value); });
 
   function cap(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : str; }
 
