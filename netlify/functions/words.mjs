@@ -8,7 +8,7 @@ import { timingSafeEqual, createHash } from 'node:crypto';
 
 const LANGS = ['da', 'en'];
 const MAX_WORDS = 5000;
-const TEXT_FIELDS = ['word', 'date', 'def', 'comment', 'quote', 'pos'];
+const TEXT_FIELDS = ['word', 'date', 'def', 'comment', 'quote', 'pos', 'by'];
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
