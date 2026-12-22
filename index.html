@@ -777,6 +777,10 @@
       <textarea id="inputComment" rows="2" placeholder="Valgfrit"></textarea>
       <label class="field-label" for="inputQuote">Citat / eksempel</label>
       <textarea id="inputQuote" rows="2" placeholder="Valgfrit"></textarea>
+      <div id="byField" hidden>
+        <label class="field-label" for="inputBy">Foreslået af</label>
+        <input type="text" id="inputBy" placeholder="Fornavn, valgfrit" autocomplete="off">
+      </div>
       <div class="modal-actions">
         <button class="btn-cancel" onclick="closeModal()">Annuller</button>
         <button class="btn-add" id="modalSubmitBtn" onclick="submitModal()">Tilføj</button>
@@ -1450,7 +1454,7 @@
         ${tileFor(entry)}
         <div class="card-title">
           <div class="card-word">${esc(entry.word)}</div>
-          <div class="card-meta">${entry.pos ? posLabel(entry.pos) + ' · ' : ''}${esc(entry.date)}</div>
+          <div class="card-meta">${entry.pos ? posLabel(entry.pos) + ' · ' : ''}${esc(entry.date)}${byText(entry)}</div>
         </div>
         <button class="icon-btn fav card-fav-btn ${entry.favorite ? 'active' : ''}" onclick="toggleFavorite(${entry.id}, event)" aria-pressed="${!!entry.favorite}" aria-label="Favorit">${HEART}</button>
       </div>
@@ -1537,7 +1541,14 @@
     return d.toLocaleDateString('da-DK', sameYear ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
-  function heroDateText(d) {
+  // Fornavnet på den, der har foreslået ordet: ", af Alexander"
+  function byText(entry) {
+    return entry.by ? `, ${section === 'en' ? 'by' : 'af'} ${esc(entry.by)}` : '';
+  }
+
+  function heroDateText(d, entry) {
+    // Med navn på udelades ugedagen, så linjen kan være på en telefon
+    if (entry.by) return d.toLocaleDateString(section === 'en' ? 'en-GB' : 'da-DK', { day: 'numeric', month: 'long' }) + byText(entry);
     const s = d.toLocaleDateString(section === 'en' ? 'en-GB' : 'da-DK', { weekday: 'long', day: 'numeric', month: 'long' });
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
@@ -1589,7 +1600,7 @@
       <section class="hero grain ha-hero ${c.enter ? 'enter' : ''}" aria-label="Dagens ord">
         <div class="hero-top">
           <span class="hero-label">${c.isToday ? (en ? 'Word of the day' : 'Dagens ord') : (en ? 'From the archive' : 'Fra arkivet')}</span>
-          <span class="hero-date">${heroDateText(c.heroDate)}</span>
+          <span class="hero-date">${heroDateText(c.heroDate, h)}</span>
         </div>
         <h1 class="hero-word">${esc(h.word)}</h1>
         ${h.pos ? `<div class="hero-pos">${posLabel(h.pos).toLowerCase()}</div>` : ''}
@@ -1601,7 +1612,7 @@
       <div class="row-head"><h2 class="row-title">${en ? 'Recent days' : 'De seneste dage'}</h2><button class="chip" onclick="openArchive()">${en ? 'See all' : 'Se alle'}</button></div>
       <div class="ha-list">
         ${c.recent.slice(0, 5).map(({ w, d }) => `
-          <button class="ha-row" onclick="pickHero(${w.id})">${tileFor(w)}<span class="ha-row-text"><span class="ha-row-word">${esc(w.word)}</span><span class="ha-row-date">${formatDay(d)}</span></span>${CHEV}</button>`).join('')}
+          <button class="ha-row" onclick="pickHero(${w.id})">${tileFor(w)}<span class="ha-row-text"><span class="ha-row-word">${esc(w.word)}</span><span class="ha-row-date">${formatDay(d)}${byText(w)}</span></span>${CHEV}</button>`).join('')}
       </div>` : ''}`;
   }
 
@@ -1968,6 +1979,8 @@
     document.getElementById('inputDef').value = '';
     document.getElementById('inputComment').value = '';
     document.getElementById('inputQuote').value = '';
+    document.getElementById('inputBy').value = '';
+    document.getElementById('byField').hidden = !isOwner();
     pickedPos = '';
     renderPosPick();
     resetAskClaude();
@@ -1989,6 +2002,8 @@
     document.getElementById('inputDef').value = entry.def || '';
     document.getElementById('inputComment').value = entry.comment || '';
     document.getElementById('inputQuote').value = entry.quote || '';
+    document.getElementById('inputBy').value = entry.by || '';
+    document.getElementById('byField').hidden = !isOwner();
     pickedPos = entry.pos || '';
     renderPosPick();
     resetAskClaude();
@@ -2114,12 +2129,14 @@ Eksempel: (én naturlig eksempelsætning med ordet)`;
     const def     = cap(document.getElementById('inputDef').value.trim());
     const comment = cap(document.getElementById('inputComment').value.trim());
     const quote   = cap(document.getElementById('inputQuote').value.trim());
+    const by      = cap(document.getElementById('inputBy').value.trim());
     if (!word) return;
 
     const today = section === 'en'
       ? new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
       : new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
     const entry = { id: Date.now(), word, def, comment, quote, date: today, pos: pickedPos };
+    if (by) entry.by = by;
 
     const words = loadWords();
     words.unshift(entry);
@@ -2133,6 +2150,7 @@ Eksempel: (én naturlig eksempelsætning med ordet)`;
     const def     = cap(document.getElementById('inputDef').value.trim());
     const comment = cap(document.getElementById('inputComment').value.trim());
     const quote   = cap(document.getElementById('inputQuote').value.trim());
+    const by      = cap(document.getElementById('inputBy').value.trim());
     if (!word) return;
 
     const words = loadWords();
@@ -2140,6 +2158,7 @@ Eksempel: (én naturlig eksempelsætning med ordet)`;
     if (idx === -1) return;
 
     words[idx] = { ...words[idx], word, def, comment, quote, pos: pickedPos };
+    if (by) words[idx].by = by; else delete words[idx].by;
     saveWords(words);
     renderAll();
     closeModal();
