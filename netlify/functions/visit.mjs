@@ -1,5 +1,5 @@
 // Besøgstæller uden cookies.
-// POST /.netlify/functions/visit → tæller besøget (højst én gang pr. besøgende pr. dag)
+// POST /.netlify/functions/visit → tæller besøget (højst én gang pr. besøgende pr. dag): 201 når det er gemt, 204 når det springes over
 // GET  /.netlify/functions/visit → { days: [{ day, count }] }, ældste først   (kræver adgangskode)
 // Der gemmes intet på den besøgendes enhed og ingen IP-adresser. Besøgende kendes kun fra hinanden på en
 // kode lavet af IP, browsertype og en tilfældig nøgle, der skiftes og slettes hver dag.
@@ -51,7 +51,7 @@ export default async (req, context) => {
     const salt = await saltFor(store, today);
     const id = createHash('sha256').update(`${salt}|${context.ip}|${req.headers.get('user-agent') || ''}`).digest('hex').slice(0, 32);
     await store.set(`visit/${today}/${id}`, '1');
-    return new Response(null, { status: 204 });
+    return new Response(null, { status: 201 });
   }
 
   if (req.method === 'GET') {
