@@ -4,27 +4,11 @@
 // PUT  /.netlify/functions/words  { lang: 'da', words: [...] }        → { ok: true }   (kræver adgangskode)
 // Adgangskoden sendes i headeren x-admin-password og sammenlignes med miljøvariablen DAGENSORD_ADMIN_PASSWORD.
 import { getStore } from '@netlify/blobs';
-import { timingSafeEqual, createHash } from 'node:crypto';
+import { isOwner, json } from '../lib/owner.mjs';
 
 const LANGS = ['da', 'en'];
 const MAX_WORDS = 5000;
 const TEXT_FIELDS = ['word', 'date', 'def', 'comment', 'quote', 'pos', 'by'];
-
-function json(status, body) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
-  });
-}
-
-function isOwner(req) {
-  const expected = process.env.DAGENSORD_ADMIN_PASSWORD || '';
-  const given = req.headers.get('x-admin-password') || '';
-  if (!expected || !given) return false;
-  const a = createHash('sha256').update(given).digest();
-  const b = createHash('sha256').update(expected).digest();
-  return timingSafeEqual(a, b);
-}
 
 function clean(words) {
   if (!Array.isArray(words) || words.length > MAX_WORDS) return null;
