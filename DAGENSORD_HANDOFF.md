@@ -53,6 +53,12 @@ Ingen andre filer. Alt er inline.
 - Favoritter på Casandras ord gemmes lokalt pr. enhed (`dagensord-casandra-favs-*`).
 - Hvis serveren ikke kan nås, og der ikke er en gemt kopi, vises de indbyggede ord (`SEED_DA` / `SEED_EN`).
 
+## Besøgstæller
+
+- `netlify/functions/visit.mjs` tæller besøgende pr. dag (dansk tid) i Netlify Blobs (store `dagensord-visits`). Tallene for de seneste 7 dage vises kun på Casandras profil, når hun er logget ind.
+- Ingen cookies og intet gemt på den besøgendes enhed. Besøgende kendes kun fra hinanden på en kode af IP, browsertype og en tilfældig nøgle, der skiftes hver dag. Derfor kan man ikke se, om det er den samme person på to forskellige dage.
+- Casandras egne besøg tælles ikke på enheder, hvor hun er logget ind. Deploy previews og GitHub Pages tælles heller ikke.
+
 ## Daglig påmindelse, app-installation og widget
 
 - `manifest.webmanifest`, `icons/` og `sw.js` gør appen installerbar og offline-klar. Service workeren henter altid nyeste version først.
