@@ -341,6 +341,7 @@
     .radio.on::before { border-color: var(--navy); background-color: var(--navy); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FDF0D5' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); }
     .radio small { margin-left: auto; color: var(--ink-soft); font-size: 14px; }
     .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); border: 1.5px solid var(--line); }
+    .seg.two { grid-template-columns: repeat(2, 1fr); }
     .seg button { min-height: 44px; border: none; border-radius: 999px; background: none; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; color: var(--muted); }
     .seg button.on { background: var(--navy); color: var(--bg); }
     .p-btn {
@@ -1744,12 +1745,14 @@
   }
 
   /* ── Øv dig ──
-     Man vælger først øvelse (flashcards eller quiz), hvad man skal gætte og hvor mange kort.
+     Man vælger først øvelse (flashcards eller quiz), hvad man skal gætte og hvilke kort.
+     Quizzen har altid 10 kort: de 10 nyeste eller 10 tilfældige. Flashcards kan være 10, 20 eller alle.
      Derefter kører én fokuseret session uden at kunne skifte undervejs.
-     Quiz-svar gemmes i en simpel gentagelse: rigtige ord venter 1, 3, 7 og 14 dage, forkerte kommer først. */
+     Quiz-svar gemmes i en simpel gentagelse: rigtige ord venter 1, 3, 7 og 14 dage, forkerte kommer først (gælder rækkefølgen i flashcards). */
   const SRS_DAYS = [0, 1, 3, 7, 14];
   const PRACTICE_KEY = 'dagensord-practice';
-  let practice = Object.assign({ type: 'cards', dir: 'word', size: 10 }, readOrNull(PRACTICE_KEY) || {});
+  const QUIZ_SIZE = 10;
+  let practice = Object.assign({ type: 'cards', dir: 'word', size: 10, pick: 'new' }, readOrNull(PRACTICE_KEY) || {});
   let practiceState = 'setup';
   let sess = null;
 
@@ -1773,6 +1776,18 @@
     return [...order(pool.filter(x => x.s.due <= now)), ...order(pool.filter(x => x.s.due > now))].map(x => x.w);
   }
 
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+    return arr;
+  }
+
+  function buildQuizQueue() {
+    const pool = loadWords().filter(w => w.def);
+    if (practice.pick === 'random') return shuffle(pool).slice(0, QUIZ_SIZE);
+    const newest = pool.sort((a, b) => (entryDate(b) - entryDate(a)) || (b.id - a.id)).slice(0, QUIZ_SIZE);
+    return shuffle(newest);
+  }
+
   let wiggleType = null;
   function setPractice(key, val) {
     if (key === 'type') wiggleType = val;
@@ -1782,8 +1797,8 @@
   }
 
   function startPractice() {
-    let queue = buildQueue();
-    if (practice.size) queue = queue.slice(0, practice.size);
+    let queue = practice.type === 'quiz' ? buildQuizQueue() : buildQueue();
+    if (practice.type !== 'quiz' && practice.size) queue = queue.slice(0, practice.size);
     if (!queue.length) return;
     sess = { queue, total: queue.length, i: 0, right: 0, missed: [] };
     practiceState = 'session';
@@ -1800,8 +1815,7 @@
     sess.checked = false;
     sess.fx = 'fresh';
     if (practice.type === 'quiz') {
-      const others = loadWords().filter(w => w.def && w.id !== entry.id && w.word !== entry.word);
-      for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [others[i], others[j]] = [others[j], others[i]]; }
+      const others = shuffle(loadWords().filter(w => w.def && w.id !== entry.id && w.word !== entry.word));
       sess.options = [entry, ...others.slice(0, 3)].sort(() => Math.random() - 0.5);
     }
     renderPractice();
@@ -1847,6 +1861,7 @@
     const type = (k, title, text, icon) => `<button class="p-type ${practice.type === k ? 'on' : ''} ${wiggleType === k ? 'wiggle' : ''}" onclick="setPractice('type','${k}')" aria-pressed="${practice.type === k}">${icon}<b>${title}</b></button>`;
     const radio = (k, label, hint) => `<button class="radio ${practice.dir === k ? 'on' : ''}" onclick="setPractice('dir','${k}')" aria-pressed="${practice.dir === k}">${label}<small>${hint}</small></button>`;
     const size = n => `<button class="${practice.size === n ? 'on' : ''}" onclick="setPractice('size',${n})">${n || `Alle (${all.length})`}</button>`;
+    const pick = (k, label) => `<button class="${practice.pick === k ? 'on' : ''}" onclick="setPractice('pick','${k}')" aria-pressed="${practice.pick === k}">${label}</button>`;
     const iconCards = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="15" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v12"/></svg>';
     const iconQuiz = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 14.5z"/><path d="M9.7 8.2a2.4 2.4 0 0 1 4.6.9c0 1.6-2.3 2-2.3 3.3"/><circle cx="12" cy="14.3" r=".6" fill="currentColor"/></svg>';
     return `<div class="p-setup">
@@ -1862,8 +1877,11 @@
         ${radio('def', 'Ordet', 'du ser betydningen')}
         ${radio('mix', 'Bland dem', 'lidt af begge')}
       </div>
-      <h2 class="p-h">Hvor mange kort?</h2>
-      <div class="seg">${size(10)}${size(20)}${size(0)}</div>
+      ${practice.type === 'quiz'
+        ? `<h2 class="p-h">Hvilke kort?</h2>
+      <div class="seg two">${pick('new', '10 nyeste')}${pick('random', '10 tilfældige')}</div>`
+        : `<h2 class="p-h">Hvor mange kort?</h2>
+      <div class="seg">${size(10)}${size(20)}${size(0)}</div>`}
       <button class="p-btn" onclick="startPractice()" ${all.length ? '' : 'disabled'}>${all.length ? 'Start' : 'Tilføj ord med en definition først'}</button>
     </div>`;
   }
