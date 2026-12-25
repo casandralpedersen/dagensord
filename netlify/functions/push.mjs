@@ -4,6 +4,7 @@
 // POST { action: 'unsubscribe', endpoint }          → sletter det
 import { getStore } from '@netlify/blobs';
 import { createHash } from 'node:crypto';
+import { getVapidKeys } from '../lib/vapid.mjs';
 
 function json(status, body) {
   return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -12,8 +13,13 @@ const keyFor = endpoint => 'sub-' + createHash('sha256').update(endpoint).digest
 
 export default async (req) => {
   if (req.method === 'GET') {
-    const publicKey = process.env.VAPID_PUBLIC_KEY;
-    return publicKey ? json(200, { publicKey }) : json(503, { error: 'Påmindelser er ikke sat op endnu' });
+    try {
+      const { publicKey } = await getVapidKeys();
+      return json(200, { publicKey });
+    } catch (err) {
+      console.error('Kunne ikke hente VAPID-nøgler', err);
+      return json(503, { error: 'Påmindelser er ikke sat op endnu' });
+    }
   }
   if (req.method !== 'POST') return json(405, { error: 'Metode ikke tilladt' });
 
