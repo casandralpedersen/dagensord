@@ -63,7 +63,7 @@ Ingen andre filer. Alt er inline.
 
 - `manifest.webmanifest`, `icons/` og `sw.js` gør appen installerbar og offline-klar. Service workeren henter altid nyeste version først.
 - Påmindelse: `netlify/functions/push.mjs` gemmer abonnementer i Netlify Blobs (store `dagensord-push`). `netlify/functions/daily-push.mjs` kører kl. 10 og 11 UTC, men sender kun når klokken er 12 i København (så det er kl. 12 dansk tid hele året), og sender Casandras nyeste ord (eller et ord fra listen, der skifter dagligt).
-- Kræver miljøvariablerne `VAPID_PUBLIC_KEY` og `VAPID_PRIVATE_KEY` på Netlify (lav dem med `npx web-push generate-vapid-keys`).
+- Nøglerne til notifikationer laver serveren selv første gang og gemmer i Netlify Blobs (`netlify/lib/vapid.mjs`). Miljøvariablerne `VAPID_PUBLIC_KEY` og `VAPID_PRIVATE_KEY` er valgfrie og bruges i stedet, hvis begge er sat. Skiftes nøglerne, skal alle slå påmindelsen til igen.
 - På iPhone virker påmindelsen kun, når appen er føjet til hjemskærmen (iOS 16.4+).
 - Widget: `widget/dagens-ord-widget.js` er et script til appen Scriptable. Se vejledningen øverst i filen.
 

@@ -3,6 +3,7 @@
 // og sender kun, når klokken er 12 i København.
 import { getStore } from '@netlify/blobs';
 import * as webpush from 'web-push';
+import { getVapidKeys } from '../lib/vapid.mjs';
 
 const DAY = 86400000;
 
@@ -24,9 +25,8 @@ export function isNoonInCopenhagen(now = new Date()) {
 
 export default async () => {
   if (!isNoonInCopenhagen()) return new Response('Ikke kl. 12 i København, springer over');
-  const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY } = process.env;
-  if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) return new Response('VAPID-nøgler mangler', { status: 500 });
-  webpush.setVapidDetails(process.env.URL || 'https://dagensord.netlify.app', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+  const { publicKey, privateKey } = await getVapidKeys();
+  webpush.setVapidDetails(process.env.URL || 'https://dagensord.netlify.app', publicKey, privateKey);
 
   const words = getStore('dagensord');
   const subs = getStore('dagensord-push');
