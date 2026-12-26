@@ -4,6 +4,7 @@
 import { getStore } from '@netlify/blobs';
 import * as webpush from 'web-push';
 import { getVapidKeys } from '../lib/vapid.mjs';
+import { publishPlanned } from '../lib/publish-planned.mjs';
 
 const DAY = 86400000;
 
@@ -28,7 +29,8 @@ export default async () => {
   const { publicKey, privateKey } = await getVapidKeys();
   webpush.setVapidDetails(process.env.URL || 'https://dagensord.netlify.app', publicKey, privateKey);
 
-  const words = getStore('dagensord');
+  await publishPlanned().catch(err => console.error('Kunne ikke lægge det planlagte ord ud', err));
+  const words = getStore({ name: 'dagensord', consistency: 'strong' });
   const subs = getStore('dagensord-push');
   const picks = {};
   for (const lang of ['da', 'en']) {
