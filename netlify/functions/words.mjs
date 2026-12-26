@@ -5,6 +5,7 @@
 // Adgangskoden sendes i headeren x-admin-password og sammenlignes med miljøvariablen DAGENSORD_ADMIN_PASSWORD.
 import { getStore } from '@netlify/blobs';
 import { isOwner, json } from '../lib/owner.mjs';
+import { publishPlanned } from '../lib/publish-planned.mjs';
 
 const LANGS = ['da', 'en'];
 const MAX_WORDS = 5000;
@@ -27,13 +28,17 @@ function clean(words) {
   return out;
 }
 
-export default async (req) => {
+export default async (req, context) => {
   const store = getStore('dagensord');
   const url = new URL(req.url);
 
   if (req.method === 'GET') {
     const lang = url.searchParams.get('lang');
     if (!LANGS.includes(lang)) return json(400, { error: 'Ukendt sprog' });
+    // Forhåndsvisninger deler lager med den rigtige side og må ikke lægge ord ud.
+    if (lang === 'da' && context?.deploy?.context === 'production') {
+      await publishPlanned().catch(err => console.error('Kunne ikke lægge det planlagte ord ud', err));
+    }
     const data = await store.get(`casandra-${lang}`, { type: 'json' });
     return json(200, { words: data?.words ?? null, updatedAt: data?.updatedAt ?? null });
   }

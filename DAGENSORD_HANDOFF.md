@@ -53,6 +53,12 @@ Ingen andre filer. Alt er inline.
 - Favoritter på Casandras ord gemmes lokalt pr. enhed (`dagensord-casandra-favs-*`).
 - Hvis serveren ikke kan nås, og der ikke er en gemt kopi, vises de indbyggede ord (`SEED_DA` / `SEED_EN`).
 
+## Planlagte ord
+
+- Ord i `netlify/lib/planned-words.mjs` lægges automatisk på den danske liste på deres dato (`netlify/lib/publish-planned.mjs`), når nogen åbner appen, eller når påmindelsen sendes kl. 12. Så kan dagens ord udgives uden login i en browser.
+- Kun ord, Casandra har sagt ja til, må stå i filen. Hvert ord lægges ind én gang og kommer ikke igen, hvis Casandra sletter det i appen.
+- Deploy previews lægger ikke ord ud.
+
 ## Besøgstæller
 
 - `netlify/functions/visit.mjs` tæller besøgende pr. dag (dansk tid) i Netlify Blobs (store `dagensord-visits`). Tallene for de seneste 7 dage vises kun på Casandras profil, når hun er logget ind.
