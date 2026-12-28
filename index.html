@@ -905,7 +905,9 @@
     } catch { return false; }
   }
 
+  let lastSync = 0;
   async function syncAll() {
+    lastSync = Date.now();
     for (const s of ['da', 'en']) {
       if (isOwner() && localStorage.getItem(CAS[s].dirty)) pushCasandra(s);
       else await pullCasandra(s);
@@ -2424,6 +2426,11 @@ Eksempel: (én naturlig eksempelsætning med ordet)`;
   countVisit();
   document.addEventListener('visibilitychange', countVisit);
   window.addEventListener('online', syncAll);
+  // Appen kan ligge åben i baggrunden natten over. Hent dagens nye ord, når den vises igen.
+  document.addEventListener('visibilitychange', () => {
+    const busy = document.querySelector('#modalOverlay.open, #profileOverlay.open');
+    if (document.visibilityState === 'visible' && !busy && ['home', 'main'].includes(viewMode) && Date.now() - lastSync > 10 * 60000) syncAll();
+  });
 </script>
 </body>
 </html>

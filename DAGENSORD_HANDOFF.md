@@ -55,9 +55,10 @@ Ingen andre filer. Alt er inline.
 
 ## Planlagte ord
 
-- Ord i `netlify/lib/planned-words.mjs` lægges automatisk på den danske liste på deres dato (`netlify/lib/publish-planned.mjs`), når nogen åbner appen, eller når påmindelsen sendes kl. 12. Så kan dagens ord udgives uden login i en browser.
-- Kun ord, Casandra har sagt ja til, må stå i filen. Hvert ord lægges ind én gang og kommer ikke igen, hvis Casandra sletter det i appen.
+- Ord i `netlify/lib/planned-words.mjs` lægges automatisk på den danske liste fra kl. 4 dansk tid på deres dato (`netlify/lib/publish-planned.mjs`), når nogen åbner appen, eller når påmindelsen sendes kl. 12. Så kan dagens ord udgives uden login i en browser.
+- Casandra har sagt ja til, at det sker uden at blive spurgt om hvert ord. Hold mindst 7 dage klar i filen. Hvert ord lægges ind én gang og kommer ikke igen, hvis Casandra sletter det i appen.
 - Deploy previews lægger ikke ord ud.
+- Appen henter listen igen, når den har ligget i baggrunden i over 10 minutter.
 
 ## Besøgstæller
 
