@@ -3,6 +3,19 @@
 // Hvert ord lægges ind én gang. Retter eller sletter Casandra det i appen, kommer det ikke igen.
 export const PLANNED = [
   {
+    day: '2026-12-28',
+    word: {
+      id: Date.parse('2026-12-28T10:40:00Z'),
+      word: 'Omstændelig',
+      date: '28. december 2026',
+      def: 'Unødigt langsom, detaljeret eller besværlig.',
+      comment: '',
+      quote: 'Han gav en meget omstændelig forklaring på, hvorfor han kom for sent.',
+      pos: 'adj',
+      by: 'Maj-Britt',
+    },
+  },
+  {
     day: '2026-12-27',
     word: {
       id: Date.parse('2026-12-27T09:00:00Z'),
