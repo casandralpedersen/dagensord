@@ -4,21 +4,6 @@
 // pos er sub, verb, adj eller adv. by er fornavnet på den, der foreslog ordet på LinkedIn.
 export const PLANNED = [
   {
-    day: '2026-12-30', word: 'Eklektisk', pos: 'adj', by: 'Semir',
-    def: 'Som blander elementer fra forskellige stilarter eller retninger til en ny helhed.',
-    quote: 'Lejligheden var indrettet eklektisk med både arvestykker og fund fra genbrug.',
-  },
-  {
-    day: '2026-12-31', word: 'Fyndig', pos: 'adj', by: 'Louise',
-    def: 'Kort og rammende udtrykt.',
-    quote: 'Talen var kort og fyndig, så maden nåede ikke at blive kold.',
-  },
-  {
-    day: '2027-01-01', word: 'Interimistisk', pos: 'adj', by: 'Sara',
-    def: 'Midlertidig; som bruges, indtil der findes noget bedre.',
-    quote: 'Vi lavede et interimistisk bord af to kasser og en dør.',
-  },
-  {
     day: '2027-01-02', word: 'Balstyrig', pos: 'adj', by: 'Mads',
     def: 'Vild og svær at styre.',
     quote: 'Børnene blev helt balstyrige af al den sukker.',
@@ -45,8 +30,8 @@ export const PLANNED = [
   },
   {
     day: '2027-01-07', word: 'Fusentast', pos: 'sub', by: 'Simon',
-    def: 'En person, der handler overilet og uden at tænke sig om.',
-    quote: 'Han er en fusentast, så han købte båden, før han havde spurgt, om den kunne sejle.',
+    def: 'En letsindig person, der optræder med stor selvtillid uden at have forstand på det.',
+    quote: 'Han viste sig at være en fusentast, der solgte kurser i noget, han ikke selv kunne.',
   },
   {
     day: '2027-01-08', word: 'Pikeret', pos: 'adj', by: 'Rikke',
@@ -55,7 +40,7 @@ export const PLANNED = [
   },
   {
     day: '2027-01-09', word: 'Misantrop', pos: 'sub', by: 'Peter',
-    def: 'En person, der ikke bryder sig om mennesker.',
+    def: 'En person, der hader eller foragter andre mennesker.',
     quote: 'Min nabo er lidt af en misantrop og hilser kun på hunden.',
   },
   {
@@ -65,7 +50,7 @@ export const PLANNED = [
   },
   {
     day: '2027-01-11', word: 'Idiosynkrasi', pos: 'sub', by: 'Jeppe',
-    def: 'Særhed eller stærk personlig uvilje.',
+    def: 'Stærk og ofte ubegrundet uvilje mod nogen eller noget.',
     quote: 'Det er en af mine idiosynkrasier, at jeg ikke kan holde ud at høre folk smaske.',
   },
   {
