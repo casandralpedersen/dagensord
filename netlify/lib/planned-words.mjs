@@ -58,4 +58,144 @@ export const PLANNED = [
     def: 'Afskyelig og modbydelig.',
     quote: 'Der stod en vederstyggelig lugt ud af køleskabet efter ferien.',
   },
+  {
+    day: '2027-01-13', word: 'Karrig', pos: 'adj', by: 'Troels',
+    def: 'Overdrevent sparsommelig; også om noget, der giver lidt.',
+    quote: 'Han var karrig med sin ros, så et nik talte som en stor kompliment.',
+  },
+  {
+    day: '2027-01-14', word: 'Henrivende', pos: 'adj', by: 'Sofia',
+    def: 'Fortryllende og yndig.',
+    quote: 'De har fundet et henrivende lille sommerhus ved vandet.',
+  },
+  {
+    day: '2027-01-15', word: 'Betuttet', pos: 'adj', by: 'Andreas',
+    def: 'Forvirret, ængstelig og rådvild.',
+    quote: 'Hun så helt betuttet ud, da alle pludselig sang fødselsdagssang.',
+  },
+  {
+    day: '2027-01-16', word: 'Ingenlunde', pos: 'adv', by: 'Kim',
+    def: 'Slet ikke; på ingen måde.',
+    quote: 'Det er ingenlunde sikkert, at toget kommer til tiden.',
+  },
+  {
+    day: '2027-01-17', word: 'Døgenigt', pos: 'sub', by: 'Lars',
+    def: 'En doven person, der ikke dur til noget.',
+    quote: 'Hendes bror er en døgenigt, der aldrig tager opvasken.',
+  },
+  {
+    day: '2027-01-18', word: 'Reciprok', pos: 'adj', by: 'Alexander',
+    def: 'Gensidig; som går begge veje.',
+    quote: 'Tilliden mellem dem var helt reciprok.',
+  },
+  {
+    day: '2027-01-19', word: 'Hudflette', pos: 'verb', by: 'Mona',
+    def: 'At kritisere nogen skånselsløst; oprindelig at piske.',
+    quote: 'Anmelderen hudflettede filmen fra først til sidst.',
+  },
+  {
+    day: '2027-01-20', word: 'Modfalden', pos: 'adj', by: 'Britt',
+    def: 'Nedslået og uden mod.',
+    quote: 'Han blev modfalden, da han så, hvor langt der var hjem.',
+  },
+  {
+    day: '2027-01-21', word: 'Omnipotent', pos: 'adj', by: 'Lene',
+    def: 'Almægtig; med uindskrænket magt.',
+    quote: 'Chefen opførte sig, som om han var omnipotent.',
+  },
+  {
+    day: '2027-01-22', word: 'Krakilsk', pos: 'adj', by: 'Kirsten',
+    def: 'Trættekær og svær at gøre tilpas.',
+    quote: 'Den krakilske nabo klager over alt fra hækken til havefesten.',
+  },
+  {
+    day: '2027-01-23', word: 'Knejse', pos: 'verb', by: 'Rikke',
+    def: 'At løfte hovedet og rette ryggen af stolthed; også at rage højt op.',
+    quote: 'Hun knejsede med nakken og gik forbi uden at hilse.',
+  },
+  {
+    day: '2027-01-24', word: 'Infam', pos: 'adj', by: 'Søren',
+    def: 'Ondskabsfuld, nedrig eller afskyelig.',
+    quote: 'Det var en infam løgn, og alle vidste det.',
+  },
+  {
+    day: '2027-01-25', word: 'Paradigmeskifte', pos: 'sub', by: 'Laura',
+    def: 'Et grundlæggende skift i måden at tænke eller gøre noget på.',
+    quote: 'Smartphonen blev et paradigmeskifte i vores hverdag.',
+  },
+  {
+    day: '2027-01-26', word: 'Pudseløjerlig', pos: 'adj', by: 'Signe',
+    def: 'Mærkelig på en morsom måde.',
+    quote: 'Han går altid med en pudseløjerlig lille hat.',
+  },
+  {
+    day: '2027-01-27', word: 'Tumultarisk', pos: 'adj', by: 'Louise',
+    def: 'Kaotisk og larmende.',
+    quote: 'Mødet endte tumultarisk, da kaffen slap op.',
+  },
+  {
+    day: '2027-01-28', word: 'Ubønhørlig', pos: 'adj', by: 'Laura',
+    def: 'Som ikke lader sig standse eller formilde.',
+    quote: 'Deadlinen nærmede sig ubønhørligt.',
+  },
+  {
+    day: '2027-01-29', word: 'Lurendrejer', pos: 'sub', by: 'Michal',
+    def: 'En filur; også en, der snyder andre.',
+    quote: 'Den lurendrejer fik mig til at betale for frokosten igen.',
+  },
+  {
+    day: '2027-01-30', word: 'Bister', pos: 'adj', by: 'Kenni',
+    def: 'Vred, sammenbidt og utilnærmelig.',
+    quote: 'Vagten sendte os et bistert blik.',
+  },
+  {
+    day: '2027-01-31', word: 'Karambolere', pos: 'verb', by: 'Sofia',
+    def: 'At støde sammen eller komme i konflikt.',
+    quote: 'To cykler karambolerede midt i krydset.',
+  },
+  {
+    day: '2027-02-01', word: 'Kålhøgen', pos: 'adj', by: 'Thomas',
+    def: 'Kry, selvsikker og lidt indbildsk.',
+    quote: 'Han blev helt kålhøgen efter to sejre i kortspil.',
+  },
+  {
+    day: '2027-02-02', word: 'Sporenstregs', pos: 'adv', by: 'Kim',
+    def: 'Straks og i fuld fart.',
+    quote: 'Da isbilen ringede, løb børnene sporenstregs ud på vejen.',
+  },
+  {
+    day: '2027-02-03', word: 'Dialektisk', pos: 'adj', by: 'Lene',
+    def: 'Som udvikler sig i et samspil mellem modsætninger.',
+    quote: 'Deres samarbejde er dialektisk: uenighederne gør resultatet bedre.',
+  },
+  {
+    day: '2027-02-04', word: 'Omkalfatre', pos: 'verb', by: 'Lars',
+    def: 'At ændre noget gennemgribende; vende op og ned på det.',
+    quote: 'De har omkalfatret hele stuen, mens jeg var på arbejde.',
+  },
+  {
+    day: '2027-02-05', word: 'Ronkedor', pos: 'sub', by: 'Rikke',
+    def: 'Gammel, aggressiv hanelefant, der lever alene; også en person, der er svær at samarbejde med.',
+    quote: 'Bestyrelsens gamle ronkedor stemte nej til alt.',
+  },
+  {
+    day: '2027-02-06', word: 'Forfordele', pos: 'verb', by: 'Camilla',
+    def: 'At give nogen mindre, end de har krav på. Bruges også om det modsatte.',
+    quote: 'Lillebror følte sig forfordelt, da kagen blev skåret ud.',
+  },
+  {
+    day: '2027-02-07', word: 'Kanalje', pos: 'sub', by: 'Roland',
+    def: 'Gammeldags: en uforskammet eller tarvelig person.',
+    quote: 'Den kanalje har taget min parkeringsplads igen.',
+  },
+  {
+    day: '2027-02-08', word: 'Vansmægte', pos: 'verb', by: 'Stine',
+    def: 'At lide under savn, længsel eller uopfyldte behov.',
+    quote: 'Vi sad og vansmægtede i varmen uden så meget som en vandflaske.',
+  },
+  {
+    day: '2027-02-09', word: 'Halunk', pos: 'sub', by: 'Martin',
+    def: 'Gammeldags: en slyngel eller skurk.',
+    quote: 'Den halunk spiste den sidste småkage og gav hunden skylden.',
+  },
 ];
